@@ -13,14 +13,15 @@
 #include "gamecontroller.h"
 #include "highscores.h"
 #include "KeyboardMouse.h"
+#include "levelconverter.h"
 #include "loadlevel.h"
 #include "musicplayer.h"
-#include "quicksaveloadgame.h"
-#include "sound.h"
 #include "mySDL.h"
 #include "mystd.h"
-#include "levelconverter.h"
+#include "quicksaveloadgame.h"
+#include "replay.h"
 #include "scroller.h"
+#include "sound.h"
 #include "vectorobj.h"
 
 void PrintSDLVersion(void);
@@ -45,12 +46,12 @@ int main(int argc, char *argv[]) {
 
     // @ = Teller/at
     // # = Man
-    //  _ = Paff
+    // _ = Paff
     // & = Smiley
     // | = Ö
     // { = Ä
     // } = Ü
-    uint8_t szMessage1[] = {"PROGRAMMED BY #MIK# IN SEPTEMBER 2022 - October 2026. MODPLAYER BY MICHAL PROCHAZKA (WWW.PROCHAZKAML.EU). PLEASE WAIT FOR THE ASTEROIDS. PRESS D TO TOGGLE DRUNKEN ASTEROID MODE ....  \
+    uint8_t szMessage1[] = {"PROGRAMMED BY #MIK# IN SEPTEMBER 2022 - NOVEMBER 2026. MODPLAYER BY MICHAL PROCHAZKA (WWW.PROCHAZKAML.EU). PLEASE WAIT FOR THE ASTEROIDS. PRESS D TO TOGGLE DRUNKEN ASTEROID MODE ....  \
 MOD 1 > ECHOING, BY BANANA (CHRISTOF M}HLAN, 1988)   MOD 2 > CIRCUS TIME 2, BY VOYCE/DELIGHT, 1993    MOD 3 > CLASS15, BY MAKTONE (MARTIN NORDELL, 1999)   MOD 4 > GLOBAL TRASH 3 V2, BY JESPER KYD, 1991   MOD 5 > CLASS11.TIME FLIES, BY MAKTONE   \
 MOD 6 > 2000AD:CRACKTRO:IV, BY MAKTONE   MOD 7 > 2000AD:CRACKTRO02, BY MAKTONE   MOD 8 > BREWERY, BY MAKTONE   MOD 9 > CLASS05, BY MAKTONE, 1999   MOD 0 > SOFTWORLD, BY OXYGENER/MAKTONE            "};
     uint8_t szMessage2[] = {"PRESS ESC OR LEFT MOUSEBUTTON TO EXIT !   PRESS 1,2,3,4,5,6,7,8,9 OR 0 TO CHANGE MUSIC !   CHECK THE MOUSE WHEEL TOO ..... PRESS A / B TO CHANGE TEXTURES ..... FONT AND GAME GFX BY PETER ELZNER ... COPPER-EFFECT INSPIRED BY WORLD OF WONDERS      "};
@@ -101,13 +102,14 @@ MOD 6 > 2000AD:CRACKTRO:IV, BY MAKTONE   MOD 7 > 2000AD:CRACKTRO02, BY MAKTONE  
     InitCheckboxes();
     InitLevelgroups();
     InitAsteroidLayer();
+    PreInitReplayRecord();
     if (InitVisibibleCopperSegments() != 0) {
         return -1;
     }
     if (InitInputStates() != 0) {
         return -1;
     }
-    Video.pWindow = InitSDL_Window(Config.uResX, Config.uResY,WINDOW_TITLE EMERALD_VERSION);     // SDL_Init() und Fenster erzeugen
+    Video.pWindow = InitSDL_Window(Config.uResX, Config.uResY,WINDOW_TITLE PROGRAM_VERSION);     // SDL_Init() und Fenster erzeugen
     if (Video.pWindow == NULL) {
         return -1;
     }
@@ -138,7 +140,7 @@ MOD 6 > 2000AD:CRACKTRO:IV, BY MAKTONE   MOD 7 > 2000AD:CRACKTRO02, BY MAKTONE  
     }
     // Renderer mit schwarz löschen
     SDL_SetRenderDrawColor(Video.pRenderer,0,0,0,SDL_ALPHA_OPAQUE);
-    RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+    RenderPresentAndClear(GAMESPEED_DEFAULT);
 
     if (LoadTextures() != 0) {         // Für alle Bitmaps Texturen erzeugen
         RestoreDesktop();
@@ -327,7 +329,7 @@ MOD 6 > 2000AD:CRACKTRO:IV, BY MAKTONE   MOD 7 > 2000AD:CRACKTRO02, BY MAKTONE  
         }
 
 
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);   // Renderer anzeigen, lässt Hauptschleife mit ~ 60 Hz (Bild-Wiederholfrequenz) laufen
+        RenderPresentAndClear(GAMESPEED_DEFAULT);   // Renderer anzeigen, lässt Hauptschleife mit ~ 60 Hz (Bild-Wiederholfrequenz) laufen
         if (bPrepareExit) {
             nBallonSize = nBallonSize + 16; // Ballons bis fast zum Platzen aufblasen
             if (nBallonSize > 1600) {

@@ -748,7 +748,7 @@ int32_t SetAllTextureColors(uint8_t uIntensityProzent) {
     uIntensity = (255 * uIntensityProzent) / 100;
     nErrorCode = 0;
     for (nTexture = 0; (nTexture < g_nGfxCount) && (nErrorCode == 0); nTexture++) {
-        nErrorCode = SDL_SetTextureColorMod(GetTextureByIndex(nTexture),uIntensity,uIntensity,uIntensity);
+        nErrorCode = SDL_SetTextureColorMod(GetTextureByIndex(nTexture), uIntensity, uIntensity, uIntensity);
         if (nErrorCode != 0) {
             SDL_Log("%s: SDL_SetTextureColorMod() failed: %s   nTexture = %d",__FUNCTION__,SDL_GetError(),nTexture);
         }
@@ -905,7 +905,7 @@ Parameter
       Rückgabewert: -
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-void GetMessageWindowSize(uint32_t *puWinW,uint32_t *puWinH, uint32_t *puLines, char *pszText) {
+void GetMessageWindowSize(uint32_t *puWinW, uint32_t *puWinH, uint32_t *puLines, char *pszText) {
     uint32_t uCharsInLine;
     uint32_t uXmax;
     uint32_t I;
@@ -938,8 +938,8 @@ void GetMessageWindowSize(uint32_t *puWinW,uint32_t *puWinH, uint32_t *puLines, 
         uXmax = uCharsInLine;
     }
 
-    if (uXmax > EMERALD_MAX_CHARACTERS_PER_LINE) {
-        uXmax = EMERALD_MAX_CHARACTERS_PER_LINE;
+    if (uXmax > MAX_CHARACTERS_PER_LINE) {
+        uXmax = MAX_CHARACTERS_PER_LINE;
     }
     *puLines = uWinH;
     uWinW = ((uXmax * FONT_LITTLE_W) / (FONT_W / 2));
@@ -1232,7 +1232,7 @@ bool IsVsync(float fCheckFramerate) {
     }
     // Untere Grenze wird hier bewusst nicht abgefragt. Falls Framerate << fCheckFramerate kann V-Sync-Flag aktiv sein.
     Video.bVsync = (Video.Fps.fFramesPerSecond <= fCheckFramerate + 10.0);
-    SDL_Log("%s: Framerate: %f  V-SYNC: %d",__FUNCTION__,Video.Fps.fFramesPerSecond,Video.bVsync);
+    // SDL_Log("%s: Framerate: %f  V-SYNC: %d",__FUNCTION__,Video.Fps.fFramesPerSecond,Video.bVsync);
     return Video.bVsync;
 }
 

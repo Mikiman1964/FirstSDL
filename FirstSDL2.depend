@@ -7,9 +7,13 @@
 	"mystd.h"
 	"sound.h"
 
+1735742872 
+
 1767132885 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\emeraldmine.h
 	<SDL2/SDL.h>
 	<stdbool.h>
+
+1737059346 >
 
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl.h
 	"SDL_main.h"
@@ -49,6 +53,8 @@
 	"begin_code.h"
 	"close_code.h"
 
+1756756932 e.h"
+
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_main.h
 	"SDL_stdinc.h"
 	"begin_code.h"
@@ -87,6 +93,8 @@
 	"SDL_platform.h"
 	<winsdkver.h>
 	<sdkddkver.h>
+
+1735742872 .h>
 
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_platform.h
 	<AvailabilityMacros.h>
@@ -248,8 +256,12 @@
 	"SDL_stdinc.h"
 	"SDL_scancode.h"
 
+1756756932 ode.h"
+
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_scancode.h
 	"SDL_stdinc.h"
+
+1756756932 c.h"
 
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_mouse.h
 	"SDL_stdinc.h"
@@ -289,6 +301,8 @@
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_quit.h
 	"SDL_stdinc.h"
 	"SDL_error.h"
+
+1756756932 .h"
 
 1669928318 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.1\x86_64-w64-mingw32\include\sdl2\sdl_gesture.h
 	"SDL_stdinc.h"
@@ -410,6 +424,8 @@
 1755884528 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sound.h
 	<SDL2/SDL.h>
 
+1679087119 h>
+
 1737059346 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\beetle.c
 	"EmeraldMine.h"
 	"beetle.h"
@@ -514,6 +530,8 @@
 	"teleporter.h"
 	"yam.h"
 
+1755884601 r.h"
+
 1755866703 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\explosion.h
 
 1696159036 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\greendrop.h
@@ -617,6 +635,8 @@
 	"EmeraldMine.h"
 	"lightbarrier.h"
 
+1737059346 ier.h"
+
 1767764667 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\loadlevel.c
 	<SDL2/SDL.h>
 	<errno.h>
@@ -682,6 +702,8 @@
 	"mySDL.h"
 	"scroller.h"
 
+1675734772 h"
+
 1761850033 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\editor.h
 	<stdbool.h>
 	"EmeraldMine.h"
@@ -723,6 +745,8 @@
 	"sfx/music.h"
 	"sfx/music_compressed.h"
 	"tinysid.h"
+
+1747942730 "
 
 1755886767 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\modplay.h
 	<SDL2/SDL.h>
@@ -831,6 +855,8 @@
 	"gfx/gfx_compressed.h"
 	"gfx/textures.h"
 
+1767873456 res.h"
+
 1737059346 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\externalpointer.h
 	"gfx/gfx.h"
 
@@ -854,6 +880,8 @@
 	"sdlmixer_SDL_mixer.h"
 	"sfx/gamesound.h"
 	"sfx/gamesound_compressed.h"
+
+1755884496 ound_compressed.h"
 
 1761850033 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\stone.c
 	"EmeraldMine.h"
@@ -884,6 +912,8 @@
 1672867098 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_adler32.c
 	"zlib_zutil.h"
 
+1672867149 l.h"
+
 1672867108 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_compress.c
 	"zlib_zlib.h"
 
@@ -892,6 +922,8 @@
 	"zlib_zutil.h"
 	<stdatomic.h>
 	"zlib_crc32.h"
+
+1672867436 2.h"
 
 1672867399 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_zutil.h
 	"zlib_zlib.h"
@@ -910,6 +942,8 @@
 1672867141 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_deflate.c
 	"zlib_deflate.h"
 
+1672867141 ate.h"
+
 1672867149 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_deflate.h
 	"zlib_zutil.h"
 
@@ -918,6 +952,8 @@
 	"zlib_inftrees.h"
 	"zlib_inflate.h"
 	"zlib_inffast.h"
+
+1672867167 ast.h"
 
 1661290513 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_inftrees.h
 
@@ -938,6 +974,8 @@
 1672867285 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_inftrees.c
 	"zlib_zutil.h"
 	"zlib_inftrees.h"
+
+1672867285 rees.h"
 
 1672867503 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_trees.c
 	"zlib_deflate.h"
@@ -982,6 +1020,8 @@
 1672867345 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_zlib.h
 	"zlib_zconf.h"
 
+1672867345 f.h"
+
 1665358370 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\zlib_zconf.h
 	<stddef.h>
 	<windows.h>
@@ -1024,6 +1064,8 @@
 	"GetTextureIndexByElement.h"
 	"EmeraldMine.h"
 
+1767556560 ne.h"
+
 1755884350 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\renderlevel.h
 	<SDL2/SDL.h>
 
@@ -1040,6 +1082,8 @@
 	"panel.h"
 	"RenderLevel.h"
 
+1767526161 el.h"
+
 1755866886 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\filllevelarea.h
 
 1755866837 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\filllevelarea.c
@@ -1047,6 +1091,8 @@
 	"editor.h"
 	"EmeraldMine.h"
 	"FillLevelArea.h"
+
+1755866837 Area.h"
 
 1760708801 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\smileys.c
 	"gfx/textures.h"
@@ -1193,6 +1239,8 @@
 	"SDL2/SDL_gamecontroller.h"
 	"SDL2/SDL_joystick.h"
 
+1755886662 joystick.h"
+
 1755886662 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\gamecontroller.h
 	<stdbool.h>
 	"SDL2/SDL_gamecontroller.h"
@@ -1210,6 +1258,8 @@
 
 1405178262 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdl2_framerate.c
 	"SDL2_framerate.h"
+
+1405178262 erate.h"
 
 1405178262 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdl2_framerate.h
 	"SDL.h"
@@ -1244,6 +1294,8 @@
 	<SDL_cpuinfo.h>
 	"SDL2_imageFilter.h"
 
+1405178262 eFilter.h"
+
 1405178262 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdl2_imagefilter.h
 
 1518399951 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdl2_rotozoom.c
@@ -1251,6 +1303,8 @@
 	<stdlib.h>
 	<string.h>
 	"SDL2_rotozoom.h"
+
+1518399951 zoom.h"
 
 1680720481 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.26.5\x86_64-w64-mingw32\include\sdl2\sdl.h
 	"SDL_main.h"
@@ -1655,6 +1709,8 @@
 1640713265 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\xm.c
 	"xm_internal.h"
 
+1737059346 al.h"
+
 1737059346 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\xm_internal.h
 	<stdbool.h>
 	<math.h>
@@ -1715,9 +1771,13 @@
 1737059346 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdlmixer_effects_internal.h
 	"sdlmixer_SDL_mixer.h"
 
+1684410483 SDL_mixer.h"
+
 1737059346 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdlmixer_effects_internal.c
 	"sdlmixer_SDL_mixer.h"
 	"sdlmixer_effects_internal.h"
+
+1737059346 effects_internal.h"
 
 1737059346 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdlmixer_mixer.c
 	"SDL.h"
@@ -1737,8 +1797,12 @@
 	"sdlmixer_music.h"
 	"sdlmixer_music_wav.h"
 
+1685100639 music_wav.h"
+
 1684345793 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdlmixer_music_wav.h
 	"sdlmixer_music.h"
+
+1684345793 music.h"
 
 1675734772 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\sdlmixer_music_wav.c
 	"music_wav.h"
@@ -1747,6 +1811,8 @@
 1737059346 c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\steel_wall_grow.h
 	"EmeraldMine.h"
 	"steel_wall_grow.h"
+
+1737059346 l_grow.h"
 
 1737059346 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\steel_wall_grow.c
 	"EmeraldMine.h"
@@ -3460,6 +3526,8 @@
 1727813881 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.30.8\x86_64-w64-mingw32\include\sdl2\sdl_config.h
 	"SDL_platform.h"
 
+1735742872 orm.h"
+
 1716842362 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.30.8\x86_64-w64-mingw32\include\sdl2\sdl_platform.h
 	<AvailabilityMacros.h>
 	<TargetConditionals.h>
@@ -4257,6 +4325,8 @@
 	"SDL_config_ngage.h"
 	"SDL_config_minimal.h"
 
+1735742872 g_minimal.h"
+
 1733539053 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.30.10\x86_64-w64-mingw32\include\sdl2\sdl_platform.h
 	<AvailabilityMacros.h>
 	<TargetConditionals.h>
@@ -4287,6 +4357,8 @@
 1704143989 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.30.10\x86_64-w64-mingw32\include\sdl2\sdl_config_macosx.h
 	"SDL_platform.h"
 	<AvailabilityMacros.h>
+
+1735742872 ityMacros.h>
 
 1704143989 c:\users\mike\documents\projekte\codeblocks_projekte\sdl2-2.30.10\x86_64-w64-mingw32\include\sdl2\sdl_config_iphoneos.h
 	"SDL_platform.h"
@@ -5510,6 +5582,8 @@
 	"EmeraldMine.h"
 	"quicksaveloadgame.h"
 
+1761850033 loadgame.h"
+
 1755898292 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\tinysid.c
 	<stdio.h>
 	<stdint.h>
@@ -6427,4 +6501,1238 @@
 1767819704 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\steel_heart.rc
 
 1767821782 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\icon.rc
+
+1755863724 source:/home/mike/FirstSDL/alien.c
+	<stdio.h>
+	<stdlib.h>
+	"EmeraldMine.h"
+	"alien.h"
+	"mystd.h"
+	"sound.h"
+
+1793462546 /home/mike/FirstSDL/EmeraldMine.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+
+1737059346 /home/mike/FirstSDL/alien.h
+
+1775152844 /home/mike/FirstSDL/mystd.h
+	<stdlib.h>
+	<stdbool.h>
+	<stdint.h>
+
+1755884528 /home/mike/FirstSDL/sound.h
+	<SDL2/SDL.h>
+
+1774032485 source:/home/mike/FirstSDL/asteroids.c
+	<SDL2/SDL.h>
+	<math.h>
+	"asteroids.h"
+	"config.h"
+	"loadlevel.h"
+	"mySDL.h"
+	"mystd.h"
+
+1774031888 /home/mike/FirstSDL/asteroids.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+
+1790506431 /home/mike/FirstSDL/config.h
+	<stdbool.h>
+	<stdint.h>
+	"loadlevel.h"
+
+1768155253 /home/mike/FirstSDL/loadlevel.h
+	<stdbool.h>
+	"EmeraldMine.h"
+	"ezxml.h"
+	"mystd.h"
+
+1788636330 /home/mike/FirstSDL/ezxml.h
+	<stdint.h>
+	<stdlib.h>
+	<stdio.h>
+	<stdarg.h>
+	<fcntl.h>
+
+1790506091 /home/mike/FirstSDL/mySDL.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+
+1737059346 source:/home/mike/FirstSDL/beetle.c
+	"EmeraldMine.h"
+	"beetle.h"
+	"drop.h"
+	"explosion.h"
+	"sound.h"
+
+1737059346 /home/mike/FirstSDL/beetle.h
+
+1737059346 /home/mike/FirstSDL/drop.h
+	<stdint.h>
+	<stdbool.h>
+
+1755866703 /home/mike/FirstSDL/explosion.h
+
+1761850033 source:/home/mike/FirstSDL/bomb.c
+	"EmeraldMine.h"
+	"bomb.h"
+	"explosion.h"
+	"sound.h"
+
+1737059346 /home/mike/FirstSDL/bomb.h
+
+1790459665 source:/home/mike/FirstSDL/buttons_checkboxes.c
+	"buttons_checkboxes.h"
+	"KeyboardMouse.h"
+	"mySDL.h"
+	"mystd.h"
+
+1774032391 /home/mike/FirstSDL/buttons_checkboxes.h
+	<stdint.h>
+	<stdbool.h>
+	"mySDL.h"
+
+1790459536 /home/mike/FirstSDL/KeyboardMouse.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+
+1790506537 source:/home/mike/FirstSDL/config.c
+	"config.h"
+	"loadlevel.h"
+	"mySDL.h"
+
+1790458901 source:/home/mike/FirstSDL/copper.c
+	<SDL2/SDL.h>
+	"config.h"
+	"copper.h"
+	"loadlevel.h"
+	"mySDL.h"
+	"mystd.h"
+
+1774032376 /home/mike/FirstSDL/copper.h
+	<stdbool.h>
+
+1785353516 source:/home/mike/FirstSDL/crystal.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"crystal.h"
+	"magicwall.h"
+	"man.h"
+	"sound.h"
+
+1737059346 /home/mike/FirstSDL/crystal.h
+
+1737059346 /home/mike/FirstSDL/magicwall.h
+
+1741373557 /home/mike/FirstSDL/man.h
+
+1755864024 source:/home/mike/FirstSDL/default_levelgroup.c
+	"loadlevel.h"
+	"mystd.h"
+
+1755864058 source:/home/mike/FirstSDL/drop.c
+	"drop.h"
+	"EmeraldMine.h"
+	"explosion.h"
+	"mystd.h"
+	"sound.h"
+
+1755864091 source:/home/mike/FirstSDL/earth.c
+	"EmeraldMine.h"
+	"earth.h"
+	"mystd.h"
+
+1741373451 /home/mike/FirstSDL/earth.h
+
+1790457857 source:/home/mike/FirstSDL/editor.c
+	<SDL2/SDL.h>
+	<ctype.h>
+	<stdio.h>
+	"buttons_checkboxes.h"
+	"checkelement.h"
+	"config.h"
+	"editor.h"
+	"explosion.h"
+	"EmeraldMine.h"
+	"EmeraldMineMainMenu.h"
+	"FillLevelArea.h"
+	"GetTextureIndexByElement.h"
+	"KeyboardMouse.h"
+	"levelconverter.h"
+	"levelgroupoperation.h"
+	"loadlevel.h"
+	"man.h"
+	"md5.h"
+	"miniz.h"
+	"musicplayer.h"
+	"mystd.h"
+	"mySDL.h"
+	"scroller.h"
+
+1761841611 /home/mike/FirstSDL/checkelement.h
+	<stdbool.h>
+	<stdint.h>
+
+1774033333 /home/mike/FirstSDL/editor.h
+	<stdbool.h>
+	"EmeraldMine.h"
+	"mySDL.h"
+	"mystd.h"
+
+1790460369 /home/mike/FirstSDL/EmeraldMineMainMenu.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+	"levelconverter.h"
+	"loadlevel.h"
+	"mySDL.h"
+
+1778780733 /home/mike/FirstSDL/levelconverter.h
+	<SDL2/SDL.h>
+	<stdio.h>
+	"editor.h"
+	"loadlevel.h"
+
+1790503676 /home/mike/FirstSDL/FillLevelArea.h
+
+1761835023 /home/mike/FirstSDL/GetTextureIndexByElement.h
+	<stdint.h>
+	<stdbool.h>
+
+1774033597 /home/mike/FirstSDL/levelgroupoperation.h
+	"mySDL.h"
+	"mystd.h"
+
+1737059346 /home/mike/FirstSDL/md5.h
+	<stdio.h>
+	<stdint.h>
+	<string.h>
+	<stdlib.h>
+
+1788636517 /home/mike/FirstSDL/miniz.h
+	<stdint.h>
+	<stddef.h>
+	<time.h>
+	<assert.h>
+	<stdint.h>
+	<stdlib.h>
+	<string.h>
+	<stdio.h>
+
+1790281169 /home/mike/FirstSDL/musicplayer.h
+	<SDL2/SDL.h>
+	<stdint.h>
+	"xm.h"
+
+1737059346 /home/mike/FirstSDL/xm.h
+	<stdlib.h>
+	<stdint.h>
+	<stdbool.h>
+
+1774032944 /home/mike/FirstSDL/scroller.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+	"mySDL.h"
+
+1761850033 source:/home/mike/FirstSDL/emerald.c
+	"EmeraldMine.h"
+	"emerald.h"
+	"explosion.h"
+	"magicwall.h"
+	"man.h"
+	"sound.h"
+
+1737059346 /home/mike/FirstSDL/emerald.h
+
+1782377634 source:/home/mike/FirstSDL/explosion.c
+	"EmeraldMine.h"
+	"alien.h"
+	"beetle.h"
+	"bomb.h"
+	"checkelement.h"
+	"crystal.h"
+	"drop.h"
+	"emerald.h"
+	"explosion.h"
+	"megabomb.h"
+	"mine.h"
+	"mole.h"
+	"nut.h"
+	"perl.h"
+	"ruby.h"
+	"sapphire.h"
+	"slime.h"
+	"sound.h"
+	"stone.h"
+	"teleporter.h"
+	"yam.h"
+
+1737059346 /home/mike/FirstSDL/megabomb.h
+
+1755781743 /home/mike/FirstSDL/mine.h
+
+1737059346 /home/mike/FirstSDL/mole.h
+
+1737059346 /home/mike/FirstSDL/nut.h
+
+1737059346 /home/mike/FirstSDL/perl.h
+
+1737059346 /home/mike/FirstSDL/ruby.h
+
+1741373654 /home/mike/FirstSDL/sapphire.h
+
+1737059346 /home/mike/FirstSDL/slime.h
+
+1737059346 /home/mike/FirstSDL/stone.h
+
+1755884612 /home/mike/FirstSDL/teleporter.h
+
+1737059346 /home/mike/FirstSDL/yam.h
+
+1788636292 source:/home/mike/FirstSDL/ezxml.c
+	<stdlib.h>
+	<stdio.h>
+	<stdarg.h>
+	<string.h>
+	<ctype.h>
+	<unistd.h>
+	<sys/types.h>
+	<sys/mman.h>
+	<sys/stat.h>
+	"ezxml.h"
+
+1790503847 source:/home/mike/FirstSDL/FillLevelArea.c
+	<stdio.h>
+	"editor.h"
+	"EmeraldMine.h"
+	"FillLevelArea.h"
+
+1793463996 source:/home/mike/FirstSDL/EmeraldMine.c
+	"gfx/textures.h"
+	<SDL2/SDL.h>
+	<stdio.h>
+	<math.h>
+	"alien.h"
+	"beetle.h"
+	"bomb.h"
+	"buttons_checkboxes.h"
+	"config.h"
+	"crystal.h"
+	"drop.h"
+	"earth.h"
+	"EmeraldMine.h"
+	"EmeraldMineMainMenu.h"
+	"editor.h"
+	"emerald.h"
+	"explosion.h"
+	"GetTextureIndexByElement.h"
+	"highscores.h"
+	"KeyboardMouse.h"
+	"levelconverter.h"
+	"loadlevel.h"
+	"lightbarrier.h"
+	"magicwall.h"
+	"man.h"
+	"megabomb.h"
+	"mine.h"
+	"musicplayer.h"
+	"mole.h"
+	"mySDL.h"
+	"mystd.h"
+	"nut.h"
+	"panel.h"
+	"perl.h"
+	"quicksaveloadgame.h"
+	"RenderLevel.h"
+	"replicator.h"
+	"ruby.h"
+	"sapphire.h"
+	"smileys.h"
+	"slime.h"
+	"sound.h"
+	"steel_wall_grow.h"
+	"stone.h"
+	"teleporter.h"
+	"yam.h"
+
+1793979136 /home/mike/FirstSDL/gfx/textures.h
+
+1755867013 /home/mike/FirstSDL/highscores.h
+	"loadlevel.h"
+
+1737059346 /home/mike/FirstSDL/lightbarrier.h
+
+1774033683 /home/mike/FirstSDL/panel.h
+
+1761850033 /home/mike/FirstSDL/quicksaveloadgame.h
+	"EmeraldMine.h"
+	"loadlevel.h"
+
+1774033720 /home/mike/FirstSDL/RenderLevel.h
+	<SDL2/SDL.h>
+
+1737059346 /home/mike/FirstSDL/replicator.h
+
+1774032984 /home/mike/FirstSDL/smileys.h
+	<SDL2/SDL.h>
+	<stdbool.h>
+
+1737059346 /home/mike/FirstSDL/steel_wall_grow.h
+	"EmeraldMine.h"
+	"steel_wall_grow.h"
+
+1791550589 source:/home/mike/FirstSDL/EmeraldMineMainMenu.c
+	"gfx/textures.h"
+	<ctype.h>
+	<math.h>
+	"buttons_checkboxes.h"
+	"config.h"
+	"copper.h"
+	"editor.h"
+	"EmeraldMineMainMenu.h"
+	"gamecontroller.h"
+	"GetTextureIndexByElement.h"
+	"highscores.h"
+	"KeyboardMouse.h"
+	"loadlevel.h"
+	"man.h"
+	"musicplayer.h"
+	"mySDL.h"
+	"mystd.h"
+	"quicksaveloadgame.h"
+	"scroller.h"
+	"sdlmixer_SDL_mixer.h"
+	"sound.h"
+	"teleporter.h"
+
+1755886662 /home/mike/FirstSDL/gamecontroller.h
+	<stdbool.h>
+	"SDL2/SDL_gamecontroller.h"
+	"SDL2/SDL_joystick.h"
+
+1767884698 /home/mike/FirstSDL/sdlmixer_SDL_mixer.h
+	"SDL_stdinc.h"
+	"SDL_rwops.h"
+	"SDL_audio.h"
+	"SDL_endian.h"
+	"SDL_version.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_stdinc.h
+	"SDL_config.h"
+	<sys/types.h>
+	<stdio.h>
+	<stdlib.h>
+	<stddef.h>
+	<stdarg.h>
+	<stdlib.h>
+	<malloc.h>
+	<stddef.h>
+	<stdarg.h>
+	<memory.h>
+	<string.h>
+	<strings.h>
+	<wchar.h>
+	<inttypes.h>
+	<stdint.h>
+	<ctype.h>
+	<math.h>
+	<float.h>
+	<alloca.h>
+	<malloc.h>
+	<malloc.h>
+	<malloc.h>
+	<stdlib.h>
+	<sal.h>
+	"begin_code.h"
+	<stdlib.h>
+	<string.h>
+	<stdio.h>
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_config.h
+	"SDL_platform.h"
+
+1793977540 /usr/local/include/SDL2/SDL_platform.h
+	<AvailabilityMacros.h>
+	<TargetConditionals.h>
+	<TargetConditionals.h>
+	<winapifamily.h>
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/begin_code.h
+
+1793977540 /usr/local/include/SDL2/close_code.h
+
+1793977540 /usr/local/include/SDL2/SDL_rwops.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_error.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_audio.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_endian.h"
+	"SDL_mutex.h"
+	"SDL_thread.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_endian.h
+	"SDL_stdinc.h"
+	<intrin.h>
+	<endian.h>
+	<sys/byteorder.h>
+	<endian.h>
+	<sys/endian.h>
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_mutex.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_thread.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_atomic.h"
+	"SDL_mutex.h"
+	<process.h>
+	<process.h>
+	<stdlib.h>
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_atomic.h
+	"SDL_stdinc.h"
+	"SDL_platform.h"
+	"begin_code.h"
+	<sys/cpuinline.h>
+	<mbarrier.h>
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_version.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1755898231 source:/home/mike/FirstSDL/gamecontroller.c
+	<SDL2/SDL.h>
+	"config.h"
+	"gamecontroller.h"
+	"SDL2/SDL_gamecontroller.h"
+	"SDL2/SDL_joystick.h"
+
+1790458130 source:/home/mike/FirstSDL/GetTextureIndexByElement.c
+	"gfx/textures.h"
+	<stdint.h>
+	"GetTextureIndexByElement.h"
+	"EmeraldMine.h"
+
+1769352528 source:/home/mike/FirstSDL/highscores.c
+	<stdio.h>
+	<unistd.h>
+	<sys/types.h>
+	<dirent.h>
+	<errno.h>
+	<sys/stat.h>
+	"highscores.h"
+	"loadlevel.h"
+	"miniz.h"
+	"mystd.h"
+
+1755887049 source:/home/mike/FirstSDL/KeyboardMouse.c
+	<SDL2/SDL.h>
+	"KeyboardMouse.h"
+	"mySDL.h"
+
+1795102102 source:/home/mike/FirstSDL/levelconverter.c
+	<SDL2/SDL.h>
+	<errno.h>
+	<dirent.h>
+	<ctype.h>
+	<math.h>
+	<stdio.h>
+	<sys/stat.h>
+	<stdint.h>
+	<stdbool.h>
+	"editor.h"
+	"checkelement.h"
+	"EmeraldMine.h"
+	"EmeraldMineMainMenu.h"
+	"KeyboardMouse.h"
+	"levelconverter.h"
+	"loadlevel.h"
+	"md5.h"
+	"mystd.h"
+
+1790285124 source:/home/mike/FirstSDL/levelgroupoperation.c
+	"gfx/textures.h"
+	"buttons_checkboxes.h"
+	"editor.h"
+	"EmeraldMineMainMenu.h"
+	"KeyboardMouse.h"
+	"levelconverter.h"
+	"levelgroupoperation.h"
+	"loadlevel.h"
+	"md5.h"
+	"musicplayer.h"
+	"mySDL.h"
+
+1737059346 source:/home/mike/FirstSDL/lightbarrier.c
+	"EmeraldMine.h"
+	"lightbarrier.h"
+
+1790458587 source:/home/mike/FirstSDL/loadlevel.c
+	<SDL2/SDL.h>
+	<errno.h>
+	<stdio.h>
+	<string.h>
+	<dirent.h>
+	"checkelement.h"
+	"config.h"
+	"editor.h"
+	"EmeraldMine.h"
+	"EmeraldMineMainMenu.h"
+	"ezxml.h"
+	"highscores.h"
+	"loadlevel.h"
+	"miniz.h"
+	"md5.h"
+	"mySDL.h"
+	"mystd.h"
+	"teleporter.h"
+
+1785357068 source:/home/mike/FirstSDL/magicwall.c
+	"EmeraldMine.h"
+	"magicwall.h"
+	"sound.h"
+
+1790866278 source:/home/mike/FirstSDL/main.c
+	"gfx/textures.h"
+	<SDL2/SDL.h>
+	"sdlmixer_SDL_mixer.h"
+	<math.h>
+	"asteroids.h"
+	"buttons_checkboxes.h"
+	"config.h"
+	"copper.h"
+	"editor.h"
+	"EmeraldMine.h"
+	"EmeraldMineMainMenu.h"
+	"gamecontroller.h"
+	"highscores.h"
+	"KeyboardMouse.h"
+	"loadlevel.h"
+	"musicplayer.h"
+	"quicksaveloadgame.h"
+	"sound.h"
+	"mySDL.h"
+	"mystd.h"
+	"levelconverter.h"
+	"scroller.h"
+	"vectorobj.h"
+
+1790460957 /home/mike/FirstSDL/vectorobj.h
+	<stdint.h>
+
+1761850033 source:/home/mike/FirstSDL/man.c
+	"config.h"
+	"EmeraldMine.h"
+	"emerald.h"
+	"explosion.h"
+	"gamecontroller.h"
+	"KeyboardMouse.h"
+	"loadlevel.h"
+	"man.h"
+	"mySDL.h"
+	"sapphire.h"
+	"sound.h"
+	"stone.h"
+	"teleporter.h"
+
+1737059346 source:/home/mike/FirstSDL/md5.c
+	"md5.h"
+
+1761850033 source:/home/mike/FirstSDL/megabomb.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"megabomb.h"
+	"sound.h"
+
+1793462546 source:/home/mike/FirstSDL/mine.c
+	"checkelement.h"
+	"EmeraldMine.h"
+	"drop.h"
+	"explosion.h"
+	"mine.h"
+	"sound.h"
+
+1737059346 source:/home/mike/FirstSDL/miniz.c
+	"miniz.h"
+	<sys/stat.h>
+	<windows.h>
+	<sys/utime.h>
+	<sys/utime.h>
+	<sys/utime.h>
+	<utime.h>
+	<utime.h>
+	<utime.h>
+
+1755883910 source:/home/mike/FirstSDL/mole.c
+	"EmeraldMine.h"
+	"mole.h"
+	"mystd.h"
+	"sound.h"
+
+1790508345 source:/home/mike/FirstSDL/musicplayer.c
+	<stdio.h>
+	<string.h>
+	<stdint.h>
+	<SDL2/SDL.h>
+	"config.h"
+	"minimp3.h"
+	"miniz.h"
+	"musicplayer.h"
+	"sfx/music.h"
+	"sfx/music_compressed.h"
+	"sidplayer.h"
+
+1790100772 /home/mike/FirstSDL/minimp3.h
+	<stdint.h>
+	<stdlib.h>
+	<string.h>
+	<intrin.h>
+	<immintrin.h>
+	<arm_neon.h>
+
+1793979136 /home/mike/FirstSDL/sfx/music.h
+
+1793979136 /home/mike/FirstSDL/sfx/music_compressed.h
+
+1789930101 /home/mike/FirstSDL/sidplayer.h
+	<stdint.h>
+	<stdbool.h>
+
+1790508085 source:/home/mike/FirstSDL/mySDL.c
+	<stdint.h>
+	<unistd.h>
+	<SDL2/SDL.h>
+	"config.h"
+	"loadlevel.h"
+	"miniz.h"
+	"mySDL.h"
+	"mystd.h"
+	"levelconverter.h"
+	"RenderLevel.h"
+	"gfx/gfx.h"
+	"gfx/gfx_compressed.h"
+	"gfx/textures.h"
+
+1793979136 /home/mike/FirstSDL/gfx/gfx.h
+
+1793979136 /home/mike/FirstSDL/gfx/gfx_compressed.h
+
+1790507820 source:/home/mike/FirstSDL/mystd.c
+	<errno.h>
+	<dirent.h>
+	<math.h>
+	<stdint.h>
+	<stdio.h>
+	<string.h>
+	<sys/stat.h>
+	<time.h>
+	"mystd.h"
+
+1761850033 source:/home/mike/FirstSDL/nut.c
+	"EmeraldMine.h"
+	"emerald.h"
+	"explosion.h"
+	"nut.h"
+	"sound.h"
+
+1790866113 source:/home/mike/FirstSDL/panel.c
+	"gfx/textures.h"
+	<stdio.h>
+	"config.h"
+	"EmeraldMineMainMenu.h"
+	"EmeraldMine.h"
+	"GetTextureIndexByElement.h"
+	"KeyboardMouse.h"
+	"loadlevel.h"
+	"man.h"
+	"mySDL.h"
+	"panel.h"
+	"sound.h"
+
+1761850033 source:/home/mike/FirstSDL/perl.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"magicwall.h"
+	"man.h"
+	"perl.h"
+	"sound.h"
+
+1790455988 source:/home/mike/FirstSDL/RenderLevel.c
+	"gfx/textures.h"
+	"config.h"
+	"EmeraldMine.h"
+	"GetTextureIndexByElement.h"
+	"loadlevel.h"
+	"magicwall.h"
+	"man.h"
+	"mySDL.h"
+	"mystd.h"
+	"panel.h"
+	"RenderLevel.h"
+
+1782508301 source:/home/mike/FirstSDL/replicator.c
+	"EmeraldMine.h"
+	"replicator.h"
+	"sound.h"
+
+1761850033 source:/home/mike/FirstSDL/ruby.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"magicwall.h"
+	"man.h"
+	"ruby.h"
+	"sound.h"
+
+1785353542 source:/home/mike/FirstSDL/sapphire.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"magicwall.h"
+	"man.h"
+	"sapphire.h"
+	"sound.h"
+
+1790502818 source:/home/mike/FirstSDL/scroller.c
+	<SDL2/SDL.h>
+	"config.h"
+	"EmeraldMineMainMenu.h"
+	"GetTextureIndexByElement.h"
+	"loadlevel.h"
+	<math.h>
+	"mySDL.h"
+	"mystd.h"
+	"scroller.h"
+
+1737059346 source:/home/mike/FirstSDL/sdlmixer_effect_position.c
+	"SDL_endian.h"
+	"sdlmixer_SDL_mixer.h"
+	"sdlmixer_mixer.h"
+	"sdlmixer_effects_internal.h"
+	<sys/time.h>
+	<unistd.h>
+
+1737059346 /home/mike/FirstSDL/sdlmixer_mixer.h
+
+1737059346 /home/mike/FirstSDL/sdlmixer_effects_internal.h
+	"sdlmixer_SDL_mixer.h"
+
+1737059346 source:/home/mike/FirstSDL/sdlmixer_effects_internal.c
+	"sdlmixer_SDL_mixer.h"
+	"sdlmixer_effects_internal.h"
+
+1737059346 source:/home/mike/FirstSDL/sdlmixer_mixer.c
+	"SDL.h"
+	"sdlmixer_SDL_mixer.h"
+	"sdlmixer_mixer.h"
+	"sdlmixer_effects_internal.h"
+
+1793977540 /usr/local/include/SDL2/SDL.h
+	"SDL_main.h"
+	"SDL_stdinc.h"
+	"SDL_assert.h"
+	"SDL_atomic.h"
+	"SDL_audio.h"
+	"SDL_clipboard.h"
+	"SDL_cpuinfo.h"
+	"SDL_endian.h"
+	"SDL_error.h"
+	"SDL_events.h"
+	"SDL_filesystem.h"
+	"SDL_gamecontroller.h"
+	"SDL_guid.h"
+	"SDL_haptic.h"
+	"SDL_hidapi.h"
+	"SDL_hints.h"
+	"SDL_joystick.h"
+	"SDL_loadso.h"
+	"SDL_log.h"
+	"SDL_messagebox.h"
+	"SDL_metal.h"
+	"SDL_mutex.h"
+	"SDL_power.h"
+	"SDL_render.h"
+	"SDL_rwops.h"
+	"SDL_sensor.h"
+	"SDL_shape.h"
+	"SDL_system.h"
+	"SDL_thread.h"
+	"SDL_timer.h"
+	"SDL_version.h"
+	"SDL_video.h"
+	"SDL_locale.h"
+	"SDL_misc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_main.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_assert.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	<signal.h>
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_clipboard.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_cpuinfo.h
+	"SDL_stdinc.h"
+	<intrin.h>
+	<intrin.h>
+	<arm_neon.h>
+	<altivec.h>
+	<arm_neon.h>
+	<armintr.h>
+	<arm_neon.h>
+	<arm64intr.h>
+	<arm64_neon.h>
+	<mm3dnow.h>
+	<lsxintrin.h>
+	<lasxintrin.h>
+	<immintrin.h>
+	<mmintrin.h>
+	<xmmintrin.h>
+	<emmintrin.h>
+	<pmmintrin.h>
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_events.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"SDL_keyboard.h"
+	"SDL_mouse.h"
+	"SDL_joystick.h"
+	"SDL_gamecontroller.h"
+	"SDL_quit.h"
+	"SDL_gesture.h"
+	"SDL_touch.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_video.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_surface.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_pixels.h
+	"SDL_stdinc.h"
+	"SDL_endian.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_rect.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_pixels.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_surface.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_blendmode.h"
+	"SDL_rwops.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_blendmode.h
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_keyboard.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_keycode.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_keycode.h
+	"SDL_stdinc.h"
+	"SDL_scancode.h"
+
+1793977540 /usr/local/include/SDL2/SDL_scancode.h
+	"SDL_stdinc.h"
+
+1793977540 /usr/local/include/SDL2/SDL_mouse.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_joystick.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_guid.h"
+	"SDL_mutex.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_guid.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_gamecontroller.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_rwops.h"
+	"SDL_sensor.h"
+	"SDL_joystick.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_sensor.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_quit.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+
+1793977540 /usr/local/include/SDL2/SDL_gesture.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"SDL_touch.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_touch.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_filesystem.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_haptic.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"SDL_joystick.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_hidapi.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_hints.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_loadso.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_log.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_messagebox.h
+	"SDL_stdinc.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_metal.h
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_power.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_render.h
+	"SDL_stdinc.h"
+	"SDL_rect.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_shape.h
+	"SDL_stdinc.h"
+	"SDL_pixels.h"
+	"SDL_rect.h"
+	"SDL_surface.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_system.h
+	"SDL_stdinc.h"
+	"SDL_keyboard.h"
+	"SDL_render.h"
+	"SDL_video.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_timer.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_locale.h
+	"SDL_stdinc.h"
+	"SDL_error.h"
+	"begin_code.h"
+	"close_code.h"
+
+1793977540 /usr/local/include/SDL2/SDL_misc.h
+	"SDL_stdinc.h"
+	"begin_code.h"
+	"close_code.h"
+
+1755884446 source:/home/mike/FirstSDL/slime.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"mystd.h"
+	"slime.h"
+	"sound.h"
+
+1774037383 source:/home/mike/FirstSDL/smileys.c
+	"gfx/textures.h"
+	"config.h"
+	"loadlevel.h"
+	"mySDL.h"
+	"mystd.h"
+	"smileys.h"
+
+1755884496 source:/home/mike/FirstSDL/sound.c
+	<stdint.h>
+	"config.h"
+	"sound.h"
+	"EmeraldMine.h"
+	"miniz.h"
+	"mySDL.h"
+	"sdlmixer_SDL_mixer.h"
+	"sfx/gamesound.h"
+	"sfx/gamesound_compressed.h"
+
+1793979136 /home/mike/FirstSDL/sfx/gamesound.h
+
+1793979137 /home/mike/FirstSDL/sfx/gamesound_compressed.h
+
+1737059346 source:/home/mike/FirstSDL/steel_wall_grow.c
+	"EmeraldMine.h"
+	"sound.h"
+	"steel_wall_grow.h"
+
+1785178019 source:/home/mike/FirstSDL/stone.c
+	"EmeraldMine.h"
+	"explosion.h"
+	"magicwall.h"
+	"man.h"
+	"slime.h"
+	"sound.h"
+	"stone.h"
+
+1755884601 source:/home/mike/FirstSDL/teleporter.c
+	<stdio.h>
+	"EmeraldMine.h"
+	"mystd.h"
+	"teleporter.h"
+
+1737059346 source:/home/mike/FirstSDL/xm_context.c
+	"xm_internal.h"
+
+1737059346 /home/mike/FirstSDL/xm_internal.h
+	<stdbool.h>
+	<math.h>
+	<string.h>
+	<inttypes.h>
+	"xm.h"
+	<stdio.h>
+
+1737059346 source:/home/mike/FirstSDL/xm_load.c
+	"xm_internal.h"
+
+1789322291 source:/home/mike/FirstSDL/xm_play.c
+	"xm_internal.h"
+	<inttypes.h>
+
+1793463389 source:/home/mike/FirstSDL/yam.c
+	"EmeraldMine.h"
+	"mystd.h"
+	"yam.h"
+	"sound.h"
+
+1769632471 source:/home/mike/FirstSDL/checkelement.c
+	"checkelement.h"
+	"EmeraldMine.h"
+
+1761850033 source:/home/mike/FirstSDL/quicksaveloadgame.c
+	<string.h>
+	"EmeraldMine.h"
+	"quicksaveloadgame.h"
+
+1790285152 source:/home/mike/FirstSDL/sidplayer.c
+	<stdlib.h>
+	<stdio.h>
+	<string.h>
+	<math.h>
+	"musicplayer.h"
+	"sidplayer.h"
+
+1790461128 source:/home/mike/FirstSDL/vectorobj.c
+	<math.h>
+	<SDL2/SDL.h>
+	"config.h"
+	"vectorobj.h"
+	"mySDL.h"
+	"mystd.h"
 

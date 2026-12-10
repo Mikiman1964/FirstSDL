@@ -46,8 +46,8 @@ int32_t ReOpenAudiodevice(uint32_t uSamplerate);
 
 // Ab hier MODPlay
 
-#ifndef CHANNELS
-#define CHANNELS 32
+#ifndef MODPLAY_CHANNELS
+#define MODPLAY_CHANNELS 32
 #endif
 
 typedef struct {
@@ -109,7 +109,7 @@ typedef struct {
 
 	uint32_t samplerate, paularate, audiospeed, audiotick, random;
 
-	TrackerChannel_t ch[CHANNELS];
+	TrackerChannel_t ch[MODPLAY_CHANNELS];
 
 	const uint8_t *patterndata, *ordertable;
 	const SampleHeader_t *sampleheaders;

@@ -15,6 +15,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
+/*
 void PrintTeleporters(void) {
     uint32_t I;
 
@@ -35,6 +36,7 @@ void PrintTeleporters(void) {
         printf("   Coord[%02u]:                %u\r\n",I,Playfield.puTeleporterBlueCoordinates[I]);
     }
 }
+*/
 
 
 /*----------------------------------------------------------------------------
@@ -104,10 +106,10 @@ int32_t SearchTeleporter(void) {
     for (I = 0; (I < Playfield.uLevel_XY_Dimension) && (nErrorCode == 0); I++) {
         uElement = Playfield.pLevel[I];
         switch (uElement) {
-            case(EMERALD_TELEPORTER_RED):
-            case(EMERALD_TELEPORTER_YELLOW):
-            case(EMERALD_TELEPORTER_GREEN):
-            case(EMERALD_TELEPORTER_BLUE):
+            case(ELEMENT_TELEPORTER_RED):
+            case(ELEMENT_TELEPORTER_YELLOW):
+            case(ELEMENT_TELEPORTER_GREEN):
+            case(ELEMENT_TELEPORTER_BLUE):
                 nErrorCode = AddTeleporterCoordinate(uElement,I);
                 break;
         }
@@ -122,19 +124,19 @@ Name:           AddTeleporterCoordinate
 Beschreibung: Fügt eine neue Koordinate für einen Teleporter hinzu.
 Parameter
       Eingang: uTeleporterElement, uint16_t, Teleporter
-                    EMERALD_TELEPORTER_RED,
-                    EMERALD_TELEPORTER_YELLOW,
-                    EMERALD_TELEPORTER_GREEN,
-                    EMERALD_TELEPORTER_BLUE
+                    ELEMENT_TELEPORTER_RED,
+                    ELEMENT_TELEPORTER_YELLOW,
+                    ELEMENT_TELEPORTER_GREEN,
+                    ELEMENT_TELEPORTER_BLUE
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
-int32_t AddTeleporterCoordinate(uint16_t uTeleporterElement,uint32_t uCoordinate) {
+int32_t AddTeleporterCoordinate(uint16_t uTeleporterElement, uint32_t uCoordinate) {
     int32_t nErrorCode;
 
     if (uCoordinate < Playfield.uLevel_XY_Dimension) {
         switch (uTeleporterElement) {
-            case(EMERALD_TELEPORTER_RED):
+            case(ELEMENT_TELEPORTER_RED):
                 Playfield.puTeleporterRedCoordinates = realloc(Playfield.puTeleporterRedCoordinates,(Playfield.uTeleporterRedCounter + 1) * sizeof(uint32_t));
                 if (Playfield.puTeleporterRedCoordinates != NULL) {
                     Playfield.puTeleporterRedCoordinates[Playfield.uTeleporterRedCounter] = uCoordinate;
@@ -145,7 +147,7 @@ int32_t AddTeleporterCoordinate(uint16_t uTeleporterElement,uint32_t uCoordinate
                     nErrorCode = -1;
                 }
                 break;
-            case(EMERALD_TELEPORTER_YELLOW):
+            case(ELEMENT_TELEPORTER_YELLOW):
                 Playfield.puTeleporterYellowCoordinates = realloc(Playfield.puTeleporterYellowCoordinates,(Playfield.uTeleporterYellowCounter + 1) * sizeof(uint32_t));
                 if (Playfield.puTeleporterYellowCoordinates != NULL) {
                     Playfield.puTeleporterYellowCoordinates[Playfield.uTeleporterYellowCounter] = uCoordinate;
@@ -156,7 +158,7 @@ int32_t AddTeleporterCoordinate(uint16_t uTeleporterElement,uint32_t uCoordinate
                     nErrorCode = -1;
                 }
                 break;
-            case(EMERALD_TELEPORTER_GREEN):
+            case(ELEMENT_TELEPORTER_GREEN):
                 Playfield.puTeleporterGreenCoordinates = realloc(Playfield.puTeleporterGreenCoordinates,(Playfield.uTeleporterGreenCounter + 1) * sizeof(uint32_t));
                 if (Playfield.puTeleporterGreenCoordinates != NULL) {
                     Playfield.puTeleporterGreenCoordinates[Playfield.uTeleporterGreenCounter] = uCoordinate;
@@ -167,7 +169,7 @@ int32_t AddTeleporterCoordinate(uint16_t uTeleporterElement,uint32_t uCoordinate
                     nErrorCode = -1;
                 }
                 break;
-            case(EMERALD_TELEPORTER_BLUE):
+            case(ELEMENT_TELEPORTER_BLUE):
                 Playfield.puTeleporterBlueCoordinates = realloc(Playfield.puTeleporterBlueCoordinates,(Playfield.uTeleporterBlueCounter + 1) * sizeof(uint32_t));
                 if (Playfield.puTeleporterBlueCoordinates != NULL) {
                     Playfield.puTeleporterBlueCoordinates[Playfield.uTeleporterBlueCounter] = uCoordinate;
@@ -198,16 +200,16 @@ Beschreibung: Ermittelt anhand einer Teleporter-Quell-Koordinate eine Teleporter
 Parameter
       Eingang: uSourceCoordinate, uint32_t, lineare Quell-Teleporter-Koordinate
                uAnimation, uint32_t, gewünschte Richtung des Man
-Rückgabewert:  uint32_t, Teleporter-Ziel-Koordinate, ansonsten EMERALD_INVALID_TELEPORTER_COORDINATE
+Rückgabewert:  uint32_t, Teleporter-Ziel-Koordinate, ansonsten ELEMENT_INVALID_TELEPORTER_COORDINATE
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t uAnimation) {
-    uint32_t uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+    uint32_t uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
     int32_t nIndex;
 
     if (uSourceCoordinate < Playfield.uLevel_XY_Dimension) {
         switch (Playfield.pLevel[uSourceCoordinate]) {
-            case(EMERALD_TELEPORTER_RED):
+            case(ELEMENT_TELEPORTER_RED):
                 if (Playfield.uTeleporterRedCounter == 2) {
                     if (Playfield.puTeleporterRedCoordinates[0] != uSourceCoordinate) {
                         uDestinationCoordinate = Playfield.puTeleporterRedCoordinates[0];
@@ -221,7 +223,7 @@ uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t
                     } while (uSourceCoordinate == uDestinationCoordinate);
                 }
                 break;
-            case(EMERALD_TELEPORTER_YELLOW):
+            case(ELEMENT_TELEPORTER_YELLOW):
                 if (Playfield.uTeleporterYellowCounter == 2) {
                     if (Playfield.puTeleporterYellowCoordinates[0] != uSourceCoordinate) {
                         uDestinationCoordinate = Playfield.puTeleporterYellowCoordinates[0];
@@ -235,7 +237,7 @@ uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t
                     } while (uSourceCoordinate == uDestinationCoordinate);
                 }
                 break;
-            case(EMERALD_TELEPORTER_GREEN):
+            case(ELEMENT_TELEPORTER_GREEN):
                 if (Playfield.uTeleporterGreenCounter == 2) {
                     if (Playfield.puTeleporterGreenCoordinates[0] != uSourceCoordinate) {
                         uDestinationCoordinate = Playfield.puTeleporterGreenCoordinates[0];
@@ -249,7 +251,7 @@ uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t
                     } while (uSourceCoordinate == uDestinationCoordinate);
                 }
                 break;
-            case(EMERALD_TELEPORTER_BLUE):
+            case(ELEMENT_TELEPORTER_BLUE):
                  if (Playfield.uTeleporterBlueCounter == 2) {
                     if (Playfield.puTeleporterBlueCoordinates[0] != uSourceCoordinate) {
                         uDestinationCoordinate = Playfield.puTeleporterBlueCoordinates[0];
@@ -265,35 +267,35 @@ uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t
                 break;
         }
     }
-    if (uDestinationCoordinate != EMERALD_INVALID_TELEPORTER_COORDINATE) {
+    if (uDestinationCoordinate != INVALID_TELEPORTER_COORDINATE) {
         // Ziel-Teleporter konnte gewählt werden -> jetzt prüfen, ob Feld neben Teleporter frei ist
         switch (uAnimation) {
-            case (EMERALD_ANIM_UP):
+            case (ANIM_UP):
                 // Ist über Ziel-Teleporter besetzt?
                 if (!IS_SPACE(uDestinationCoordinate - Playfield.uLevel_X_Dimension)) {
-                    uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+                    uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
                 }
                 break;
-            case (EMERALD_ANIM_DOWN):
+            case (ANIM_DOWN):
                 // Ist unter Ziel-Teleporter besetzt?
                 if (!IS_SPACE(uDestinationCoordinate + Playfield.uLevel_X_Dimension)) {
-                    uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+                    uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
                 }
                 break;
-            case (EMERALD_ANIM_LEFT):
+            case (ANIM_LEFT):
                 // Ist links neben Ziel-Teleporter besetzt?
                 if (!IS_SPACE(uDestinationCoordinate - 1)) {
-                    uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+                    uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
                 }
                 break;
-            case (EMERALD_ANIM_RIGHT):
+            case (ANIM_RIGHT):
                 // Ist rechts neben Ziel-Teleporter besetzt?
                 if (!IS_SPACE(uDestinationCoordinate + 1)) {
-                    uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+                    uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
                 }
                 break;
             default:
-                uDestinationCoordinate = EMERALD_INVALID_TELEPORTER_COORDINATE;
+                uDestinationCoordinate = INVALID_TELEPORTER_COORDINATE;
                 break;
         }
     }

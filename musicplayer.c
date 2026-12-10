@@ -960,7 +960,7 @@ ModPlayerStatus_t *InitMOD(const uint8_t *mod, uint32_t samplerate) {
 		channels = ((signature >> 24) & 0xF) * 10 + ((signature >> 16) & 0xF);
 	}
 
-	if(channels == 0 || channels >= CHANNELS) {
+	if(channels == 0 || channels >= MODPLAY_CHANNELS) {
 		return NULL;
 	}
 

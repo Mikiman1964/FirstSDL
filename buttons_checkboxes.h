@@ -48,7 +48,7 @@ void FreeButton(char *pszLabel);
 void FreeAllButtons(void);
 int32_t GetButtonIndex(char *pszLabel);
 int32_t GetFreeButtonIndex(void);
-int32_t CreateButton(char *pszLabel, char *pszText,uint32_t uXpos, int32_t uYpos, bool bActive, bool bWaitRelease);
+int32_t CreateButton(char *pszLabel, char *pszText, uint32_t uXpos, int32_t uYpos, bool bActive, bool bWaitRelease);
 int32_t SetButtonActivity(char *pszLabel, bool bActive);
 int32_t SetButtonPosition(char *pszLabel, uint32_t uXpos, uint32_t uYpos);
 int32_t ShowButtons(bool bAbsolute);

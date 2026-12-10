@@ -25,7 +25,7 @@ extern CONFIG Config;
 
 uint32_t g_LevelgroupFilesCount;
 uint32_t ge_TotalLevelCount;
-LEVELGROUPFILE LevelgroupFiles[EMERALD_MAX_LEVELGROUPFILES];
+LEVELGROUPFILE LevelgroupFiles[MAX_LEVELGROUPFILES];
 LEVELGROUP SelectedLevelgroup;
 
 NAMES Names;
@@ -43,7 +43,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-int32_t GetLeveldimensionFromXml(ezxml_t xml,uint32_t *puX,uint32_t *puY) {
+int32_t GetLeveldimensionFromXml(ezxml_t xml, uint32_t *puX, uint32_t *puY) {
     int32_t nErrorCode;
     int32_t nX;
     int32_t nY;
@@ -109,7 +109,7 @@ int32_t GetMemoryForPlayfield(void) {
         (Playfield.pLastYamSlimeDirection != NULL)) {
             memset(Playfield.pLevel,0,Playfield.uLevel_XY_Dimension * sizeof(uint16_t));
             memset(Playfield.pInvalidElement,0,Playfield.uLevel_XY_Dimension * sizeof(uint16_t));
-            memset(Playfield.pSlimeElement,0,Playfield.uLevel_XY_Dimension * sizeof(uint16_t));   // EMERALD_NONE
+            memset(Playfield.pSlimeElement,0,Playfield.uLevel_XY_Dimension * sizeof(uint16_t));   // ELEMENT_NONE
             memset(Playfield.pStatusAnimation,0,Playfield.uLevel_XY_Dimension * sizeof(uint32_t));
             memset(Playfield.pLastStatusAnimation,0,Playfield.uLevel_XY_Dimension * sizeof(uint32_t));
             memset(Playfield.pLastYamSlimeDirection,0,Playfield.uLevel_XY_Dimension);
@@ -155,8 +155,8 @@ int32_t GetTitleAuthorVersionHashFromXml(ezxml_t xml) {
             uLen = (uint32_t)strlen(pAttr);
             if (uLen == 0) {
                 strcpy(Playfield.szLevelTitle,"UNKNOWN TITLE");
-            } else if (uLen > EMERALD_TITLE_LEN) {
-                memcpy(Playfield.szLevelTitle,pAttr,EMERALD_TITLE_LEN);
+            } else if (uLen > MAX_LEVEL_TITLE_LEN) {
+                memcpy(Playfield.szLevelTitle,pAttr,MAX_LEVEL_TITLE_LEN);
             } else {
                 strcpy(Playfield.szLevelTitle,pAttr);
             }
@@ -166,8 +166,8 @@ int32_t GetTitleAuthorVersionHashFromXml(ezxml_t xml) {
                 uLen = (uint32_t)strlen(pAttr);
                 if (uLen == 0) {
                     strcpy(Playfield.szLevelAuthor,"UNKNOWN AUTHOR");
-                } else if (uLen > EMERALD_AUTHOR_LEN) {
-                    memcpy(Playfield.szLevelAuthor,pAttr,EMERALD_AUTHOR_LEN);
+                } else if (uLen > MAX_LEVEL_AUTHOR_LEN) {
+                    memcpy(Playfield.szLevelAuthor,pAttr,MAX_LEVEL_AUTHOR_LEN);
                 } else {
                     strcpy(Playfield.szLevelAuthor,pAttr);
                 }
@@ -175,7 +175,7 @@ int32_t GetTitleAuthorVersionHashFromXml(ezxml_t xml) {
                 if (node != NULL) {
                     pAttr = node->txt;
                     uLen = (uint32_t)strlen(pAttr);
-                    if ((uLen == 0) || (uLen > EMERALD_VERSION_LEN)) {
+                    if ((uLen == 0) || (uLen > PROGRAM_VERSION_LEN)) {
                         strcpy(Playfield.szVersion,"00.00");
                     } else {
                         strcpy(Playfield.szVersion,pAttr);
@@ -648,18 +648,18 @@ int32_t GetConveyorBeltSettingsFromXml(ezxml_t xml) {
             if ((node != NULL) && (node2 != NULL)) {
                 pAttr = node->txt;      // "off", "left" oder "right"
                 if (strcmp(pAttr,"left") == 0) {
-                    Playfield.uConveyorbeltRedState = EMERALD_CONVEYORBELT_LEFT;
-                    Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                    Playfield.uConveyorbeltRedState = ELEMENT_CONVEYORBELT_LEFT;
+                    Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                 } else if (strcmp(pAttr,"right") == 0) {
-                    Playfield.uConveyorbeltRedState = EMERALD_CONVEYORBELT_RIGHT;
-                    Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                    Playfield.uConveyorbeltRedState = ELEMENT_CONVEYORBELT_RIGHT;
+                    Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                 } else {
-                    Playfield.uConveyorbeltRedState = EMERALD_CONVEYORBELT_OFF;
+                    Playfield.uConveyorbeltRedState = ELEMENT_CONVEYORBELT_OFF;
                     pAttr = node2->txt; // "left" oder "right"
                     if (strcmp(pAttr,"left") == 0) {
-                        Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                        Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                     } else {
-                        Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                        Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                     }
                 }
                 color = ezxml_child(conveyorbelt,"green");
@@ -669,18 +669,18 @@ int32_t GetConveyorBeltSettingsFromXml(ezxml_t xml) {
                     if ((node != NULL) && (node2 != NULL)) {
                         pAttr = node->txt;      // "off", "left" oder "right"
                         if (strcmp(pAttr,"left") == 0) {
-                            Playfield.uConveyorbeltGreenState = EMERALD_CONVEYORBELT_LEFT;
-                            Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                            Playfield.uConveyorbeltGreenState = ELEMENT_CONVEYORBELT_LEFT;
+                            Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                         } else if (strcmp(pAttr,"right") == 0) {
-                            Playfield.uConveyorbeltGreenState = EMERALD_CONVEYORBELT_RIGHT;
-                            Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                            Playfield.uConveyorbeltGreenState = ELEMENT_CONVEYORBELT_RIGHT;
+                            Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                         } else {
-                            Playfield.uConveyorbeltGreenState = EMERALD_CONVEYORBELT_OFF;
+                            Playfield.uConveyorbeltGreenState = ELEMENT_CONVEYORBELT_OFF;
                             pAttr = node2->txt; // "left" oder "right"
                             if (strcmp(pAttr,"left") == 0) {
-                                Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                                Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                             } else {
-                                Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                                Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                             }
                         }
                         color = ezxml_child(conveyorbelt,"blue");
@@ -690,18 +690,18 @@ int32_t GetConveyorBeltSettingsFromXml(ezxml_t xml) {
                             if ((node != NULL) && (node2 != NULL)) {
                                 pAttr = node->txt;      // "off", "left" oder "right"
                                 if (strcmp(pAttr,"left") == 0) {
-                                    Playfield.uConveyorbeltBlueState = EMERALD_CONVEYORBELT_LEFT;
-                                    Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                                    Playfield.uConveyorbeltBlueState = ELEMENT_CONVEYORBELT_LEFT;
+                                    Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                                 } else if (strcmp(pAttr,"right") == 0) {
-                                    Playfield.uConveyorbeltBlueState = EMERALD_CONVEYORBELT_RIGHT;
-                                    Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                                    Playfield.uConveyorbeltBlueState = ELEMENT_CONVEYORBELT_RIGHT;
+                                    Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                                 } else {
-                                    Playfield.uConveyorbeltBlueState = EMERALD_CONVEYORBELT_OFF;
+                                    Playfield.uConveyorbeltBlueState = ELEMENT_CONVEYORBELT_OFF;
                                     pAttr = node2->txt; // "left" oder "right"
                                     if (strcmp(pAttr,"left") == 0) {
-                                        Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                                        Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                                     } else {
-                                        Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                                        Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                                     }
                                 }
                                 color = ezxml_child(conveyorbelt,"yellow");
@@ -711,18 +711,18 @@ int32_t GetConveyorBeltSettingsFromXml(ezxml_t xml) {
                                     if ((node != NULL) && (node2 != NULL)) {
                                         pAttr = node->txt;      // "off", "left" oder "right"
                                         if (strcmp(pAttr,"left") == 0) {
-                                            Playfield.uConveyorbeltYellowState = EMERALD_CONVEYORBELT_LEFT;
-                                            Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                                            Playfield.uConveyorbeltYellowState = ELEMENT_CONVEYORBELT_LEFT;
+                                            Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                                         } else if (strcmp(pAttr,"right") == 0) {
-                                            Playfield.uConveyorbeltYellowState = EMERALD_CONVEYORBELT_RIGHT;
-                                            Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                                            Playfield.uConveyorbeltYellowState = ELEMENT_CONVEYORBELT_RIGHT;
+                                            Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                                         } else {
-                                            Playfield.uConveyorbeltYellowState = EMERALD_CONVEYORBELT_OFF;
+                                            Playfield.uConveyorbeltYellowState = ELEMENT_CONVEYORBELT_OFF;
                                             pAttr = node2->txt; // "left" oder "right"
                                             if (strcmp(pAttr,"left") == 0) {
-                                                Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+                                                Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
                                             } else {
-                                                Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_RIGHT;
+                                                Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_RIGHT;
                                             }
                                         }
                                         nErrorCode = 0;
@@ -754,14 +754,14 @@ int32_t GetConveyorBeltSettingsFromXml(ezxml_t xml) {
         SDL_Log("%s: error in xml file, 'conveyorbelts' not found",__FUNCTION__);
     }
     if (nErrorCode != 0) {
-        Playfield.uConveyorbeltRedState = EMERALD_CONVEYORBELT_OFF;
-        Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-        Playfield.uConveyorbeltGreenState = EMERALD_CONVEYORBELT_OFF;
-        Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-        Playfield.uConveyorbeltBlueState = EMERALD_CONVEYORBELT_OFF;
-        Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-        Playfield.uConveyorbeltYellowState = EMERALD_CONVEYORBELT_OFF;
-        Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+        Playfield.uConveyorbeltRedState = ELEMENT_CONVEYORBELT_OFF;
+        Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+        Playfield.uConveyorbeltGreenState = ELEMENT_CONVEYORBELT_OFF;
+        Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+        Playfield.uConveyorbeltBlueState = ELEMENT_CONVEYORBELT_OFF;
+        Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+        Playfield.uConveyorbeltYellowState = ELEMENT_CONVEYORBELT_OFF;
+        Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
     } else {
         /*
         SDL_Log("All OK:");
@@ -963,7 +963,7 @@ int32_t GetReplicatorLighbarrierSettingsFromXml(ezxml_t xml) {
 /*----------------------------------------------------------------------------
 Name:           GetLetterMessagesFromXml
 ------------------------------------------------------------------------------
-Beschreibung: Ermittelt alle Nachrichten für das Element 'Briefumschlag', EMERALD_MESSAGE_1 bis EMERALD_MESSAGE_8
+Beschreibung: Ermittelt alle Nachrichten für das Element 'Briefumschlag', ELEMENT_MESSAGE_1 bis ELEMENT_MESSAGE_8
                und trägt diese in die Struktur Playfield.x ein.
 Parameter
       Eingang: xml, ezxml_t, gültiges XML-Handle
@@ -987,7 +987,7 @@ int32_t GetLetterMessagesFromXml(ezxml_t xml) {
     if (xml != NULL) {
         messages = ezxml_child(xml,"messages");
         if (messages != NULL) {
-            for (I = 1; (I <= EMERALD_MAX_MESSAGES) && (nErrorCode == -1); I++) {
+            for (I = 1; (I <= MAX_MESSAGES) && (nErrorCode == -1); I++) {
                szM[1] = I + 0x30;
                messagenr = ezxml_child(messages,szM);
                if (messagenr != NULL) {
@@ -1059,9 +1059,9 @@ int32_t GetQuicksaveFromXml(ezxml_t xml) {
 /*----------------------------------------------------------------------------
 Name:           GetTreasureChestElementsFromXml
 ------------------------------------------------------------------------------
-Beschreibung: Ermittelt alle Elemente für das Element 'Schatztruhe', EMERALD_TREASURECHEST_1 bis EMERALD_TREASURECHEST_8
+Beschreibung: Ermittelt alle Elemente für das Element 'Schatztruhe', ELEMENT_TREASURECHEST_1 bis ELEMENT_TREASURECHEST_8
               und trägt diese in die Struktur Playfield.x ein.
-              Können die Elemente nicht ermittelt werden, so werden diese auf EMERALD_SPACE gesetzt.
+              Können die Elemente nicht ermittelt werden, so werden diese auf ELEMENT_SPACE gesetzt.
 Parameter
       Eingang: xml, ezxml_t, gültiges XML-Handle
       Ausgang: -
@@ -1078,15 +1078,15 @@ int32_t GetTreasureChestElementsFromXml(ezxml_t xml) {
     char szTc[32];    // 'tc1' bis 'tc8', bzw. 'tc1_warn' bis 'tc8_warn'
 
     // Default-Werte für Schatztruhen-Elemente setzen
-    for (I = 0; I < EMERALD_MAX_TREASURECHESTS; I++) {
-        Playfield.uTreasureChestElement[I] = EMERALD_SPACE;
+    for (I = 0; I < MAX_TREASURECHESTS; I++) {
+        Playfield.uTreasureChestElement[I] = ELEMENT_SPACE;
         Playfield.bTreasureChestWarn[I] = true; // Warnung vor "Monstern" in Schatztruhen per default an.
     }
     nErrorCode = -1;
     if (xml != NULL) {
         treasurechests = ezxml_child(xml,"treasurechests");
         if (treasurechests != NULL) {
-            for (I = 1; (I <= EMERALD_MAX_TREASURECHESTS) && (nErrorCode == -1); I++) {
+            for (I = 1; (I <= MAX_TREASURECHESTS) && (nErrorCode == -1); I++) {
                 sprintf(szTc,"tc%u",I);
                 treasurechestnr = ezxml_child(treasurechests,szTc);
                 if (treasurechestnr != NULL) {
@@ -1144,7 +1144,7 @@ int32_t GetYamExplosionsFromXml(ezxml_t xml) {
     if (yams != NULL) {
         pAttr = yams->txt;
         nNum = strtol(pAttr,NULL,10);
-        if ((nNum > 0) && (nNum <= EMERALD_MAX_YAM_EXPLOSIONS)) {
+        if ((nNum > 0) && (nNum <= MAX_YAM_EXPLOSIONS)) {
             Playfield.uMaxYamExplosionIndex = (uint32_t)nNum - 1;
             yams = ezxml_child(xml,"yam_explosions");
             if (yams != NULL) {
@@ -1274,7 +1274,7 @@ Parameter
 Rückgabewert:  ezxml_t, NULL = Fehler, sonst Tag auf Level
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-ezxml_t GetLevelTag(ezxml_t xml,uint32_t uLevelNumber) {
+ezxml_t GetLevelTag(ezxml_t xml, uint32_t uLevelNumber) {
     char szLevelNumberTag[16];              // level000
 
     sprintf(szLevelNumberTag,"level%03u",uLevelNumber);
@@ -1309,20 +1309,20 @@ int32_t InitialisePlayfield(uint32_t uLevelNumber) {
     nErrorCode = -1;
     memset(&Playfield,0,sizeof(Playfield));
     InitYamExplosions(Playfield.YamExplosions);
-    Playfield.uReplicatorRedObject = EMERALD_SPACE;
-    Playfield.uReplicatorGreenObject = EMERALD_SPACE;
-    Playfield.uReplicatorBlueObject = EMERALD_SPACE;
-    Playfield.uReplicatorYellowObject = EMERALD_SPACE;
-    Playfield.uConveyorbeltRedState = EMERALD_CONVEYORBELT_OFF;
-    Playfield.uConveyorbeltGreenState = EMERALD_CONVEYORBELT_OFF;
-    Playfield.uConveyorbeltBlueState = EMERALD_CONVEYORBELT_OFF;
-    Playfield.uConveyorbeltYellowState = EMERALD_CONVEYORBELT_OFF;
-    Playfield.uConveyorbeltRedDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-    Playfield.uConveyorbeltGreenDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-    Playfield.uConveyorbeltBlueDirection = EMERALD_CONVEYORBELT_TO_LEFT;
-    Playfield.uConveyorbeltYellowDirection = EMERALD_CONVEYORBELT_TO_LEFT;
+    Playfield.uReplicatorRedObject = ELEMENT_SPACE;
+    Playfield.uReplicatorGreenObject = ELEMENT_SPACE;
+    Playfield.uReplicatorBlueObject = ELEMENT_SPACE;
+    Playfield.uReplicatorYellowObject = ELEMENT_SPACE;
+    Playfield.uConveyorbeltRedState = ELEMENT_CONVEYORBELT_OFF;
+    Playfield.uConveyorbeltGreenState = ELEMENT_CONVEYORBELT_OFF;
+    Playfield.uConveyorbeltBlueState = ELEMENT_CONVEYORBELT_OFF;
+    Playfield.uConveyorbeltYellowState = ELEMENT_CONVEYORBELT_OFF;
+    Playfield.uConveyorbeltRedDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+    Playfield.uConveyorbeltGreenDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+    Playfield.uConveyorbeltBlueDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
+    Playfield.uConveyorbeltYellowDirection = ELEMENT_CONVEYORBELT_TO_LEFT;
     Playfield.bInitOK = false;
-    for (I = 0; I < EMERALD_MAX_MESSAGES; I++) {
+    for (I = 0; I < MAX_MESSAGES; I++) {
         Playfield.pMessage[I] = NULL;
     }
     if ((SelectedLevelgroup.bOK) && (uLevelNumber < SelectedLevelgroup.uLevelCount)) {
@@ -1360,7 +1360,7 @@ int32_t InitialisePlayfield(uint32_t uLevelNumber) {
                                                                                 Playfield.bInitOK = (nErrorCode == 0);
                                                                                 // Die Schatztruhen sind später dazu gekommen. Damit alte Levels kompatibel bleiben,
                                                                                 // wird beim Auslesen der Schatztruhen-Elemente kein Fehler zurückgegeben.
-                                                                                // Ist ein Auslesen nicht möglich, wird jedes Schatztruhen-Element auf EMERALD_SPACE
+                                                                                // Ist ein Auslesen nicht möglich, wird jedes Schatztruhen-Element auf ELEMENT_SPACE
                                                                                 // gesetzt.
                                                                                 if (Playfield.bInitOK) {
                                                                                     GetTreasureChestElementsFromXml(level);
@@ -1424,7 +1424,7 @@ int32_t InitialisePlayfield(uint32_t uLevelNumber) {
         Playfield.uShowMessageNo = 0;
         Playfield.uYamExplosion = 0;          // Aktuelle YAM-Explosion
         Playfield.uDynamitePos = 0xFFFFFFFF;  // lineare Koordinate des manuell gezündeten Dynamits durch den Man, 0xFFFFFFFF = keine Zündung
-        Playfield.uDynamiteStatusAnim = EMERALD_ANIM_STAND; // Status/Animation für manuell gezündetes Dynamit
+        Playfield.uDynamiteStatusAnim = ANIM_STAND; // Status/Animation für manuell gezündetes Dynamit
         InitRollUnderground();
         SetCentralExplosionCoordinates();
         SetCentralMegaExplosionCoordinates();
@@ -1577,7 +1577,7 @@ void SetCentralMegaExplosionCoordinates(void) {
 /*----------------------------------------------------------------------------
 Name:           InitYamExplosions
 ------------------------------------------------------------------------------
-Beschreibung: Stellt für alle Yam-Explosionen das Element auf EMERALD_SPACE.
+Beschreibung: Stellt für alle Yam-Explosionen das Element auf ELEMENT_SPACE.
 Parameter
       Eingang: -
       Ausgang: -
@@ -1588,9 +1588,9 @@ void InitYamExplosions(YAMEXPLOSION *pYamExplosions) {
     uint32_t I;     // Yam-Explosion
     uint32_t E;     // Element einer Yam-Explosion
 
-    for (I = 0; I < EMERALD_MAX_YAM_EXPLOSIONS; I++) {
+    for (I = 0; I < MAX_YAM_EXPLOSIONS; I++) {
         for (E = 0; E < 9; E++) {
-            pYamExplosions[I].uElement[E] = EMERALD_SPACE;
+            pYamExplosions[I].uElement[E] = ELEMENT_SPACE;
         }
     }
 }
@@ -1614,22 +1614,22 @@ void SetPipeLevel(void) {
     for (I = 0; I < (Playfield.uLevel_XY_Dimension); I++) {
         uElement = Playfield.pLevel[I];
         switch (uElement) {
-            case (EMERALD_PIPE_UP_DOWN):
-            case (EMERALD_PIPE_LEFT_RIGHT):
-            case (EMERALD_PIPE_LEFT_UP):
-            case (EMERALD_PIPE_LEFT_DOWN):
-            case (EMERALD_PIPE_RIGHT_UP):
-            case (EMERALD_PIPE_RIGHT_DOWN):
-            case (EMERALD_PIPE_LEFT_UP_DOWN):
-            case (EMERALD_PIPE_RIGHT_UP_DOWN):
-            case (EMERALD_PIPE_LEFT_RIGHT_UP):
-            case (EMERALD_PIPE_LEFT_RIGHT_DOWN):
-            case (EMERALD_PIPE_LEFT_RIGHT_UP_DOWN):
+            case (ELEMENT_PIPE_UP_DOWN):
+            case (ELEMENT_PIPE_LEFT_RIGHT):
+            case (ELEMENT_PIPE_LEFT_UP):
+            case (ELEMENT_PIPE_LEFT_DOWN):
+            case (ELEMENT_PIPE_RIGHT_UP):
+            case (ELEMENT_PIPE_RIGHT_DOWN):
+            case (ELEMENT_PIPE_LEFT_UP_DOWN):
+            case (ELEMENT_PIPE_RIGHT_UP_DOWN):
+            case (ELEMENT_PIPE_LEFT_RIGHT_UP):
+            case (ELEMENT_PIPE_LEFT_RIGHT_DOWN):
+            case (ELEMENT_PIPE_LEFT_RIGHT_UP_DOWN):
                 Playfield.pPipeLevel[I] = uElement;
-                Playfield.pLevel[I] = EMERALD_SPACE;
+                Playfield.pLevel[I] = ELEMENT_SPACE;
                 break;
             default:
-                Playfield.pPipeLevel[I] = EMERALD_SPACE;
+                Playfield.pPipeLevel[I] = ELEMENT_SPACE;
         }
     }
 }
@@ -1710,11 +1710,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
         uElement = pLevel[nI];
         switch (uElement) {
             // Roter Replikator
-            case (EMERALD_REPLICATOR_RED_TOP_LEFT):
+            case (ELEMENT_REPLICATOR_RED_TOP_LEFT):
                 if ((nI + 1) <= nMaxIndex) {
-                    if (pLevel[nI + 1] == EMERALD_REPLICATOR_RED_TOP_MID) {
+                    if (pLevel[nI + 1] == ELEMENT_REPLICATOR_RED_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_RED_BOTTOM_LEFT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_RED_BOTTOM_LEFT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1727,11 +1727,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_RED_TOP_MID):
+            case (ELEMENT_REPLICATOR_RED_TOP_MID):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_RED_TOP_LEFT) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_RED_TOP_LEFT) {
                         if ((nI + 1) <= nMaxIndex) {
-                            if (pLevel[nI + 1] != EMERALD_REPLICATOR_RED_TOP_RIGHT) {
+                            if (pLevel[nI + 1] != ELEMENT_REPLICATOR_RED_TOP_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1744,11 +1744,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_RED_TOP_RIGHT):
+            case (ELEMENT_REPLICATOR_RED_TOP_RIGHT):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_RED_TOP_MID) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_RED_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_RED_BOTTOM_RIGHT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1761,18 +1761,18 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_RED_BOTTOM_LEFT):
+            case (ELEMENT_REPLICATOR_RED_BOTTOM_LEFT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_RED_TOP_LEFT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_RED_TOP_LEFT) {
                         nErrorCode = -1;
                     }
                 } else {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_RED_BOTTOM_RIGHT):
+            case (ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_RED_TOP_RIGHT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_RED_TOP_RIGHT) {
                         nErrorCode = -1;
                     }
                 } else {
@@ -1780,11 +1780,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             // Grüner Replikator
-            case (EMERALD_REPLICATOR_GREEN_TOP_LEFT):
+            case (ELEMENT_REPLICATOR_GREEN_TOP_LEFT):
                 if ((nI + 1) <= nMaxIndex) {
-                    if (pLevel[nI + 1] == EMERALD_REPLICATOR_GREEN_TOP_MID) {
+                    if (pLevel[nI + 1] == ELEMENT_REPLICATOR_GREEN_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1797,11 +1797,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_GREEN_TOP_MID):
+            case (ELEMENT_REPLICATOR_GREEN_TOP_MID):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_GREEN_TOP_LEFT) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_GREEN_TOP_LEFT) {
                         if ((nI + 1) <= nMaxIndex) {
-                            if (pLevel[nI + 1] != EMERALD_REPLICATOR_GREEN_TOP_RIGHT) {
+                            if (pLevel[nI + 1] != ELEMENT_REPLICATOR_GREEN_TOP_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1814,11 +1814,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_GREEN_TOP_RIGHT):
+            case (ELEMENT_REPLICATOR_GREEN_TOP_RIGHT):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_GREEN_TOP_MID) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_GREEN_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1831,18 +1831,18 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT):
+            case (ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_GREEN_TOP_LEFT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_GREEN_TOP_LEFT) {
                         nErrorCode = -1;
                     }
                 } else {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT):
+            case (ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_GREEN_TOP_RIGHT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_GREEN_TOP_RIGHT) {
                         nErrorCode = -1;
                     }
                 } else {
@@ -1850,11 +1850,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             // Blauer Replikator
-            case (EMERALD_REPLICATOR_BLUE_TOP_LEFT):
+            case (ELEMENT_REPLICATOR_BLUE_TOP_LEFT):
                 if ((nI + 1) <= nMaxIndex) {
-                    if (pLevel[nI + 1] == EMERALD_REPLICATOR_BLUE_TOP_MID) {
+                    if (pLevel[nI + 1] == ELEMENT_REPLICATOR_BLUE_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1867,11 +1867,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_BLUE_TOP_MID):
+            case (ELEMENT_REPLICATOR_BLUE_TOP_MID):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_BLUE_TOP_LEFT) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_BLUE_TOP_LEFT) {
                         if ((nI + 1) <= nMaxIndex) {
-                            if (pLevel[nI + 1] != EMERALD_REPLICATOR_BLUE_TOP_RIGHT) {
+                            if (pLevel[nI + 1] != ELEMENT_REPLICATOR_BLUE_TOP_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1884,11 +1884,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_BLUE_TOP_RIGHT):
+            case (ELEMENT_REPLICATOR_BLUE_TOP_RIGHT):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_BLUE_TOP_MID) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_BLUE_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1901,18 +1901,18 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT):
+            case (ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_BLUE_TOP_LEFT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_BLUE_TOP_LEFT) {
                         nErrorCode = -1;
                     }
                 } else {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT):
+            case (ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_BLUE_TOP_RIGHT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_BLUE_TOP_RIGHT) {
                         nErrorCode = -1;
                     }
                 } else {
@@ -1920,11 +1920,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             // Gelber Replikator
-            case (EMERALD_REPLICATOR_YELLOW_TOP_LEFT):
+            case (ELEMENT_REPLICATOR_YELLOW_TOP_LEFT):
                 if ((nI + 1) <= nMaxIndex) {
-                    if (pLevel[nI + 1] == EMERALD_REPLICATOR_YELLOW_TOP_MID) {
+                    if (pLevel[nI + 1] == ELEMENT_REPLICATOR_YELLOW_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1937,11 +1937,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_YELLOW_TOP_MID):
+            case (ELEMENT_REPLICATOR_YELLOW_TOP_MID):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_YELLOW_TOP_LEFT) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_YELLOW_TOP_LEFT) {
                         if ((nI + 1) <= nMaxIndex) {
-                            if (pLevel[nI + 1] != EMERALD_REPLICATOR_YELLOW_TOP_RIGHT) {
+                            if (pLevel[nI + 1] != ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1954,11 +1954,11 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_YELLOW_TOP_RIGHT):
+            case (ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_REPLICATOR_YELLOW_TOP_MID) {
+                    if (pLevel[nI - 1] == ELEMENT_REPLICATOR_YELLOW_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {
-                            if (pLevel[nI + nXdim] != EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -1971,18 +1971,18 @@ int32_t CheckReplicators(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT):
+            case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_YELLOW_TOP_LEFT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_YELLOW_TOP_LEFT) {
                         nErrorCode = -1;
                     }
                 } else {
                     nErrorCode = -1;
                 }
                 break;
-            case (EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT):
+            case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] != EMERALD_REPLICATOR_YELLOW_TOP_RIGHT) {
+                    if (pLevel[nI - nXdim] != ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT) {
                         nErrorCode = -1;
                     }
                 } else {
@@ -2028,10 +2028,10 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
         uElement = pLevel[nI];
         switch (uElement) {
             /* Auskommentiert: Element darf ab V 1.15 als Einzelelement gesetzt sein
-            case (EMERALD_ACIDPOOL_TOP_LEFT):
+            case (ELEMENT_ACIDPOOL_TOP_LEFT):
                 if ((nI + nXdim) <= nMaxIndex) {     // Schließt folgende Prüfung (I + 1) mit ein
-                    if (pLevel[nI + nXdim] == EMERALD_ACIDPOOL_BOTTOM_LEFT) {
-                        if (pLevel[nI + 1] != EMERALD_ACIDPOOL_TOP_MID) {
+                    if (pLevel[nI + nXdim] == ELEMENT_ACIDPOOL_BOTTOM_LEFT) {
+                        if (pLevel[nI + 1] != ELEMENT_ACIDPOOL_TOP_MID) {
                             nErrorCode = -1;
                         }
                     } else {
@@ -2042,12 +2042,12 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             */
-            case (EMERALD_ACIDPOOL_TOP_MID):
+            case (ELEMENT_ACIDPOOL_TOP_MID):
                 if ((nI - 1) >= 0) {
-                    if ((pLevel[nI - 1] == EMERALD_ACIDPOOL_TOP_MID) || (pLevel[nI - 1] == EMERALD_ACIDPOOL_TOP_LEFT)) {
+                    if ((pLevel[nI - 1] == ELEMENT_ACIDPOOL_TOP_MID) || (pLevel[nI - 1] == ELEMENT_ACIDPOOL_TOP_LEFT)) {
                         if ((nI + nXdim) <= nMaxIndex) {     // Schließt folgende Prüfung (I + 1) mit ein
-                            if (pLevel[nI + nXdim] == EMERALD_ACIDPOOL_BOTTOM_MID) {
-                                if ((pLevel[nI + 1] != EMERALD_ACIDPOOL_TOP_MID) && (pLevel[nI + 1] != EMERALD_ACIDPOOL_TOP_RIGHT)) {
+                            if (pLevel[nI + nXdim] == ELEMENT_ACIDPOOL_BOTTOM_MID) {
+                                if ((pLevel[nI + 1] != ELEMENT_ACIDPOOL_TOP_MID) && (pLevel[nI + 1] != ELEMENT_ACIDPOOL_TOP_RIGHT)) {
                                     nErrorCode = -1;
                                 }
                             } else {
@@ -2064,11 +2064,11 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             /* Auskommentiert: Element darf ab V 1.15 als Einzelelement gesetzt sein
-            case (EMERALD_ACIDPOOL_TOP_RIGHT):
+            case (ELEMENT_ACIDPOOL_TOP_RIGHT):
                 if ((nI - 1) >= 0) {
-                    if (pLevel[nI - 1] == EMERALD_ACIDPOOL_TOP_MID) {
+                    if (pLevel[nI - 1] == ELEMENT_ACIDPOOL_TOP_MID) {
                         if ((nI + nXdim) <= nMaxIndex) {     // Schließt folgende Prüfung (I + 1) mit ein
-                            if (pLevel[nI + nXdim] != EMERALD_ACIDPOOL_BOTTOM_RIGHT) {
+                            if (pLevel[nI + nXdim] != ELEMENT_ACIDPOOL_BOTTOM_RIGHT) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -2083,11 +2083,11 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 break;
             */
             /* Auskommentiert: Element darf ab V 1.14 als Einzelelement gesetzt sein
-            case (EMERALD_ACIDPOOL_BOTTOM_LEFT):
+            case (ELEMENT_ACIDPOOL_BOTTOM_LEFT):
                 if ((nI - nXdim) >= 0) {
-                    if (pLevel[nI - nXdim] == EMERALD_ACIDPOOL_TOP_LEFT) {
+                    if (pLevel[nI - nXdim] == ELEMENT_ACIDPOOL_TOP_LEFT) {
                         if ((nI + 1) <= nMaxIndex) {
-                            if (pLevel[nI + 1] != EMERALD_ACIDPOOL_BOTTOM_MID) {
+                            if (pLevel[nI + 1] != ELEMENT_ACIDPOOL_BOTTOM_MID) {
                                 nErrorCode = -1;
                             }
                         } else {
@@ -2101,12 +2101,12 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             */
-            case (EMERALD_ACIDPOOL_BOTTOM_MID):
+            case (ELEMENT_ACIDPOOL_BOTTOM_MID):
                 if ((nI - nXdim) >= 0) { // Schließt folgende Prüfung (I - 1) mit ein
-                    if (pLevel[nI - nXdim] == EMERALD_ACIDPOOL_TOP_MID) {
-                        if ((pLevel[nI - 1] == EMERALD_ACIDPOOL_BOTTOM_MID) || (pLevel[nI - 1] == EMERALD_ACIDPOOL_BOTTOM_LEFT)) {
+                    if (pLevel[nI - nXdim] == ELEMENT_ACIDPOOL_TOP_MID) {
+                        if ((pLevel[nI - 1] == ELEMENT_ACIDPOOL_BOTTOM_MID) || (pLevel[nI - 1] == ELEMENT_ACIDPOOL_BOTTOM_LEFT)) {
                             if ((nI + 1) <= nMaxIndex) {
-                                if ((pLevel[nI + 1] != EMERALD_ACIDPOOL_BOTTOM_MID) && (pLevel[nI + 1] != EMERALD_ACIDPOOL_BOTTOM_RIGHT)) {
+                                if ((pLevel[nI + 1] != ELEMENT_ACIDPOOL_BOTTOM_MID) && (pLevel[nI + 1] != ELEMENT_ACIDPOOL_BOTTOM_RIGHT)) {
                                     nErrorCode = -1;
                                 }
                             } else {
@@ -2123,10 +2123,10 @@ int32_t CheckAcidPools(uint16_t *pLevel, int32_t nXdim, int32_t nYdim) {
                 }
                 break;
             /* Auskommentiert: Element darf ab V 1.14 als Einzelelement gesetzt sein
-            case (EMERALD_ACIDPOOL_BOTTOM_RIGHT):
+            case (ELEMENT_ACIDPOOL_BOTTOM_RIGHT):
                 if ((nI - nXdim) >= 0) { // Schließt folgende Prüfung (I - 1) mit ein
-                    if (pLevel[nI - nXdim] == EMERALD_ACIDPOOL_TOP_RIGHT) {
-                        if (pLevel[nI - 1] != EMERALD_ACIDPOOL_BOTTOM_MID) {
+                    if (pLevel[nI - nXdim] == ELEMENT_ACIDPOOL_TOP_RIGHT) {
+                        if (pLevel[nI - 1] != ELEMENT_ACIDPOOL_BOTTOM_MID) {
                             nErrorCode = -1;
                         }
                     } else {
@@ -2171,7 +2171,7 @@ int32_t GetManCoordinates(uint16_t *pLevel, uint32_t uXdim, uint32_t uYdim, uint
     if (pLevel != NULL) {
         // Prüfen, ob sich genau ein Man im Level befindet
         for (I = 0; I < (uXdim * uYdim); I++) {
-            if (pLevel[I] == EMERALD_MAN) {
+            if (pLevel[I] == ELEMENT_MAN) {
                 uLinCoordinate = I;
                 uManCount++;
             }
@@ -2209,8 +2209,8 @@ void CloseAllDoors(void) {
     uint32_t I;                 // Index im Level
 
     for (I = 0; I < (Playfield.uLevel_XY_Dimension); I++) {
-        if (Playfield.pLevel[I] == EMERALD_DOOR_TIME) {
-            Playfield.pStatusAnimation[I] = EMERALD_STATUS_DOOR_CLOSE;
+        if (Playfield.pLevel[I] == ELEMENT_DOOR_TIME) {
+            Playfield.pStatusAnimation[I] = STATUS_DOOR_CLOSE;
         }
     }
 }
@@ -2232,22 +2232,22 @@ void SetActiveDynamite(void) {
 
     for (I = 0; I < (Playfield.uLevel_XY_Dimension); I++) {
         switch (Playfield.pLevel[I]) {
-            case (EMERALD_DYNAMITE_ON):
-            case (EMERALD_DYNAMITE_ON_P1):
-                Playfield.pLevel[I] = EMERALD_DYNAMITE_ON;
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_DYNAMITE_ON_P1;
+            case (ELEMENT_DYNAMITE_ON):
+            case (ELEMENT_DYNAMITE_ON_P1):
+                Playfield.pLevel[I] = ELEMENT_DYNAMITE_ON;
+                Playfield.pStatusAnimation[I] = ANIM_DYNAMITE_ON_P1;
                 break;
-            case (EMERALD_DYNAMITE_ON_P2):
-                Playfield.pLevel[I] = EMERALD_DYNAMITE_ON;
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_DYNAMITE_ON_P2;
+            case (ELEMENT_DYNAMITE_ON_P2):
+                Playfield.pLevel[I] = ELEMENT_DYNAMITE_ON;
+                Playfield.pStatusAnimation[I] = ANIM_DYNAMITE_ON_P2;
                 break;
-            case (EMERALD_DYNAMITE_ON_P3):
-                Playfield.pLevel[I] = EMERALD_DYNAMITE_ON;
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_DYNAMITE_ON_P3;
+            case (ELEMENT_DYNAMITE_ON_P3):
+                Playfield.pLevel[I] = ELEMENT_DYNAMITE_ON;
+                Playfield.pStatusAnimation[I] = ANIM_DYNAMITE_ON_P3;
                 break;
-            case (EMERALD_DYNAMITE_ON_P4):
-                Playfield.pLevel[I] = EMERALD_DYNAMITE_ON;
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_DYNAMITE_ON_P4;
+            case (ELEMENT_DYNAMITE_ON_P4):
+                Playfield.pLevel[I] = ELEMENT_DYNAMITE_ON;
+                Playfield.pStatusAnimation[I] = ANIM_DYNAMITE_ON_P4;
                 break;
         }
     }
@@ -2275,13 +2275,13 @@ void SetTreasureChests(void) {
     for (I = 0; I < (Playfield.uLevel_XY_Dimension); I++) {
         uElement = Playfield.pLevel[I];
         // Truhen-Element gefunden?
-        if ( (uElement >= EMERALD_TREASURECHEST_1) && (uElement < (EMERALD_TREASURECHEST_1 + EMERALD_MAX_TREASURECHESTS)) ) {
-            uChestIndex = uElement - EMERALD_TREASURECHEST_1;
+        if ( (uElement >= ELEMENT_TREASURECHEST_1) && (uElement < (ELEMENT_TREASURECHEST_1 + MAX_TREASURECHESTS)) ) {
+            uChestIndex = uElement - ELEMENT_TREASURECHEST_1;
             uTreasureChestElement = Playfield.uTreasureChestElement[uChestIndex];
             if ((IsElementAlive(uTreasureChestElement)) && (Playfield.bTreasureChestWarn[uChestIndex])) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_UP;
+                Playfield.pStatusAnimation[I] = ANIM_UP;
             } else {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+                Playfield.pStatusAnimation[I] = ANIM_STAND;
             }
         }
     }
@@ -2367,7 +2367,7 @@ void PrintPlayfieldValues(void) {
         printf("FrameCounter:                %u\r\n",Playfield.uFrameCounter);
         printf("MD5 hash for leveldata:      %s\r\n",Playfield.szMd5String);
         // PrintTeleporters();
-        for (I = 0; I < EMERALD_MAX_TREASURECHESTS; I++) {
+        for (I = 0; I < MAX_TREASURECHESTS; I++) {
             printf("TreasureChest[%d]:            %04X, warn:%d\r\n",I + 1,Playfield.uTreasureChestElement[I],Playfield.bTreasureChestWarn[I]);
         }
     } else {
@@ -2388,7 +2388,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-int32_t CalculateLevelGroupMd5Hash(uint8_t *puLevelgroupXml,uint8_t *puMd5Hash) {
+int32_t CalculateLevelGroupMd5Hash(uint8_t *puLevelgroupXml, uint8_t *puMd5Hash) {
     int32_t nErrorCode = -1;
     uint8_t *puLevelgroupMd5TagStart;   // An dieser Stelle startet das Tag <levelgroup_md5_hash>
     MD5Context MD5Leveldata;
@@ -2473,24 +2473,24 @@ int32_t GetLevelgroupFiles(void) {
     ezxml_t levelgroupname,levelcount,levelgrouphash,passwordhash,createdate;
     uint8_t uCalculatedLevelgroupMd5Hash[16];       // berechnet
     uint8_t uLevelgroupMd5Hash[16];                 // gelesen
-    char szFullFilename[EMERALD_MAX_FILENAME_LEN * 2];
+    char szFullFilename[MAX_FILENAME_LEN * 2];
 
     g_LevelgroupFilesCount = 0;
     ge_TotalLevelCount = 0;
     nErrorCode = -1;
-    if ((dir = opendir(EMERALD_LEVELGROUPS_DIRECTORYNAME)) == NULL) {
+    if ((dir = opendir(LEVELGROUPS_DIRECTORYNAME)) == NULL) {
         SDL_Log("%s: can not open current directory, error: %s",__FUNCTION__,strerror(errno));
         return nErrorCode;
     } else {
         nErrorCode = 0;
-        while (((entry = readdir(dir)) != NULL) && (g_LevelgroupFilesCount < EMERALD_MAX_LEVELGROUPFILES) ) {
-            if (strlen(entry->d_name) < EMERALD_MAX_FILENAME_LEN)   {   // Kann gefahrlos Verzeichnisname und Filename addiert werden ?
-                sprintf(szFullFilename,"%s/%s",EMERALD_LEVELGROUPS_DIRECTORYNAME,entry->d_name);
+        while (((entry = readdir(dir)) != NULL) && (g_LevelgroupFilesCount < MAX_LEVELGROUPFILES) ) {
+            if (strlen(entry->d_name) < MAX_FILENAME_LEN)   {   // Kann gefahrlos Verzeichnisname und Filename addiert werden ?
+                sprintf(szFullFilename,"%s/%s",LEVELGROUPS_DIRECTORYNAME,entry->d_name);
                 FilenameLen = strlen(szFullFilename);
             } else {
                 FilenameLen = 0;    // Fehler
             }
-            if ((FilenameLen > 4) && (FilenameLen <= EMERALD_MAX_FILENAME_LEN)) {          // a.xml    muss es wenigstens sein
+            if ((FilenameLen > 4) && (FilenameLen <= MAX_FILENAME_LEN)) {          // a.xml    muss es wenigstens sein
                 // Nur XML-Dateien prüfen
                 if ((memcmp(szFullFilename + FilenameLen - 4,".xml",4) == 0) || (memcmp(szFullFilename + FilenameLen - 4,".XML",4) == 0)) {
                     pXml = ReadFile(szFullFilename,&uXmlLen);
@@ -2513,7 +2513,7 @@ int32_t GetLevelgroupFiles(void) {
                                             // if ((memcmp(uLevelgroupMd5Hash,uCalculatedLevelgroupMd5Hash,16) == 0) || true) {
                                             if (memcmp(uLevelgroupMd5Hash,uCalculatedLevelgroupMd5Hash,16) == 0) {
                                                 strcpy(LevelgroupFiles[g_LevelgroupFilesCount].szFilename,szFullFilename); // Maximale Länge wurde bereits geprüft
-                                                if ((strlen(levelgroupname->txt) > 0) && (strlen(levelgroupname->txt) <= EMERALD_GROUPNAME_LEN)) {
+                                                if ((strlen(levelgroupname->txt) > 0) && (strlen(levelgroupname->txt) <= MAX_LEVELGROUPNAME_LEN)) {
                                                     strcpy(LevelgroupFiles[g_LevelgroupFilesCount].szLevelgroupname,levelgroupname->txt);
                                                 } else {
                                                     strcpy(LevelgroupFiles[g_LevelgroupFilesCount].szLevelgroupname,"NO GROUP NAME");
@@ -2570,8 +2570,8 @@ Seiteneffekte: LevelgroupFiles[].x, g_LevelgroupFilesCount
 ------------------------------------------------------------------------------*/
 void SortLevelGroupsByGroupName(void) {
     // Temporäre Elemente für Tauschvorgang - Start
-    char szFilename[EMERALD_MAX_FILENAME_LEN + 1];
-    char szLevelgroupname[EMERALD_GROUPNAME_LEN + 1];
+    char szFilename[MAX_FILENAME_LEN + 1];
+    char szLevelgroupname[MAX_LEVELGROUPNAME_LEN + 1];
     char szPasswordHash[32 + 1];
     char szCreateTimestamp[15 + 1];                                             // 20230331_133530
     uint8_t uMd5Hash[16];
@@ -2688,7 +2688,7 @@ int32_t SelectLevelgroup(uint8_t *puLevelgroupMd5Hash, bool bReadWriteHighscores
                     leveltitle = ezxml_child(level,"title");
                     levelauthor = ezxml_child(level,"author");
                     if ((leveltitle != NULL) && (levelauthor != NULL)) {
-                        if ((strlen(leveltitle->txt) <= EMERALD_TITLE_LEN) && (strlen(levelauthor->txt) <= EMERALD_AUTHOR_LEN)) {
+                        if ((strlen(leveltitle->txt) <= MAX_LEVEL_TITLE_LEN) && (strlen(levelauthor->txt) <= MAX_LEVEL_AUTHOR_LEN)) {
                             strcpy(SelectedLevelgroup.szLevelTitle[uLevelNumber],leveltitle->txt);
                             strcpy(SelectedLevelgroup.szLevelAuthor[uLevelNumber],levelauthor->txt);
                         } else {
@@ -2782,6 +2782,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: SelectedLevelgroup.x
 ------------------------------------------------------------------------------*/
+/*
 void ShowSelectedLevelgroup(void) {
     uint32_t L;
 
@@ -2799,7 +2800,7 @@ void ShowSelectedLevelgroup(void) {
         SDL_Log("%s: no level group selected",__FUNCTION__);
     }
 }
-
+*/
 
 /*----------------------------------------------------------------------------
 Name:           ShowAvailableLevelgroups
@@ -2812,6 +2813,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: LevelgroupFiles, g_LevelgroupFilesCount
 ------------------------------------------------------------------------------*/
+/*
 void ShowAvailableLevelgroups(void) {
     char szMD5String[32 + 1];
     uint32_t G;
@@ -2827,7 +2829,7 @@ void ShowAvailableLevelgroups(void) {
         SDL_Log("No level groups available");
     }
 }
-
+*/
 
 /*----------------------------------------------------------------------------
 Name:           WriteDefaultNamesFile
@@ -2876,7 +2878,7 @@ int32_t WriteNamesFile(void) {
         uResultHash[I] = MD5Names.digest[I] ^ MD5NameCount.digest[I];
     }
     memcpy(Names.uSecurityHash,uResultHash,16);
-    return WriteFile(EMERALD_NAMES_FILENAME,(uint8_t *)&Names,sizeof(Names),false);
+    return WriteFile(NAMESDAT_FILENAME,(uint8_t *)&Names,sizeof(Names),false);
 }
 
 
@@ -2903,7 +2905,7 @@ int32_t ReadNamesFile(void) {
 
     nErrorCode = -1;
     memset(&Names,0,sizeof(Names));       // löscht auch letzten Spieler
-    pData = ReadFile(EMERALD_NAMES_FILENAME,&uDataLen);     // "names.dat" einlesen
+    pData = ReadFile(NAMESDAT_FILENAME,&uDataLen);     // "names.dat" einlesen
     if (pData != NULL) {
         if (uDataLen == sizeof(Names)) {
             memcpy((uint8_t*)&Names,pData,uDataLen);
@@ -2931,7 +2933,7 @@ int32_t ReadNamesFile(void) {
     if (!bDataOK) {
         nErrorCode = WriteDefaultNamesFile();
     }
-    ShowNames();
+    // ShowNames();
     SAFE_FREE(pData);
     return nErrorCode;
 }
@@ -2940,7 +2942,8 @@ int32_t ReadNamesFile(void) {
 /*----------------------------------------------------------------------------
 Name:           ShowNames
 ------------------------------------------------------------------------------
-Beschreibung: Zeigt alle hinterlegten Namen und deren Anzahl Gruppen-Hashes.
+Beschreibung: Debugfunktion: Zeigt alle hinterlegten Namen und deren Anzahl Gruppen-Hashes.
+
 
 Parameter
       Eingang: -
@@ -2948,6 +2951,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: Names.x
 ------------------------------------------------------------------------------*/
+/*
 void ShowNames(void) {
     uint32_t N;
     uint32_t G;
@@ -2955,10 +2959,9 @@ void ShowNames(void) {
 
     SDL_Log("================== NAMES: %d =================",Names.uNameCount);
     if (Names.uNameCount > 0) {
-
         for (N = 0; N < Names.uNameCount; N++) {
             uHashCount = 0;
-            for (G = 0; G <EMERALD_MAX_LEVELGROUPFILES; G++) {
+            for (G = 0; G < MAX_LEVELGROUPFILES; G++) {
                 if (memcmp(Names.Name[N].GroupHash[G].uHash,"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",16) != 0) {
                     uHashCount++;
                 }
@@ -2969,8 +2972,8 @@ void ShowNames(void) {
         SDL_Log("No Names");
     }
     SDL_Log("=============================================");
-
 }
+*/
 
 
 /*----------------------------------------------------------------------------
@@ -2994,8 +2997,8 @@ int32_t CleanNameHashes(void) {
     uint32_t L;     // Level-Gruppenhash aus Levelgroup.x
     bool bHashFound;
 
-    for (N = 0; N < Names.uNameCount; N++) {                    // Alle Namen prüfen
-        for (G = 0; G <EMERALD_MAX_LEVELGROUPFILES; G++) {      // Alle Hashes dieses Namens prüfen
+    for (N = 0; N < Names.uNameCount; N++) {             // Alle Namen prüfen
+        for (G = 0; G < MAX_LEVELGROUPFILES; G++) {      // Alle Hashes dieses Namens prüfen
             if (memcmp(Names.Name[N].GroupHash[G].uHash,"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",16) != 0) {
                 bHashFound = false;
                 for (L = 0; (L < g_LevelgroupFilesCount) && (!bHashFound); L++) {
@@ -3027,6 +3030,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: Actualplayer.x
 ------------------------------------------------------------------------------*/
+/*
 void ShowActualPlayer(void) {
     char szString[32 + 1];
 
@@ -3047,6 +3051,7 @@ void ShowActualPlayer(void) {
     SDL_Log("=============================================");
 
 }
+*/
 
 
 /*----------------------------------------------------------------------------
@@ -3070,8 +3075,8 @@ int32_t InsertNewName(char *pszName) {
     uInsertIndex = 0;
     nErrorCode = -1;
     if (pszName != NULL) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
-            if (Names.uNameCount < EMERALD_MAX_PLAYERNAMES) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
+            if (Names.uNameCount < MAX_PLAYERNAMES) {
                 // Zunächst schauen, ob es diesen Namen bereits gibt
                 bNameFound =  false;
                 uInsertIndex = Names.uNameCount;
@@ -3101,9 +3106,6 @@ int32_t InsertNewName(char *pszName) {
 }
 
 
-
-
-
 /*----------------------------------------------------------------------------
 Name:           InsertGamesValuesIntoNamesFile
 ------------------------------------------------------------------------------
@@ -3129,7 +3131,7 @@ int32_t InsertGamesValuesIntoNamesFile(char *pszName, uint8_t *puHash) {
     bNameFound =  false;
     uFoundIndex = 0;
     if ((pszName != NULL) && (puHash != NULL)) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
             // Zunächst schauen, ob es diesen Namen bereits gibt
             for (N = 0; (N < Names.uNameCount) && (!bNameFound); N++) {
                 if (strcmp(pszName,Names.Name[N].szName) == 0) {
@@ -3141,7 +3143,7 @@ int32_t InsertGamesValuesIntoNamesFile(char *pszName, uint8_t *puHash) {
             if (bNameFound) {
                 // Wenn Name gefunden wurde, dann schauen, ob Hash schon vorhanden
                 bHashFound = false;
-                for (H = 0; (H < EMERALD_MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
+                for (H = 0; (H < MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
                     if (memcmp(Names.Name[uFoundIndex].GroupHash[H].uHash,puHash,16) == 0) {
                         // SDL_Log("%s: level group Hash for Name %s found",__FUNCTION__,pszName);
                         bHashFound = true;
@@ -3197,7 +3199,7 @@ int32_t SelectName(char *pszName, uint8_t *puHash) {
     uFoundIndex = 0;
     memset(&Actualplayer,0,sizeof(Actualplayer));
     if ((pszName != NULL) && (puHash != NULL)) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
             // Zunächst schauen, ob es diesen Namen bereits gibt
             for (N = 0; (N < Names.uNameCount) && (!bNameFound); N++) {
                 if (strcmp(pszName,Names.Name[N].szName) == 0) {
@@ -3209,7 +3211,7 @@ int32_t SelectName(char *pszName, uint8_t *puHash) {
             if (bNameFound) {
                 // Wenn Name gefunden wurde, dann schauen, ob Hash schon vorhanden
                 bHashFound = false;
-                for (H = 0; (H < EMERALD_MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
+                for (H = 0; (H < MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
                     if (memcmp(Names.Name[uFoundIndex].GroupHash[H].uHash,puHash,16) == 0) {
                         // SDL_Log("%s: level group Hash for Name %s found",__FUNCTION__,pszName);
                         bHashFound = true;
@@ -3251,7 +3253,7 @@ int32_t SelectName(char *pszName, uint8_t *puHash) {
     }
     if (nErrorCode == 0) {
         nErrorCode = WriteNamesFile();
-        ShowActualPlayer();
+        // ShowActualPlayer();
     } else {
         memset(&Actualplayer,0,sizeof(Actualplayer));   // Bei Fehler die aktuelle Spielerstruktur auf invalid stellen
     }
@@ -3286,7 +3288,7 @@ int32_t InsertGroupHashForName(char *pszName, uint8_t *puHash) {
     bNameFound =  false;
     uInsertIndex = 0;
     if ((pszName != NULL) && (puHash != NULL)) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
             // Zunächst schauen, ob es diesen Namen bereits gibt
             for (N = 0; (N < Names.uNameCount) && (!bNameFound); N++) {
                 if (strcmp(pszName,Names.Name[N].szName) == 0) {
@@ -3298,7 +3300,7 @@ int32_t InsertGroupHashForName(char *pszName, uint8_t *puHash) {
             if (bNameFound) {
                 // Wenn Name gefunden wurde, dann schauen, ob Hash schon vorhanden
                 bHashFound = false;
-                for (H = 0; (H < EMERALD_MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
+                for (H = 0; (H < MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
                     if (memcmp(Names.Name[uInsertIndex].GroupHash[H].uHash,puHash,16) == 0) {
                         // SDL_Log("%s: Hash for Name %s already exist.",__FUNCTION__,pszName);
                         nErrorCode = 0;
@@ -3307,7 +3309,7 @@ int32_t InsertGroupHashForName(char *pszName, uint8_t *puHash) {
                 }
                 // Wenn Hash nicht gefunden wurde, dann Platz für neuen Hash suchen
                 if (!bHashFound) {
-                    for (H = 0; (H < EMERALD_MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
+                    for (H = 0; (H < MAX_LEVELGROUPFILES) && (!bHashFound); H++) {
                         if (memcmp(Names.Name[uInsertIndex].GroupHash[H].uHash,"\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0\0",16) == 0) {
                             // SDL_Log("%s: name: %s: empty place for new Hash found, inserting new hash ...",__FUNCTION__,pszName);
                             memcpy(Names.Name[uInsertIndex].GroupHash[H].uHash,puHash,16);
@@ -3356,7 +3358,7 @@ int32_t DeleteName(char *pszName) {
     bNameFound =  false;
     uDeleteIndex = 0;
     if (pszName != NULL) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
             // Prüfen, ob es diesen Namen gibt
             for (N = 0; (N < Names.uNameCount) && (!bNameFound); N++) {
                 if (strcmp(pszName,Names.Name[N].szName) == 0) {
@@ -3367,7 +3369,7 @@ int32_t DeleteName(char *pszName) {
             }
             if (bNameFound) {
                 // Wenn Name gefunden wurde, dann muss ab dieser Position Alles nach vorne verschoben werden
-                for (N = uDeleteIndex; N < (EMERALD_MAX_PLAYERNAMES - 1); N++) {
+                for (N = uDeleteIndex; N < (MAX_PLAYERNAMES - 1); N++) {
                     memcpy(&Names.Name[N],&Names.Name[N + 1],sizeof(NAME));
                 }
                 memset(&Names.Name[N],0,sizeof(NAME));   // Der letzte Platz muss mit 0 aufgefüllt werden

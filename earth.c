@@ -18,12 +18,12 @@ Seiteneffekte: Playfield.x
 void ControlEarth(uint32_t I) {
     uint16_t uLeftRightUpDownEarth = 0;       // Bit 3 = links hat Erde, Bit 2 = rechts hat Erde, Bit 1 = oben hat Erde, Bit 0 = unten hat Erde
 
-    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != EMERALD_ANIM_EARTH_SHRINK) {     // Erde entfernen bzw. wegschnippen hat Vorrang
-        if ((Playfield.pLevel[I - 1] == EMERALD_EARTH) || (Playfield.pLevel[I - 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x08;    // Bit 3 setzen
-        if ((Playfield.pLevel[I + 1] == EMERALD_EARTH) || (Playfield.pLevel[I + 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x04;    // Bit 2 setzen
-        if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_EARTH) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x02;    // Bit 1 setzen
-        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_EARTH) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x01;    // Bit 0 setzen
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_EARTH_0 + (uLeftRightUpDownEarth << 8);
+    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != ANIM_EARTH_SHRINK) {     // Erde entfernen bzw. wegschnippen hat Vorrang
+        if ((Playfield.pLevel[I - 1] == ELEMENT_EARTH) || (Playfield.pLevel[I - 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x08;    // Bit 3 setzen
+        if ((Playfield.pLevel[I + 1] == ELEMENT_EARTH) || (Playfield.pLevel[I + 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x04;    // Bit 2 setzen
+        if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_EARTH) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x02;    // Bit 1 setzen
+        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_EARTH) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x01;    // Bit 0 setzen
+        Playfield.pStatusAnimation[I] = ANIM_EARTH_0 + (uLeftRightUpDownEarth << 8);
     }
 }
 
@@ -42,12 +42,12 @@ Seiteneffekte: Playfield.x
 void ControlEarthInvisible(uint32_t I) {
     uint16_t uLeftRightUpDownEarth = 0;       // Bit 3 = links hat Erde, Bit 2 = rechts hat Erde, Bit 1 = oben hat Erde, Bit 0 = unten hat Erde
 
-    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != EMERALD_ANIM_EARTH_INVISIBLE_SHRINK) {     // Erde entfernen bzw. wegschnippen hat Vorrang
-        if ((Playfield.pLevel[I - 1] == EMERALD_EARTH_INVISIBLE) || (Playfield.pLevel[I - 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x08;    // Bit 3 setzen
-        if ((Playfield.pLevel[I + 1] == EMERALD_EARTH_INVISIBLE) || (Playfield.pLevel[I + 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x04;    // Bit 2 setzen
-        if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_EARTH_INVISIBLE) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x02;    // Bit 1 setzen
-        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_EARTH_INVISIBLE) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarth |= 0x01;    // Bit 0 setzen
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_EARTH_0 + (uLeftRightUpDownEarth << 8);
+    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != ANIM_EARTH_INVISIBLE_SHRINK) {     // Erde entfernen bzw. wegschnippen hat Vorrang
+        if ((Playfield.pLevel[I - 1] == ELEMENT_EARTH_INVISIBLE) || (Playfield.pLevel[I - 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x08;    // Bit 3 setzen
+        if ((Playfield.pLevel[I + 1] == ELEMENT_EARTH_INVISIBLE) || (Playfield.pLevel[I + 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x04;    // Bit 2 setzen
+        if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_EARTH_INVISIBLE) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x02;    // Bit 1 setzen
+        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_EARTH_INVISIBLE) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarth |= 0x01;    // Bit 0 setzen
+        Playfield.pStatusAnimation[I] = ANIM_EARTH_0 + (uLeftRightUpDownEarth << 8);
     }
 }
 
@@ -66,11 +66,11 @@ Seiteneffekte: Playfield.x
 void ControlEarthMine(uint32_t I) {
     uint16_t uLeftRightUpDownEarthMine = 0;       // Bit 3 = links hat Erdmine, Bit 2 = rechts hat Erdmine, Bit 1 = oben hat Erdmine, Bit 0 = unten hat Erdmine
 
-    if ((Playfield.pLevel[I - 1] == EMERALD_EARTH) || (Playfield.pLevel[I - 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x08;    // Bit 3 setzen
-    if ((Playfield.pLevel[I + 1] == EMERALD_EARTH) || (Playfield.pLevel[I + 1] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x04;    // Bit 2 setzen
-    if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_EARTH) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x02;    // Bit 1 setzen
-    if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_EARTH) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x01;    // Bit 0 setzen
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_EARTH_0 + (uLeftRightUpDownEarthMine << 8);
+    if ((Playfield.pLevel[I - 1] == ELEMENT_EARTH) || (Playfield.pLevel[I - 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x08;    // Bit 3 setzen
+    if ((Playfield.pLevel[I + 1] == ELEMENT_EARTH) || (Playfield.pLevel[I + 1] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x04;    // Bit 2 setzen
+    if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_EARTH) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x02;    // Bit 1 setzen
+    if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_EARTH) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MINE_EARTH)) uLeftRightUpDownEarthMine |= 0x01;    // Bit 0 setzen
+    Playfield.pStatusAnimation[I] = ANIM_EARTH_0 + (uLeftRightUpDownEarthMine << 8);
 }
 
 
@@ -91,12 +91,12 @@ void ControlGrass(uint32_t I) {
     int32_t nLoops;
     int32_t nDirectionRandom;
 
-    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != EMERALD_ANIM_GRASS_SHRINK) {      // Gras entfernen bzw. wegschnippen hat Vorrang
-        if (Playfield.pLevel[I - 1] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x08;    // Bit 3 setzen
-        if (Playfield.pLevel[I + 1] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x04;    // Bit 2 setzen
-        if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x02;    // Bit 1 setzen
-        if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x01;    // Bit 0 setzen
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_EARTH_0 + (uLeftRightUpDownGrass << 8);
+    if ((Playfield.pStatusAnimation[I] & 0xFF000000) != ANIM_GRASS_SHRINK) {      // Gras entfernen bzw. wegschnippen hat Vorrang
+        if (Playfield.pLevel[I - 1] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x08;    // Bit 3 setzen
+        if (Playfield.pLevel[I + 1] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x04;    // Bit 2 setzen
+        if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x02;    // Bit 1 setzen
+        if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x01;    // Bit 0 setzen
+        Playfield.pStatusAnimation[I] = ANIM_EARTH_0 + (uLeftRightUpDownGrass << 8);
     }
     nRandom = randn(1,9990);       // Ergibt Zufallszahl zwischen 1-9990
     if (Playfield.uGrassSpreadSpeed >= nRandom) {
@@ -112,26 +112,26 @@ void ControlGrass(uint32_t I) {
             switch (nDirectionRandom) {
                 case (1):           // links prüfen
                     if (IS_SPACE(I - 1)) {
-                        Playfield.pLevel[I - 1] = EMERALD_GRASS_COMES;
-                        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_STAND;
+                        Playfield.pLevel[I - 1] = ELEMENT_GRASS_COMES;
+                        Playfield.pStatusAnimation[I - 1] = ANIM_STAND;
                     }
                     break;
                 case (2):           // oben prüfen
                     if (IS_SPACE(I - Playfield.uLevel_X_Dimension)) {
-                        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_GRASS_COMES;
-                        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+                        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_GRASS_COMES;
+                        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_STAND;
                     }
                     break;
                 case (3):           // rechts prüfen
                     if (IS_SPACE(I + 1)) {
-                        Playfield.pLevel[I + 1] = EMERALD_GRASS_COMES;
-                        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_STAND | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+                        Playfield.pLevel[I + 1] = ELEMENT_GRASS_COMES;
+                        Playfield.pStatusAnimation[I + 1] = ANIM_STAND | ANIM_AVOID_DOUBLE_CONTROL;
                     }
                     break;
                 case (4):           // unten prüfen
                     if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {
-                        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_GRASS_COMES;
-                        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+                        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_GRASS_COMES;
+                        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_STAND | ANIM_AVOID_DOUBLE_CONTROL;
                     }
                     break;
                 default:            // nichts machen
@@ -158,15 +158,15 @@ void ControlGrassComes(uint32_t I) {
     uint16_t uLeftRightUpDownGrass = 0;       // Bit 3 = links hat Gras, Bit 2 = rechts hat Gras, Bit 1 = oben hat Gras, Bit 0 = unten hat Gras
 
    // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
         return;
     } else {
-        Playfield.pLevel[I] = EMERALD_GRASS;
-        if (Playfield.pLevel[I - 1] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x08;    // Bit 3 setzen
-        if (Playfield.pLevel[I + 1] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x04;    // Bit 2 setzen
-        if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x02;    // Bit 1 setzen
-        if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_GRASS) uLeftRightUpDownGrass |= 0x01;    // Bit 0 setzen
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_EARTH_0 + (uLeftRightUpDownGrass << 8);
+        Playfield.pLevel[I] = ELEMENT_GRASS;
+        if (Playfield.pLevel[I - 1] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x08;    // Bit 3 setzen
+        if (Playfield.pLevel[I + 1] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x04;    // Bit 2 setzen
+        if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x02;    // Bit 1 setzen
+        if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_GRASS) uLeftRightUpDownGrass |= 0x01;    // Bit 0 setzen
+        Playfield.pStatusAnimation[I] = ANIM_EARTH_0 + (uLeftRightUpDownGrass << 8);
     }
 }

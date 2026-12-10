@@ -152,7 +152,7 @@ int32_t MoveAsteroids(SDL_Texture *pAsteroidTexture) {
             if (AsteroidLayer[nLayer].Asteroid[nAsteroid].bReady == true) {
                 // Asteroid neu starten
                 // Zunächst festlegen, ob Asteroid ganz links oder unten starten soll
-                if ((rand() & 1) == 0) {
+                if (randn(0,1) == 0) {
                     // Bei geraden Zahl ganz links, wir benötigen eine Zufallszahl für Y-Start
                     AsteroidLayer[nLayer].Asteroid[nAsteroid].nXpos = -400;
                     AsteroidLayer[nLayer].Asteroid[nAsteroid].nYpos = (int32_t)randn(0,Config.uResY + 400);
@@ -185,11 +185,7 @@ int32_t MoveAsteroids(SDL_Texture *pAsteroidTexture) {
                     //SDL_Log("Ready at x:%d   y: %d",AsteroidLayer[nLayer].Asteroid[nAsteroid].nXpos,AsteroidLayer[nLayer].Asteroid[nAsteroid].nYpos);
                 }
                 // Asteroid in Renderer kopieren
-                if (SDL_RenderCopyEx(Video.pRenderer, pAsteroidTexture, NULL, &DestR_Asteroid, AsteroidLayer[nLayer].Asteroid[nAsteroid].dAngleRotate, NULL, SDL_FLIP_NONE) == 0) {
-                    nRet = 0; // Alles OK
-                } else {
-                    SDL_Log("%s: SDL_RenderCopyEx() failed: %s",__FUNCTION__,SDL_GetError());
-                }
+                nRet = SDL_RenderCopyEx(Video.pRenderer, pAsteroidTexture, NULL, &DestR_Asteroid, AsteroidLayer[nLayer].Asteroid[nAsteroid].dAngleRotate, NULL, SDL_FLIP_NONE);
             }
         }
         if ( (AsteroidLayer[nLayer].nCount < AsteroidLayer[nLayer].nMaxCount) && (SDL_GetTicks() -  AsteroidLayer[nLayer].uLastCountIncreased > 1000) ) {

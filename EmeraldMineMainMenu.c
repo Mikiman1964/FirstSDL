@@ -10,12 +10,14 @@
 #include "GetTextureIndexByElement.h"
 #include "highscores.h"
 #include "KeyboardMouse.h"
+#include "levelconverter.h"
 #include "loadlevel.h"
 #include "man.h"
 #include "musicplayer.h"
 #include "mySDL.h"
 #include "mystd.h"
 #include "quicksaveloadgame.h"
+#include "replay.h"
 #include "scroller.h"
 #include "sdlmixer_SDL_mixer.h"
 #include "sound.h"
@@ -32,7 +34,7 @@ extern PLAYFIELD Playfield;
 extern uint32_t g_LevelgroupFilesCount;
 extern NAMES Names;
 extern CONFIG Config;
-extern LEVELGROUPFILE LevelgroupFiles[EMERALD_MAX_LEVELGROUPFILES];
+extern LEVELGROUPFILE LevelgroupFiles[MAX_LEVELGROUPFILES];
 extern LEVELGROUP SelectedLevelgroup;
 extern ACTUALPLAYER Actualplayer;
 extern HIGHSCOREFILE HighscoreFile;
@@ -40,8 +42,7 @@ extern AUDIOPLAYER Audioplayer;
 extern GAMESOUND GameSound;
 extern GAMECONTROLLER GameController;
 extern JOYSTICK Joystick;
-extern IMPORTLEVEL ImportLevel;
-
+extern REPLAY Replay;
 
 /*----------------------------------------------------------------------------
 Name:           GetMainMenuButton
@@ -151,7 +152,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-int32_t SetMenuText(uint16_t *pMenuScreen, char *pszText, int32_t nXpos, int32_t nYpos,uint32_t uFont) {
+int32_t SetMenuText(uint16_t *pMenuScreen, char *pszText, int32_t nXpos, int32_t nYpos, uint32_t uFont) {
     int32_t nErrorCode;
     int32_t nXdim;
     int32_t nYdim;
@@ -202,48 +203,48 @@ Parameter
                     EMERALD_FONT_GREEN
                     EMERALD_FONT_STEEL_GREEN
       Ausgang: -
-Rückgabewert:  uint32_t, Element, falls keine Konvertierung möglich, wird EMERALD_SPACE zurückgegeben
+Rückgabewert:  uint32_t, Element, falls keine Konvertierung möglich, wird ELEMENT_SPACE zurückgegeben
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-uint16_t GetFontElementByChar(char sign,uint32_t uFont) {
+uint16_t GetFontElementByChar(char sign, uint32_t uFont) {
     uint16_t uElement;
 
-    uElement = EMERALD_SPACE;
+    uElement = ELEMENT_SPACE;
     sign = toupper(sign);
     if ((sign >= 'A') && (sign <= 'Z')) {
         switch (uFont) {
             case (EMERALD_FONT_BLUE):
-                uElement = EMERALD_FONT_BLUE_A + sign - 'A';
+                uElement = ELEMENT_FONT_BLUE_A + sign - 'A';
                 break;
-            case (EMERALD_FONT_BLUE_STEEL):
-                uElement = EMERALD_FONT_BLUE_STEEL_A + sign - 'A';
+            case (ELEMENT_FONT_BLUE_STEEL):
+                uElement = ELEMENT_FONT_BLUE_STEEL_A + sign - 'A';
                 break;
             case (EMERALD_FONT_GREEN):
-                uElement = EMERALD_FONT_GREEN_A + sign - 'A';
+                uElement = ELEMENT_FONT_GREEN_A + sign - 'A';
                 break;
-            case (EMERALD_FONT_GREEN_STEEL):
-                uElement = EMERALD_FONT_GREEN_STEEL_A + sign - 'A';
+            case (ELEMENT_FONT_GREEN_STEEL):
+                uElement = ELEMENT_FONT_GREEN_STEEL_A + sign - 'A';
                 break;
             default:
-                uElement = EMERALD_FONT_BLUE_A + sign - 'A';
+                uElement = ELEMENT_FONT_BLUE_A + sign - 'A';
                 break;
         }
     } else if ((sign >= '0') && (sign <= '9')) {
         switch (uFont) {
             case (EMERALD_FONT_BLUE):
-                uElement = EMERALD_FONT_BLUE_0 + sign - 0x30;
+                uElement = ELEMENT_FONT_BLUE_0 + sign - 0x30;
                 break;
-            case (EMERALD_FONT_BLUE_STEEL):
-                uElement = EMERALD_FONT_BLUE_STEEL_0 + sign - 0x30;
+            case (ELEMENT_FONT_BLUE_STEEL):
+                uElement = ELEMENT_FONT_BLUE_STEEL_0 + sign - 0x30;
                 break;
             case (EMERALD_FONT_GREEN):
-                uElement = EMERALD_FONT_GREEN_0 + sign - 0x30;
+                uElement = ELEMENT_FONT_GREEN_0 + sign - 0x30;
                 break;
-            case (EMERALD_FONT_GREEN_STEEL):
-                uElement = EMERALD_FONT_GREEN_STEEL_0 + sign - 0x30;
+            case (ELEMENT_FONT_GREEN_STEEL):
+                uElement = ELEMENT_FONT_GREEN_STEEL_0 + sign - 0x30;
                 break;
             default:
-                uElement = EMERALD_FONT_BLUE_0 + sign - 0x30;
+                uElement = ELEMENT_FONT_BLUE_0 + sign - 0x30;
                 break;
         }
     } else {
@@ -251,247 +252,247 @@ uint16_t GetFontElementByChar(char sign,uint32_t uFont) {
             case (' '):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_SPACE;
+                        uElement = ELEMENT_SPACE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_STEEL;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_STEEL;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_SPACE;
+                        uElement = ELEMENT_SPACE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_STEEL;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_STEEL;
                         break;
                     default:
-                        uElement = EMERALD_SPACE;
+                        uElement = ELEMENT_SPACE;
                         break;
                 }
                 break;
             case ('!'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_EXCLAMATION;
+                        uElement = ELEMENT_FONT_BLUE_EXCLAMATION;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_EXCLAMATION;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_EXCLAMATION;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_EXCLAMATION;
+                        uElement = ELEMENT_FONT_GREEN_EXCLAMATION;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_EXCLAMATION;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_EXCLAMATION;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_EXCLAMATION;
+                        uElement = ELEMENT_FONT_BLUE_EXCLAMATION;
                         break;
                 }
                 break;
             case ('>'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_ARROW_RIGHT;
+                        uElement = ELEMENT_FONT_BLUE_ARROW_RIGHT;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_ARROW_RIGHT;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_ARROW_RIGHT;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_ARROW_RIGHT;
+                        uElement = ELEMENT_FONT_GREEN_ARROW_RIGHT;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_ARROW_RIGHT;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_ARROW_RIGHT;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_ARROW_RIGHT;
+                        uElement = ELEMENT_FONT_BLUE_ARROW_RIGHT;
                         break;
                 }
                 break;
             case ('<'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_ARROW_LEFT;
+                        uElement = ELEMENT_FONT_BLUE_ARROW_LEFT;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_ARROW_LEFT;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_ARROW_LEFT;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_ARROW_LEFT;
+                        uElement = ELEMENT_FONT_GREEN_ARROW_LEFT;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_ARROW_LEFT;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_ARROW_LEFT;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_ARROW_LEFT;
+                        uElement = ELEMENT_FONT_BLUE_ARROW_LEFT;
                         break;
                 }
                 break;
             case ('\''):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_APOSTROPHE;
+                        uElement = ELEMENT_FONT_BLUE_APOSTROPHE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_APOSTROPHE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_APOSTROPHE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_APOSTROPHE;
+                        uElement = ELEMENT_FONT_GREEN_APOSTROPHE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_APOSTROPHE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_APOSTROPHE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_APOSTROPHE;
+                        uElement = ELEMENT_FONT_BLUE_APOSTROPHE;
                         break;
                 }
                 break;
             case ('('):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_BRACE_OPEN;
+                        uElement = ELEMENT_FONT_BLUE_BRACE_OPEN;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_BRACE_OPEN;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_BRACE_OPEN;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_BRACE_OPEN;
+                        uElement = ELEMENT_FONT_GREEN_BRACE_OPEN;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_BRACE_OPEN;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_BRACE_OPEN;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_BRACE_OPEN;
+                        uElement = ELEMENT_FONT_BLUE_BRACE_OPEN;
                         break;
                 }
                 break;
             case (')'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_BRACE_CLOSE;
+                        uElement = ELEMENT_FONT_BLUE_BRACE_CLOSE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_BRACE_CLOSE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_BRACE_CLOSE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_BRACE_CLOSE;
+                        uElement = ELEMENT_FONT_GREEN_BRACE_CLOSE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_BRACE_CLOSE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_BRACE_CLOSE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_BRACE_CLOSE;
+                        uElement = ELEMENT_FONT_BLUE_BRACE_CLOSE;
                         break;
                 }
                 break;
             case ('+'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_PLUS;
+                        uElement = ELEMENT_FONT_BLUE_PLUS;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_PLUS;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_PLUS;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_PLUS;
+                        uElement = ELEMENT_FONT_GREEN_PLUS;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_PLUS;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_PLUS;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_PLUS;
+                        uElement = ELEMENT_FONT_BLUE_PLUS;
                         break;
                 }
                 break;
             case (','):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_COMMA;
+                        uElement = ELEMENT_FONT_BLUE_COMMA;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_COMMA;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_COMMA;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_COMMA;
+                        uElement = ELEMENT_FONT_GREEN_COMMA;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_COMMA;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_COMMA;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_COMMA;
+                        uElement = ELEMENT_FONT_BLUE_COMMA;
                         break;
                 }
                 break;
             case ('-'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_MINUS;
+                        uElement = ELEMENT_FONT_BLUE_MINUS;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_MINUS;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_MINUS;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_MINUS;
+                        uElement = ELEMENT_FONT_GREEN_MINUS;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_MINUS;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_MINUS;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_MINUS;
+                        uElement = ELEMENT_FONT_BLUE_MINUS;
                         break;
                 }
                 break;
             case ('.'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_DOT;
+                        uElement = ELEMENT_FONT_BLUE_DOT;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_DOT;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_DOT;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_DOT;
+                        uElement = ELEMENT_FONT_GREEN_DOT;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_DOT;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_DOT;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_DOT;
+                        uElement = ELEMENT_FONT_BLUE_DOT;
                         break;
                 }
                 break;
             case ('/'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_SLASH;
+                        uElement = ELEMENT_FONT_BLUE_SLASH;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_SLASH;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_SLASH;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_SLASH;
+                        uElement = ELEMENT_FONT_GREEN_SLASH;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_SLASH;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_SLASH;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_SLASH;
+                        uElement = ELEMENT_FONT_BLUE_SLASH;
                         break;
                 }
                 break;
             case (':'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_DOUBLE_DOT;
+                        uElement = ELEMENT_FONT_BLUE_DOUBLE_DOT;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_DOUBLE_DOT;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_DOUBLE_DOT;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_DOUBLE_DOT;
+                        uElement = ELEMENT_FONT_GREEN_DOUBLE_DOT;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_DOUBLE_DOT;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_DOUBLE_DOT;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_DOUBLE_DOT;
+                        uElement = ELEMENT_FONT_BLUE_DOUBLE_DOT;
                         break;
                 }
                 break;
@@ -499,144 +500,144 @@ uint16_t GetFontElementByChar(char sign,uint32_t uFont) {
             case ('*'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_PLATE;
+                        uElement = ELEMENT_FONT_BLUE_PLATE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_PLATE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_PLATE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_PLATE;
+                        uElement = ELEMENT_FONT_GREEN_PLATE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_PLATE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_PLATE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_PLATE;
+                        uElement = ELEMENT_FONT_BLUE_PLATE;
                         break;
                 }
                 break;
             case ('?'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_QUESTION_MARK;
+                        uElement = ELEMENT_FONT_BLUE_QUESTION_MARK;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_QUESTION_MARK;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_QUESTION_MARK;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_QUESTION_MARK;
+                        uElement = ELEMENT_FONT_GREEN_QUESTION_MARK;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_QUESTION_MARK;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_QUESTION_MARK;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_QUESTION_MARK;
+                        uElement = ELEMENT_FONT_BLUE_QUESTION_MARK;
                         break;
                 }
                 break;
             case (';'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_SEMICOLON;
+                        uElement = ELEMENT_FONT_BLUE_SEMICOLON;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_SEMICOLON;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_SEMICOLON;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_SEMICOLON;
+                        uElement = ELEMENT_FONT_GREEN_SEMICOLON;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_SEMICOLON;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_SEMICOLON;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_SEMICOLON;
+                        uElement = ELEMENT_FONT_BLUE_SEMICOLON;
                         break;
                 }
                 break;
             case ('\"'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_DOUBLE_QUOTE;
+                        uElement = ELEMENT_FONT_BLUE_DOUBLE_QUOTE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_DOUBLE_QUOTE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_DOUBLE_QUOTE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_DOUBLE_QUOTE;
+                        uElement = ELEMENT_FONT_GREEN_DOUBLE_QUOTE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_DOUBLE_QUOTE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_DOUBLE_QUOTE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_DOUBLE_QUOTE;
+                        uElement = ELEMENT_FONT_BLUE_DOUBLE_QUOTE;
                         break;
                 }
                 break;
             case ('|'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_OE;
+                        uElement = ELEMENT_FONT_BLUE_OE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_OE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_OE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_OE;
+                        uElement = ELEMENT_FONT_GREEN_OE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_OE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_OE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_OE;
+                        uElement = ELEMENT_FONT_BLUE_OE;
                         break;
                 }
                 break;
             case ('{'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_AE;
+                        uElement = ELEMENT_FONT_BLUE_AE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_AE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_AE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_AE;
+                        uElement = ELEMENT_FONT_GREEN_AE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_AE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_AE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_AE;
+                        uElement = ELEMENT_FONT_BLUE_AE;
                         break;
                 }
                 break;
             case ('}'):
                 switch (uFont) {
                     case (EMERALD_FONT_BLUE):
-                        uElement = EMERALD_FONT_BLUE_UE;
+                        uElement = ELEMENT_FONT_BLUE_UE;
                         break;
-                    case (EMERALD_FONT_BLUE_STEEL):
-                        uElement = EMERALD_FONT_BLUE_STEEL_UE;
+                    case (ELEMENT_FONT_BLUE_STEEL):
+                        uElement = ELEMENT_FONT_BLUE_STEEL_UE;
                         break;
                     case (EMERALD_FONT_GREEN):
-                        uElement = EMERALD_FONT_GREEN_UE;
+                        uElement = ELEMENT_FONT_GREEN_UE;
                         break;
-                    case (EMERALD_FONT_GREEN_STEEL):
-                        uElement = EMERALD_FONT_GREEN_STEEL_UE;
+                    case (ELEMENT_FONT_GREEN_STEEL):
+                        uElement = ELEMENT_FONT_GREEN_STEEL_UE;
                         break;
                     default:
-                        uElement = EMERALD_FONT_BLUE_UE;
+                        uElement = ELEMENT_FONT_BLUE_UE;
                         break;
                 }
                 break;
             case ('&'): // Smiley
-                uElement = EMERALD_SMILEY;
+                uElement = ELEMENT_SMILEY;
                 break;
             case ('_'): // Paff
-                uElement = EMERALD_FONT_PAFF;
+                uElement = ELEMENT_FONT_PAFF;
                 break;
             case ('#'): // Man
-                uElement = EMERALD_MAN;
+                uElement = ELEMENT_MAN;
                 break;
         }
     }
@@ -712,7 +713,7 @@ Seiteneffekte: Actualplayer.x, SelectedLevelgroup.x, InputStates.x, MainMenu.x
 int32_t MenuSelectLevelgroup(void) {
     int32_t nErrorCode = 0;
     uint32_t uBeamPosition;
-    char szPlayername[EMERALD_PLAYERNAME_LEN + 1];
+    char szPlayername[MAX_PLAYERNAME_LEN + 1];
 
     uBeamPosition = GetLevelgroupBeamPosition();
     if (uBeamPosition != 0xFFFFFFFF) {
@@ -826,10 +827,10 @@ void ActivateInputPlayernameMode(void) {
     MainMenu.nState = 1; // Status auf Namen-Eingabemodus stellen
     SetMenuText(MainMenu.pMenuScreen,"                               ",7,5,EMERALD_FONT_GREEN);
     SetButtonActivity(BUTTONLABEL_CREATE_PLAYER,false);
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
 }
 
 
@@ -901,6 +902,8 @@ int32_t InitMainMenu(bool bCenterDefault) {
                 // jeweils 10 Pixel oben und unten (20) Abstand halten
                 // Eine Zeile nimmt 20 Pixel ein
                 MainMenu.uMaxLevelTitlesInList = (((MainMenu.uYdim - 4) * FONT_H) - 20) / 20;
+                // -2: Die erste und letzte Zeile sind Mauer
+                MainMenu.uMaxVisibleFilesInList = ((MainMenu.uYdim - 2) * FONT_H) / 20;
                 // Speicher für Level-Titel-Liste und Kopie allozieren
                 MainMenu.puLevelTitleList = realloc(MainMenu.puLevelTitleList,MainMenu.uMaxLevelTitlesInList * sizeof(uint16_t));
                 if (MainMenu.puLevelTitleList != NULL) {
@@ -1024,7 +1027,7 @@ int32_t RenderMenuElements(void) {
     for (I = 0; ((I < ((DEFAULT_WINDOW_W / FONT_W) * MainMenu.uYdim)) && (nErrorCode == 0)); I++) {
         X = I % MainMenu.uXdim;
         Y = I / MainMenu.uXdim;
-        uTextureIndex = GetTextureIndexByElement(MainMenu.pMenuScreen[I],Playfield.uFrameCounter % 16,&fAngle,false,EMERALD_CONVEYORBELT_OFF);
+        uTextureIndex = GetTextureIndexByElement(MainMenu.pMenuScreen[I],Playfield.uFrameCounter % 16,&fAngle,false,ELEMENT_CONVEYORBELT_OFF);
         DestR.x = Video.uXoffs + X * FONT_W;
         if (MainMenu.bCenterDefault) {
             DestR.y = Video.uYoffs + Y * FONT_H;
@@ -1122,16 +1125,16 @@ void SetMenuBorderAndClear(void) {
     uint32_t I;
 
     for (I = 0; I < ((DEFAULT_WINDOW_W / FONT_W) * MainMenu.uYdim); I++) {
-        MainMenu.pMenuScreen[I] = EMERALD_SPACE;
+        MainMenu.pMenuScreen[I] = ELEMENT_SPACE;
     }
     // Border zeichnen
     for (I = 0; I < MainMenu.uXdim; I++) {
-        MainMenu.pMenuScreen[I] = EMERALD_STEEL; // Stahl oben
-        MainMenu.pMenuScreen[I + MainMenu.uXdim * (MainMenu.uYdim - 1)] = EMERALD_STEEL; // Stahl unten
+        MainMenu.pMenuScreen[I] = ELEMENT_STEEL; // Stahl oben
+        MainMenu.pMenuScreen[I + MainMenu.uXdim * (MainMenu.uYdim - 1)] = ELEMENT_STEEL; // Stahl unten
     }
     for (I = 0; I < MainMenu.uYdim; I++) {
-        MainMenu.pMenuScreen[I * MainMenu.uXdim] = EMERALD_STEEL; // Stahl links
-        MainMenu.pMenuScreen[I * MainMenu.uXdim + MainMenu.uXdim - 1] = EMERALD_STEEL; // Stahl rechts
+        MainMenu.pMenuScreen[I * MainMenu.uXdim] = ELEMENT_STEEL; // Stahl links
+        MainMenu.pMenuScreen[I * MainMenu.uXdim + MainMenu.uXdim - 1] = ELEMENT_STEEL; // Stahl rechts
     }
 }
 
@@ -1151,14 +1154,14 @@ void SetStaticMenuElements(void) {
     uint32_t I;
 
     SetMenuBorderAndClear();
-    MainMenu.pMenuScreen[39] = EMERALD_STEEL_EXIT;
+    MainMenu.pMenuScreen[39] = ELEMENT_STEEL_EXIT;
     // Rubine oben rechts/links
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 2] = EMERALD_RUBY;
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 3] = EMERALD_RUBY;
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 4] = EMERALD_RUBY;
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 35] = EMERALD_RUBY;
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 36] = EMERALD_RUBY;
-    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 37] = EMERALD_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 2] = ELEMENT_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 3] = ELEMENT_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 4] = ELEMENT_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 35] = ELEMENT_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 36] = ELEMENT_RUBY;
+    MainMenu.pMenuScreen[2 * MainMenu.uXdim + 37] = ELEMENT_RUBY;
     SetMenuText(MainMenu.pMenuScreen,"WELCOME TO EMERALD MINE SDL2",6,2,EMERALD_FONT_BLUE);
     SetMenuText(MainMenu.pMenuScreen,"LEVELGROUP:",2,4,EMERALD_FONT_BLUE);
     SetMenuText(MainMenu.pMenuScreen,SelectedLevelgroup.szLevelgroupname,13,4,EMERALD_FONT_GREEN);
@@ -1171,37 +1174,37 @@ void SetStaticMenuElements(void) {
     SetMenuText(MainMenu.pMenuScreen,"GAMES WON:",2,10,EMERALD_FONT_BLUE);
     SetMenuText(MainMenu.pMenuScreen,"HANDICAP:",2,11,EMERALD_FONT_BLUE);
     // Seitenwand Levelgroup (ohne Pfeile)
-    MainMenu.pMenuScreen[20 * MainMenu.uXdim + 28] = EMERALD_STEEL;
-    MainMenu.pMenuScreen[21 * MainMenu.uXdim + 28] = EMERALD_STEEL;
-    MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = EMERALD_STEEL;
+    MainMenu.pMenuScreen[20 * MainMenu.uXdim + 28] = ELEMENT_STEEL;
+    MainMenu.pMenuScreen[21 * MainMenu.uXdim + 28] = ELEMENT_STEEL;
+    MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = ELEMENT_STEEL;
     for (I = 0; I < (MainMenu.uMaxLevelgroupsInList - MIN_LEVELGROUPS_IN_LIST); I++) {
-        MainMenu.pMenuScreen[(23 + I) * MainMenu.uXdim + 28] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[(23 + I) * MainMenu.uXdim + 28] = ELEMENT_STEEL;
     }
     // Seitenwand Player (ohne Pfeile)
-    MainMenu.pMenuScreen[15 * MainMenu.uXdim + 34] = EMERALD_STEEL;
-    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 34] = EMERALD_STEEL;
+    MainMenu.pMenuScreen[15 * MainMenu.uXdim + 34] = ELEMENT_STEEL;
+    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 34] = ELEMENT_STEEL;
     // Button-Untergrund "CREATE PLAYER"
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
     // Button-Untergrund "LEVELEDITOR"
     if (Config.uResY >= MIN_Y_RESOLUTION_FOR_LEVELEDITOR) {
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
     } else {
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_LEVELEDITOR_MESSAGE_1_4;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_LEVELEDITOR_MESSAGE_2_4;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_LEVELEDITOR_MESSAGE_3_4;
-        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_LEVELEDITOR_MESSAGE_4_4;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_LEVELEDITOR_MESSAGE_1_4;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_LEVELEDITOR_MESSAGE_2_4;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_LEVELEDITOR_MESSAGE_3_4;
+        MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_LEVELEDITOR_MESSAGE_4_4;
     }
     // Button-Untergrund "HIGHSCORES"
-    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+    MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
 }
 
 
@@ -1224,9 +1227,9 @@ int32_t SetDynamicMenuElements(void) {
 
     bShowLeveleditorButton = (Config.uResY >= MIN_Y_RESOLUTION_FOR_LEVELEDITOR);
     sprintf(szText," AVAILABLE LEVELGROUPS:%03u    LEVELS  ",g_LevelgroupFilesCount);
-    SetMenuText(MainMenu.pMenuScreen,szText,1,18,EMERALD_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,szText,1,18,ELEMENT_FONT_BLUE_STEEL);
     sprintf(szText,"      AVAILABLE PLAYERS:%03u           ",Names.uNameCount);
-    SetMenuText(MainMenu.pMenuScreen,szText,1,13,EMERALD_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,szText,1,13,ELEMENT_FONT_BLUE_STEEL);
     // Zeigt mindestens 4 (MIN_LEVELGROUPS_IN_LIST) Levelgruppen mit Levelanzahl im unteren Bereich an
     for (I = 0; I < MainMenu.uMaxLevelgroupsInList; I++) {
         if (MainMenu.pLevelgroupList[I] != 0xFF) {
@@ -1238,11 +1241,11 @@ int32_t SetDynamicMenuElements(void) {
     }
     // Hier die Pfeile der Levelgruppenauswahl, wenn mehr als anzeigbare Levelgruppen verfügbar sind
     if (g_LevelgroupFilesCount > MainMenu.uMaxLevelgroupsInList) {
-        MainMenu.pMenuScreen[19 * MainMenu.uXdim + 28] = EMERALD_STEEL_ARROW_UP;
-        MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = EMERALD_STEEL_ARROW_DOWN;
+        MainMenu.pMenuScreen[19 * MainMenu.uXdim + 28] = ELEMENT_STEEL_ARROW_UP;
+        MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = ELEMENT_STEEL_ARROW_DOWN;
     } else {
-        MainMenu.pMenuScreen[19 * MainMenu.uXdim + 28] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[19 * MainMenu.uXdim + 28] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[22 * MainMenu.uXdim + 28] = ELEMENT_STEEL;
     }
     // Zeigt bis zu 4 Namen im mittleren Bereich an
     //SetMenuText(MainMenu.pMenuScreen,"1234567890123456789012345678901",2,13,EMERALD_FONT_BLUE);
@@ -1255,11 +1258,11 @@ int32_t SetDynamicMenuElements(void) {
         }
     }
     if (Names.uNameCount > MAX_NAMES_IN_LIST) {
-        MainMenu.pMenuScreen[14 * MainMenu.uXdim + 34] = EMERALD_STEEL_ARROW_UP;
-        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 34] = EMERALD_STEEL_ARROW_DOWN;
+        MainMenu.pMenuScreen[14 * MainMenu.uXdim + 34] = ELEMENT_STEEL_ARROW_UP;
+        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 34] = ELEMENT_STEEL_ARROW_DOWN;
     } else {
-        MainMenu.pMenuScreen[14 * MainMenu.uXdim + 34] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 34] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[14 * MainMenu.uXdim + 34] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 34] = ELEMENT_STEEL;
     }
     SetMenuText(MainMenu.pMenuScreen,"-       ",8,6,EMERALD_FONT_GREEN);   // Level
     SetMenuText(MainMenu.pMenuScreen,"-       ",13,7,EMERALD_FONT_GREEN);  // Totalscore
@@ -1276,8 +1279,8 @@ int32_t SetDynamicMenuElements(void) {
                 SetMenuText(MainMenu.pMenuScreen,szText,8,6,EMERALD_FONT_GREEN);
                 //MainMenu.pMenuScreen[6 * MainMenu.uXdim + 8] = EMERALD_FONT_STEEL_ARROW_LEFT;
                 //MainMenu.pMenuScreen[6 * MainMenu.uXdim + 12] = EMERALD_FONT_STEEL_ARROW_RIGHT;
-                MainMenu.pMenuScreen[6 * MainMenu.uXdim + 11] = EMERALD_STEEL_ARROW_DOWN;
-                MainMenu.pMenuScreen[6 * MainMenu.uXdim + 12] = EMERALD_STEEL_ARROW_UP;
+                MainMenu.pMenuScreen[6 * MainMenu.uXdim + 11] = ELEMENT_STEEL_ARROW_DOWN;
+                MainMenu.pMenuScreen[6 * MainMenu.uXdim + 12] = ELEMENT_STEEL_ARROW_UP;
                 sprintf(szText,"%u       ",Actualplayer.uTotalScore);
                 SetMenuText(MainMenu.pMenuScreen,szText,13,7,EMERALD_FONT_GREEN);
                 sprintf(szText,"%u       ",Actualplayer.uGamesPlayed);
@@ -1289,53 +1292,53 @@ int32_t SetDynamicMenuElements(void) {
                 sprintf(szText,"%u       ",Actualplayer.uHandicap);
                 SetMenuText(MainMenu.pMenuScreen,szText,11,11,EMERALD_FONT_GREEN);
                 SetButtonActivity(BUTTONLABEL_DELETE_PLAYER,true);
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             } else {
                 SetMenuText(MainMenu.pMenuScreen,"PLEASE SELECT PLAYER",7,5,EMERALD_FONT_GREEN);
                 SetButtonActivity(BUTTONLABEL_DELETE_PLAYER,false);
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+                MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
             }
         } else {
             SetMenuText(MainMenu.pMenuScreen,"PLEASE CREATE A PLAYER",7,5,EMERALD_FONT_GREEN);
             // Delete Player
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
             SetButtonActivity(BUTTONLABEL_DELETE_PLAYER,false);
         }
     } else if (MainMenu.nState == 1) {
         if (InputStates.pKeyboardArray[SDL_SCANCODE_ESCAPE]) {  // Verlassen der Namens-Eingabe
             nErrorCode = SDL_SetTextureColorMod(GetTextureByIndex(TEX_STONE),100,100,100); // Cursor-Stein auf volle Helligkeit stellen
             SetButtonActivity(BUTTONLABEL_CREATE_PLAYER,true);
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             if (bShowLeveleditorButton) {
                 SetButtonActivity(BUTTONLABEL_LEVELEDITOR,true);
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             } else {
                 SetButtonActivity(BUTTONLABEL_LEVELEDITOR,false);
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_LEVELEDITOR_MESSAGE_1_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_LEVELEDITOR_MESSAGE_2_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_LEVELEDITOR_MESSAGE_3_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_LEVELEDITOR_MESSAGE_4_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_LEVELEDITOR_MESSAGE_1_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_LEVELEDITOR_MESSAGE_2_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_LEVELEDITOR_MESSAGE_3_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_LEVELEDITOR_MESSAGE_4_4;
             }
             SetButtonActivity(BUTTONLABEL_HIGHSCORES,true);
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             memset(MainMenu.szTempName,0,sizeof(MainMenu.szTempName));
             MainMenu.uCursorPos = 0;
             MainMenu.nState = 0;
@@ -1343,28 +1346,28 @@ int32_t SetDynamicMenuElements(void) {
         } else if (InputStates.pKeyboardArray[SDL_SCANCODE_RETURN]) {
             nErrorCode = SDL_SetTextureColorMod(GetTextureByIndex(TEX_STONE),100,100,100);
             SetButtonActivity(BUTTONLABEL_CREATE_PLAYER,true);
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             if (bShowLeveleditorButton) {
                 SetButtonActivity(BUTTONLABEL_LEVELEDITOR,true);
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             } else {
                 SetButtonActivity(BUTTONLABEL_LEVELEDITOR,false);
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_LEVELEDITOR_MESSAGE_1_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_LEVELEDITOR_MESSAGE_2_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_LEVELEDITOR_MESSAGE_3_4;
-                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_LEVELEDITOR_MESSAGE_4_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_LEVELEDITOR_MESSAGE_1_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_LEVELEDITOR_MESSAGE_2_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_LEVELEDITOR_MESSAGE_3_4;
+                MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_LEVELEDITOR_MESSAGE_4_4;
             }
             SetButtonActivity(BUTTONLABEL_HIGHSCORES,true);
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = EMERALD_MAGIC_WALL;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = EMERALD_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = ELEMENT_MAGIC_WALL;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = ELEMENT_MAGIC_WALL;
             if (InsertNewName(MainMenu.szTempName) == 0) {
                 if (ReadNamesFile() == 0) {
                     InitLists();
@@ -1384,25 +1387,25 @@ int32_t SetDynamicMenuElements(void) {
             SetButtonActivity(BUTTONLABEL_LEVELEDITOR,false);
             SetButtonActivity(BUTTONLABEL_HIGHSCORES,false);
             // Create Player
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[13 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
             // Delete Player
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[14 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
             // Leveleditor
-            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[15 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
             // Highscores
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = EMERALD_SPACE;
-            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = EMERALD_SPACE;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 75] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 76] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 77] = ELEMENT_SPACE;
+            MainMenu.pMenuScreen[16 * MainMenu.uXdim + 78] = ELEMENT_SPACE;
 
             // Eingabe eines Zeichens für den Spielernamen
             nErrorCode = SDL_SetTextureColorMod(GetTextureByIndex(TEX_STONE),MainMenu.uFlashBrightness[MainMenu.uFlashIndex],MainMenu.uFlashBrightness[MainMenu.uFlashIndex],MainMenu.uFlashBrightness[MainMenu.uFlashIndex]);
@@ -1413,7 +1416,7 @@ int32_t SetDynamicMenuElements(void) {
             uKey = FilterBigFontKey(GetKey());
             if (uKey != 0) {
                // SDL_Log("Key = %u",uKey);
-               if (MainMenu.uCursorPos < EMERALD_PLAYERNAME_LEN) {
+               if (MainMenu.uCursorPos < MAX_PLAYERNAME_LEN) {
                     MainMenu.szTempName[MainMenu.uCursorPos] = uKey;
                     MainMenu.uCursorPos++;
                }
@@ -1429,7 +1432,7 @@ int32_t SetDynamicMenuElements(void) {
             }
             SetMenuText(MainMenu.pMenuScreen,"                                   ",7,5,EMERALD_FONT_GREEN); // löscht auch alte Cursorposition
             SetMenuText(MainMenu.pMenuScreen,MainMenu.szTempName,7,5,EMERALD_FONT_GREEN);
-            MainMenu.pMenuScreen[5 * MainMenu.uXdim + 7 + MainMenu.uCursorPos] = EMERALD_STONE;    // Stein als Cursor setzen
+            MainMenu.pMenuScreen[5 * MainMenu.uXdim + 7 + MainMenu.uCursorPos] = ELEMENT_STONE;    // Stein als Cursor setzen
         }
     }
     return nErrorCode;
@@ -1469,7 +1472,7 @@ int32_t EmeraldMineMainMenu(void) {
     int32_t nLastButton;
     int32_t nNewHighscoreIndex;
     char szText[256];
-    char szLastPlayername[EMERALD_PLAYERNAME_LEN + 1];                       // Aktuellen Spielernamen merken
+    char szLastPlayername[MAX_PLAYERNAME_LEN + 1];                       // Aktuellen Spielernamen merken
     char szTotalLevelCount[64];
     SCROLLER Scroller;
     uint8_t szMessage[] = {"START THE GAME WITH THE FIRE BUTTON (LEFT CTRL).  \
@@ -1493,6 +1496,9 @@ int32_t EmeraldMineMainMenu(void) {
     uScrollerRightPosX = Video.uXoffs + DEFAULT_WINDOW_W - FONT_W;
     if (InitScroller(&Scroller,2,uScrollerLeftPosX,uScrollerRightPosX,0,szMessage, 0,0,0,1,false,false) != 0) {
         return -1;
+    }
+    if (CreateMutexCheckLevelImportDirectory() == NULL) {
+        return -2;
     }
     Scroller.nYpos = FONT_H * 12;   // Scroller in 13. Zeile (ab 0 gezählt) von oben
     // Namen einlesen
@@ -1699,8 +1705,8 @@ int32_t EmeraldMineMainMenu(void) {
                                 } else if (nErrorCode == 0) {
                                     // Das Spielergebnis (Erfolg oder Versagen) kann in Playfield.x abgefragt werden.
                                     // SDL_Log("Start Game with level %u",Actualplayer.uLevel);
-                                    nErrorCode = RunGame(Actualplayer.uLevel);
-                                    SDL_Log("%s: RunGame() ErrorCode: %u",__FUNCTION__,nErrorCode);
+                                    nErrorCode = RunGame(Actualplayer.uLevel,RUNMODE_NORMAL);
+                                    // SDL_Log("%s: RunGame() ErrorCode: %u",__FUNCTION__,nErrorCode);
                                     if (nErrorCode == 0) {
                                         nErrorCode = EvaluateGame(&nNewHighscoreIndex,&uHighscoreLevel);
                                     }
@@ -1794,7 +1800,7 @@ int32_t EmeraldMineMainMenu(void) {
                         if ((MainMenu.nState == 0) && (IsButtonPressed(BUTTONLABEL_CREATE_PLAYER))) {
                             ActivateInputPlayernameMode();  // Eingabemodus für Namenseingabe aktivieren
                         }
-                        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+                        RenderPresentAndClear(GAMESPEED_DEFAULT);
                         Playfield.uFrameCounter++;
                     }
                 } else {
@@ -1806,6 +1812,7 @@ int32_t EmeraldMineMainMenu(void) {
     }
     SetAllTextureColors(100);
     FreeClipboard();
+    DestroyMutexCheckLevelImportDirectory();
     FreeButton(BUTTONLABEL_CREATE_PLAYER);
     FreeButton(BUTTONLABEL_DELETE_PLAYER);
     FreeButton(BUTTONLABEL_LEVELEDITOR);
@@ -1860,7 +1867,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-void RotateColors(RGBCOLOR *pColors,uint32_t uCount,uint32_t uCycles) {
+void RotateColors(RGBCOLOR *pColors, uint32_t uCount, uint32_t uCycles) {
     RGBCOLOR TmpColor;
     uint32_t I,C;
 
@@ -1996,18 +2003,18 @@ void PrepareSettingsMenu(void) {
     SetMenuBorderAndClear();
 
     SetMenuText(MainMenu.pMenuScreen,"INPUT DEVICES",2,1,EMERALD_FONT_BLUE);
-    for (I = 0; I < EMERALD_HIGHSCORE_LISTLEN + 2; I++) {
-        MainMenu.pMenuScreen[(I + 1) * MainMenu.uXdim + 16] = EMERALD_STEEL;    // Senkrechte zwischen Joysticks und anderen Settings
-        MainMenu.pMenuScreen[(I + 1) * MainMenu.uXdim + 28] = EMERALD_STEEL;    // Senkrechte zwischen Inputs-Settings und Video-Settings
+    for (I = 0; I < HIGHSCORE_LISTLEN + 2; I++) {
+        MainMenu.pMenuScreen[(I + 1) * MainMenu.uXdim + 16] = ELEMENT_STEEL;    // Senkrechte zwischen Joysticks und anderen Settings
+        MainMenu.pMenuScreen[(I + 1) * MainMenu.uXdim + 28] = ELEMENT_STEEL;    // Senkrechte zwischen Inputs-Settings und Video-Settings
     }
     for (I = 0; I < 15; I++) {
-        MainMenu.pMenuScreen[2 * MainMenu.uXdim + 1 + I] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 1 + I] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[12 * MainMenu.uXdim + 1 + I] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 1 + I] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[2 * MainMenu.uXdim + 1 + I] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 1 + I] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[12 * MainMenu.uXdim + 1 + I] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 1 + I] = ELEMENT_STEEL;
     }
     for (I = 0; I < 15; I++) {
-        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 8] = EMERALD_STEEL;     // Senkrechte Abtrennung zwischen Controller & Joysticks
+        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 8] = ELEMENT_STEEL;     // Senkrechte Abtrennung zwischen Controller & Joysticks
     }
 }
 
@@ -2701,7 +2708,7 @@ int32_t SettingsMenu(void) {
                 Config.bUseVSync = true;
             } else {
                 Config.bUseVSync = false;
-                Config.uGameSpeed = EMERALD_DEFAULT_GAMESPEED;
+                Config.uGameSpeed = GAMESPEED_DEFAULT;
             }
             Checkbox_UseVsync.bChanged = false; // bestätigen
             nErrorCode = WriteConfigFile();
@@ -3190,7 +3197,7 @@ int32_t SettingsMenu(void) {
             PrintLittleFont(267,745,3,pWarnVsyncMessage,K_RELATIVE,1);
         }
         ShowButtons(K_RELATIVE);
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+        RenderPresentAndClear(GAMESPEED_DEFAULT);
         Playfield.uFrameCounter++;
     } while ((!bExit) && (nErrorCode == 0));
     FreeButton(BUTTONLABEL_EXIT_HIGHSCORES);
@@ -3403,15 +3410,19 @@ Name:           ShowAuthorAndLevelname
 ------------------------------------------------------------------------------
 Beschreibung: Zeigt vor dem Spiel den Level-Author und den Levelnamen.
 Parameter
-      Eingang: -
+      Eingang: uRunMode, uint32_t, Modus
+                    RUNMODE_NORMAL      Normaler Spielmodus
+                    RUNMODE_RECORD      Spiel-Aufzeichnung, gestartet aus Editor
+                    RUNMODE_TAPE        Tape-Spiel / Aufzeichnung abspielen, gestartet aus Editor
                uLevel, uint32_t, Levelnummer
 Rückgabewert:  int32_t, 0 = kein Fehler, 5 = Abbruch durch ESC, sonst Fehler
-Seiteneffekte: Playfield.x, InputStates.x, ManKey.x, MainMenu.x, Video.x
+Seiteneffekte: Playfield.x, InputStates.x, ManKey.x, MainMenu.x, Video.x,
+               Replay.x
 ------------------------------------------------------------------------------*/
-int32_t ShowAuthorAndLevelname(uint32_t uLevel) {
+int32_t ShowAuthorAndLevelname(uint32_t uLevel, uint32_t uRunMode) {
     int32_t nErrorCode = 0;
     int32_t nColorDimm;
-    char szText[EMERALD_AUTHOR_LEN + 128];
+    char szText[MAX_LEVEL_AUTHOR_LEN + 128];
     uint32_t I;
     uint8_t uMusicVolume;
     bool bMenuRun;
@@ -3429,8 +3440,8 @@ int32_t ShowAuthorAndLevelname(uint32_t uLevel) {
     SetAllTextureColors(nColorDimm);
     SetMenuText(MainMenu.pMenuScreen,SelectedLevelgroup.szLevelgroupname,-1,1,EMERALD_FONT_BLUE);
     for (I = 1; (I < (MainMenu.uXdim - 1)); I++) {
-        MainMenu.pMenuScreen[2 * MainMenu.uXdim + I] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[14 * MainMenu.uXdim + I] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[2 * MainMenu.uXdim + I] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[14 * MainMenu.uXdim + I] = ELEMENT_STEEL;
     }
     SetMenuText(MainMenu.pMenuScreen,Playfield.szLevelTitle,-1,5,EMERALD_FONT_BLUE);
     sprintf(szText,"LEVEL:%03d",uLevel);
@@ -3442,11 +3453,27 @@ int32_t ShowAuthorAndLevelname(uint32_t uLevel) {
     } else {
         SetMenuText(MainMenu.pMenuScreen,"QUICKSAVE ALLOWED: NO",-1,11,EMERALD_FONT_BLUE);
     }
-    MainMenu.pMenuScreen[17 * MainMenu.uXdim + 2] = EMERALD_EMERALD;
-    SetMenuText(MainMenu.pMenuScreen,"PRESS FIRE (LEFT CTRL) TO PLAY",4,17,EMERALD_FONT_BLUE);
-    MainMenu.pMenuScreen[20 * MainMenu.uXdim + 2] = EMERALD_RUBY;
-    SetMenuText(MainMenu.pMenuScreen,"PRESS ESC TO CANCEL",4,20,EMERALD_FONT_BLUE);
-
+    if (uRunMode == RUNMODE_TAPE) {
+        // PLAYED BY:
+        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 2] = ELEMENT_EMERALD;
+        sprintf(szText,"PLAYED BY: %s",Replay.szPlayername);
+        SetMenuText(MainMenu.pMenuScreen,szText,4,17,EMERALD_FONT_BLUE);
+        // RECORD DATE: 2026-12-06
+        MainMenu.pMenuScreen[19 * MainMenu.uXdim + 2] = ELEMENT_SAPPHIRE;
+        sprintf(szText,"RECORD DATE: %s",Replay.szRecordingDate);
+        SetMenuText(MainMenu.pMenuScreen,szText,4,19,EMERALD_FONT_BLUE);
+        // PRESS FIRE OR SPACE TO SHOW REPLAY
+        MainMenu.pMenuScreen[21 * MainMenu.uXdim + 2] = ELEMENT_RUBY;
+        SetMenuText(MainMenu.pMenuScreen,"PRESS FIRE OR SPACE TO SHOW REPLAY",4,21,EMERALD_FONT_BLUE);
+        // PRESS ESC TO CANCEL
+        MainMenu.pMenuScreen[23 * MainMenu.uXdim + 2] = ELEMENT_NUT;
+        SetMenuText(MainMenu.pMenuScreen,"PRESS ESC TO CANCEL",4,23,EMERALD_FONT_BLUE);
+    } else {
+        MainMenu.pMenuScreen[17 * MainMenu.uXdim + 2] = ELEMENT_EMERALD;
+        SetMenuText(MainMenu.pMenuScreen,"PRESS FIRE (LEFT CTRL) TO PLAY",4,17,EMERALD_FONT_BLUE);
+        MainMenu.pMenuScreen[20 * MainMenu.uXdim + 2] = ELEMENT_RUBY;
+        SetMenuText(MainMenu.pMenuScreen,"PRESS ESC TO CANCEL",4,20,EMERALD_FONT_BLUE);
+    }
     do {
         UpdateManKey();
         RenderMenuElements();
@@ -3455,7 +3482,7 @@ int32_t ShowAuthorAndLevelname(uint32_t uLevel) {
             SetAllTextureColors(nColorDimm);
         }
         if (nColorDimm == 100) {
-            if (ManKey.bFire) {
+            if ((ManKey.bFire) || ((uRunMode == RUNMODE_TAPE) && InputStates.pKeyboardArray[SDL_SCANCODE_SPACE])) {
                 bPrepareExit = true;
             } else if ((InputStates.pKeyboardArray[SDL_SCANCODE_ESCAPE]) || InputStates.bQuit || ManKey.bExit) {
                 bPrepareExit = true;
@@ -3472,7 +3499,7 @@ int32_t ShowAuthorAndLevelname(uint32_t uLevel) {
                 bMenuRun = false;
             }
         }
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+        RenderPresentAndClear(GAMESPEED_DEFAULT);
         Playfield.uFrameCounter++;
     } while (bMenuRun);
     if ((nErrorCode == 0) && (!bPlayGame)) {
@@ -3510,7 +3537,7 @@ int32_t DimmMainMenu(bool bDimmUp) {
             PlayMusic(false);
             nErrorCode = RenderMenuElements();
             if (nErrorCode == 0) {
-                RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+                RenderPresentAndClear(GAMESPEED_DEFAULT);
                 SDL_Delay(5);
                 Playfield.uFrameCounter++;
             }
@@ -3526,7 +3553,7 @@ int32_t DimmMainMenu(bool bDimmUp) {
             PlayMusic(false);
             nErrorCode = RenderMenuElements();
             if (nErrorCode == 0) {
-                RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+                RenderPresentAndClear(GAMESPEED_DEFAULT);
                 SDL_Delay(5);
                 Playfield.uFrameCounter++;
             }
@@ -3587,15 +3614,15 @@ int32_t ShowHighScores(uint32_t uLevel, int32_t nNewHighScoreIndex) {
     uMusicVolume = 0;
     SetMusicVolume(uMusicVolume);
     SetAllTextureColors(nColorDimm);
-    SetMenuText(MainMenu.pMenuScreen,"TOP TWENTY",-1,0,EMERALD_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,"TOP TWENTY",-1,0,ELEMENT_FONT_BLUE_STEEL);
     sprintf(szText,"%s/LEVEL:%03u",SelectedLevelgroup.szLevelgroupname,uLevel);
     SetMenuText(MainMenu.pMenuScreen,szText,-1,1,EMERALD_FONT_BLUE);
-    SetMenuText(MainMenu.pMenuScreen,"   NAME                          SCORE",1,2,EMERALD_FONT_BLUE_STEEL);
-    for (I = 0; I < EMERALD_HIGHSCORE_LISTLEN; I++) {
+    SetMenuText(MainMenu.pMenuScreen,"   NAME                          SCORE",1,2,ELEMENT_FONT_BLUE_STEEL);
+    for (I = 0; I < HIGHSCORE_LISTLEN; I++) {
         sprintf(szNum,"%02d",I + 1);    // Positionsnummer
         SetMenuText(MainMenu.pMenuScreen,szNum,1,I + 3,EMERALD_FONT_BLUE);  // Positionsnummer
-        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 3] = EMERALD_STEEL; // Senkrechte Abtrennung Pos.Nr zu Name
-        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 33] = EMERALD_STEEL;// Senkrechte Abtrennung Name zu Score
+        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 3] = ELEMENT_STEEL; // Senkrechte Abtrennung Pos.Nr zu Name
+        MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 33] = ELEMENT_STEEL;// Senkrechte Abtrennung Name zu Score
         // Namen und Score
         if (strlen(HighscoreFile.TopTwenty[uLevel].szTopTwenty[I]) > 0) {
             SetMenuText(MainMenu.pMenuScreen,HighscoreFile.TopTwenty[uLevel].szTopTwenty[I],4,I + 3,EMERALD_FONT_BLUE);
@@ -3608,16 +3635,16 @@ int32_t ShowHighScores(uint32_t uLevel, int32_t nNewHighScoreIndex) {
         sprintf(szNum,"%05u",uScore);
         SetMenuText(MainMenu.pMenuScreen,szNum,34,I + 3,EMERALD_FONT_BLUE);
         if (bWellDone) {
-            MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 39] = EMERALD_STEEL_PLAYERHEAD;
+            MainMenu.pMenuScreen[(I + 3) * MainMenu.uXdim + 39] = ELEMENT_STEEL_PLAYERHEAD;
         }
     }
     // Markierung eines neuen Highscores durchführen
-    if ((nNewHighScoreIndex >= 0) && (nNewHighScoreIndex < EMERALD_HIGHSCORE_LISTLEN)) {
-        MainMenu.pMenuScreen[(nNewHighScoreIndex + 3) * MainMenu.uXdim + 3] = EMERALD_WHEEL; // Senkrechte Abtrennung Pos.Nr zu Name
-        MainMenu.pMenuScreen[(nNewHighScoreIndex + 3) * MainMenu.uXdim + 33] = EMERALD_WHEEL; // Senkrechte Abtrennung Name zu HighScore
+    if ((nNewHighScoreIndex >= 0) && (nNewHighScoreIndex < HIGHSCORE_LISTLEN)) {
+        MainMenu.pMenuScreen[(nNewHighScoreIndex + 3) * MainMenu.uXdim + 3] = ELEMENT_WHEEL; // Senkrechte Abtrennung Pos.Nr zu Name
+        MainMenu.pMenuScreen[(nNewHighScoreIndex + 3) * MainMenu.uXdim + 33] = ELEMENT_WHEEL; // Senkrechte Abtrennung Name zu HighScore
     }
     do {
-        for (I = 0; I < EMERALD_HIGHSCORE_LISTLEN; I++) {
+        for (I = 0; I < HIGHSCORE_LISTLEN; I++) {
             uRainBowRGB = GetRainbowColors(I * 5 + Playfield.uFrameCounter);
             nRed = (((uRainBowRGB >> 16) & 0xFF) * nColorDimm) / 100;
             nGreen = (((uRainBowRGB >> 8) & 0xFF) * nColorDimm) / 100;
@@ -3654,7 +3681,7 @@ int32_t ShowHighScores(uint32_t uLevel, int32_t nNewHighScoreIndex) {
             }
         }
         ShowButtons(K_RELATIVE);
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+        RenderPresentAndClear(GAMESPEED_DEFAULT);
         Playfield.uFrameCounter++;
     } while (bMenuRun);
     if ((nErrorCode == 0) && (!bPlayGame)) {

@@ -71,10 +71,10 @@ void CheckTimeDoorOpen(void) {
 Name:           ElementGoesMagicWall
 ------------------------------------------------------------------------------
 Beschreibung: Prüft, ob unter der Magic Wall frei ist. Wenn ja, wird dort ein
-              neues temporäres Element (EMERALD_INVALID->Zielelement) entstehen.
+              neues temporäres Element (ELEMENT_INVALID->Zielelement) entstehen.
 Parameter
       Eingang: I, uint32_t, aktuelle Position des Elements, das in Magic Wall eintaucht
-               DestElement, uint32_t, Zielelement, z.B. EMERALD_EMERALD
+               DestElement, uint32_t, Zielelement, z.B. ELEMENT_EMERALD
       Ausgang: -
 Rückgabewert:  -
 Seiteneffekte: Playfield.x
@@ -82,13 +82,13 @@ Seiteneffekte: Playfield.x
 void ElementGoesMagicWall(uint32_t I, uint32_t uDestElement) {
     if (IS_SPACE(I + 2 * Playfield.uLevel_X_Dimension)) {
         // neuen Platz mit ungültigem Element besetzen
-        Playfield.pLevel[I + 2 * Playfield.uLevel_X_Dimension] = EMERALD_INVALID;
+        Playfield.pLevel[I + 2 * Playfield.uLevel_X_Dimension] = ELEMENT_INVALID;
         // Damit ungültiges Feld später auf richtiges Element gesetzt werden kann
         Playfield.pInvalidElement[I + 2 * Playfield.uLevel_X_Dimension] = uDestElement;
-        Playfield.pStatusAnimation[I + 2 * Playfield.uLevel_X_Dimension] = EMERALD_ANIM_DOWN_SELF | EMERALD_ANIM_CLEAN_UP_DOUBLESPEED;
+        Playfield.pStatusAnimation[I + 2 * Playfield.uLevel_X_Dimension] = ANIM_DOWN_SELF | ANIM_CLEAN_UP_DOUBLESPEED;
         // Magic Wall auf neues Element initialisieren
         Playfield.pInvalidElement[I + Playfield.uLevel_X_Dimension] = uDestElement;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_SAG_OUT_MAGIC_WALL | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_SAG_OUT_MAGIC_WALL | ANIM_AVOID_DOUBLE_CONTROL;
     }
 }
 
@@ -108,11 +108,11 @@ void ControlMagicWall(uint32_t I) {
         PreparePlaySound(SOUND_MAGIC_WALL,I);
     }
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         // SDL_Log("%s: ack double control",__FUNCTION__);
         return;
     } else {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
     }
 }

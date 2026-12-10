@@ -8,6 +8,6 @@ int32_t ShowPanel(void);
 int32_t WritePanelText(const char *szText, int32_t nXpos, int32_t nYpos, int32_t nFontSize, uint32_t uFont);
 int32_t WritePanelDynamitHammerKeys(void);
 int32_t WriteShieldValue(void);
-int32_t ConfirmMessage(void);
+int32_t ConfirmMessage(uint32_t uRunMode);
 
 #endif // PANEL_H_INCLUDED

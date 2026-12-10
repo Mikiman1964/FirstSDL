@@ -34,15 +34,13 @@
 		</Build>
 		<Compiler>
 			<Add option="-Wall" />
-			<Add directory="../SDL2-2.30.11/x86_64-w64-mingw32/include" />
-			<Add directory="../SDL2-2.30.11/x86_64-w64-mingw32/include/SDL2" />
+			<Add directory="/usr/local/include/SDL2" />
 		</Compiler>
 		<Linker>
-			<Add option="gfx/*.o" />
-			<Add option="sfx/*.o" />
+			<Add option="-lm" />
 			<Add library="SDL2main" />
 			<Add library="SDL2" />
-			<Add directory="../SDL2-2.30.11/x86_64-w64-mingw32/lib" />
+			<Add directory="/usr/local/lib" />
 		</Linker>
 		<Unit filename="EmeraldMine.c">
 			<Option compilerVar="CC" />
@@ -112,6 +110,13 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="buttons_checkboxes.h" />
+		<Unit filename="checkelement.c">
+			<Option compilerVar="CC" />
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
+		<Unit filename="checkelement.h">
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
 		<Unit filename="config.c">
 			<Option compilerVar="CC" />
 			<Option virtualFolder="EmeraldMine/" />
@@ -248,13 +253,11 @@
 		<Unit filename="mine.h">
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
+		<Unit filename="minimp3.h" />
 		<Unit filename="miniz.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="miniz.h" />
-		<Unit filename="modplay.c">
-			<Option compilerVar="CC" />
-		</Unit>
 		<Unit filename="modplay.h" />
 		<Unit filename="mole.c">
 			<Option compilerVar="CC" />
@@ -263,6 +266,10 @@
 		<Unit filename="mole.h">
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
+		<Unit filename="musicplayer.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="musicplayer.h" />
 		<Unit filename="mySDL.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -290,6 +297,13 @@
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
 		<Unit filename="perl.h">
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
+		<Unit filename="quicksaveloadgame.c">
+			<Option compilerVar="CC" />
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
+		<Unit filename="quicksaveloadgame.h">
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
 		<Unit filename="replicator.c">
@@ -338,6 +352,10 @@
 		<Unit filename="sdlmixer_mixer.h">
 			<Option virtualFolder="SDL_mixer/" />
 		</Unit>
+		<Unit filename="sidplayer.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="sidplayer.h" />
 		<Unit filename="slime.c">
 			<Option compilerVar="CC" />
 			<Option virtualFolder="EmeraldMine/" />
@@ -377,6 +395,10 @@
 		<Unit filename="teleporter.h">
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
+		<Unit filename="vectorobj.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="vectorobj.h" />
 		<Unit filename="xm.h">
 			<Option virtualFolder="xm/" />
 		</Unit>

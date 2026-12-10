@@ -38,15 +38,15 @@ typedef struct {
     bool            bReplicatorGreenOn;
     bool            bReplicatorBlueOn;
     bool            bReplicatorYellowOn;
-    uint8_t         uConveyorbeltRedState;                        // CONVEYBELT_OFF, CONVEYBELT_LEFT, CONVEYBELT_RIGHT
-    uint8_t         uConveyorbeltRedDirection;                    // EMERALD_CONVEYBELT_TO_LEFT, EMERALD_CONVEYBELT_TO_RIGHT
+    uint8_t         uConveyorbeltRedState;                      // CONVEYBELT_OFF, CONVEYBELT_LEFT, CONVEYBELT_RIGHT
+    uint8_t         uConveyorbeltRedDirection;                  // EMERALD_CONVEYBELT_TO_LEFT, EMERALD_CONVEYBELT_TO_RIGHT
     uint8_t         uConveyorbeltGreenState;
     uint8_t         uConveyorbeltGreenDirection;
     uint8_t         uConveyorbeltBlueState;
     uint8_t         uConveyorbeltBlueDirection;
     uint8_t         uConveyorbeltYellowState;
     uint8_t         uConveyorbeltYellowDirection;
-    char            szMd5String[EMERALD_MD5_STRING_LEN + 1];    // MD5-Prüfsumme als String für komprimierte Leveldaten, d.h. ohne Header
+    char            szMd5String[MD5_STRING_LEN + 1];            // MD5-Prüfsumme als String für komprimierte Leveldaten, d.h. ohne Header
     uint32_t        uEmeraldsToCollect;
     uint32_t        uTimeToPlay;
     uint32_t        uTimeWheelRotationLeft;                     // Verbleibende Zeit für Wheel-Rotation

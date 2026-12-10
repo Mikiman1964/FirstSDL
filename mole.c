@@ -23,16 +23,16 @@ void ControlMoleUp(uint32_t I) {
     bool bRightFree;
 
     if (IS_SPACE(I - Playfield.uLevel_X_Dimension)) {  // Ist nach oben frei?
-        SetElementToNextPosition(I,EMERALD_ANIM_UP,EMERALD_ANIM_CLEAN_DOWN,EMERALD_MOLE_UP);
-    } else if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_GREEN_CHEESE) {  // Gibt es oben grünen Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt oben und läuft auf der Stelle
-        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_GREEN_CHEESE_GOES;
-        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+        SetElementToNextPosition(I,ANIM_UP,ANIM_CLEAN_DOWN,ELEMENT_MOLE_UP);
+    } else if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_GREEN_CHEESE) {  // Gibt es oben grünen Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt oben und läuft auf der Stelle
+        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_GREEN_CHEESE_GOES;
+        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
-    } else if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_YELLOW_CHEESE) {  // Gibt es oben gelben Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt oben und läuft auf der Stelle
-        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_YELLOW_CHEESE_GOES;
-        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+    } else if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_YELLOW_CHEESE) {  // Gibt es oben gelben Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt oben und läuft auf der Stelle
+        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_YELLOW_CHEESE_GOES;
+        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
     } else {                        // Oben ist nicht frei
         // Mole bleibt zunächst auf "oben" muss sich aber bei Blockade entscheiden nach rechts oder links zu gehen
@@ -42,27 +42,27 @@ void ControlMoleUp(uint32_t I) {
             // Ist links und rechts frei ?
             nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
             if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_RIGHT;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_RIGHT;
             } else {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_LEFT;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_LEFT;
             }
         } else if (bLeftFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_LEFT;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_LEFT;
         } else if (bRightFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_RIGHT;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_RIGHT;
         } else {
             // Hier ist weder rechts noch links frei
             // War Mole bereits beim letztem Mal blockiert?
-            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_RIGHT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
-            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_LEFT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_RIGHT | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_LEFT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_LEFT | ANIM_BLOCKED_MOLE_SPIN_LEFT;
             } else {
                 nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
                 if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_RIGHT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_RIGHT | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
                 } else {
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_UP_TO_LEFT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_UP_TO_LEFT | ANIM_BLOCKED_MOLE_SPIN_LEFT;
                 }
             }
         }
@@ -86,16 +86,16 @@ void ControlMoleRight(uint32_t I) {
     bool bRightFree;
 
     if (IS_SPACE(I + 1)) {  // Ist nach rechts frei?
-        SetElementToNextPosition(I,EMERALD_ANIM_RIGHT,EMERALD_ANIM_CLEAN_LEFT,EMERALD_MOLE_RIGHT);
-    } else if (Playfield.pLevel[I + 1] == EMERALD_GREEN_CHEESE) {  // Gibt es rechts grünen Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt rechts und läuft auf der Stelle
-        Playfield.pLevel[I + 1] = EMERALD_GREEN_CHEESE_GOES;
-        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_STAND;
+        SetElementToNextPosition(I,ANIM_RIGHT,ANIM_CLEAN_LEFT,ELEMENT_MOLE_RIGHT);
+    } else if (Playfield.pLevel[I + 1] == ELEMENT_GREEN_CHEESE) {  // Gibt es rechts grünen Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt rechts und läuft auf der Stelle
+        Playfield.pLevel[I + 1] = ELEMENT_GREEN_CHEESE_GOES;
+        Playfield.pStatusAnimation[I + 1] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
-    } else if (Playfield.pLevel[I + 1] == EMERALD_YELLOW_CHEESE) {  // Gibt es rechts gelben Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt rechts und läuft auf der Stelle
-        Playfield.pLevel[I + 1] = EMERALD_YELLOW_CHEESE_GOES;
-        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_STAND;
+    } else if (Playfield.pLevel[I + 1] == ELEMENT_YELLOW_CHEESE) {  // Gibt es rechts gelben Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt rechts und läuft auf der Stelle
+        Playfield.pLevel[I + 1] = ELEMENT_YELLOW_CHEESE_GOES;
+        Playfield.pStatusAnimation[I + 1] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
     } else {                        // Rechts ist nicht frei
         // Mole bleibt zunächst auf "rechts" muss sich aber bei Blockade entscheiden nach links oder rechts zu gehen
@@ -105,27 +105,27 @@ void ControlMoleRight(uint32_t I) {
             // Ist oben und unten frei ?
             nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
             if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_DOWN;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_DOWN;
             } else {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_UP;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_UP;
             }
         } else if (bLeftFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_UP;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_UP;
         } else if (bRightFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_DOWN;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_DOWN;
         } else {
             // Hier ist weder oben noch unten frei
             // War Mole bereits beim letztem Mal blockiert?
-            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_DOWN | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
-            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_UP | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_DOWN | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_LEFT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_UP | ANIM_BLOCKED_MOLE_SPIN_LEFT;
             } else {
                 nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
                 if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_DOWN | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_DOWN | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
                 } else {
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_RIGHT_TO_UP | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_RIGHT_TO_UP | ANIM_BLOCKED_MOLE_SPIN_LEFT;
                 }
             }
         }
@@ -148,26 +148,26 @@ void ControlMoleDown(uint32_t I) {
     bool bLeftFree;
     bool bRightFree;
 
-    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN2) ) {
+    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN2) ) {
         // MoleDown kann vom Replikator geboren werden, dann hier nichts machen
         return;
     }
     if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {  // Ist nach unten frei?
-        SetElementToNextPosition(I,EMERALD_ANIM_DOWN,EMERALD_ANIM_CLEAN_UP,EMERALD_MOLE_DOWN);
-    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_GREEN_CHEESE) {  // Gibt es unten grünen Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt unten und läuft auf der Stelle
-        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_GREEN_CHEESE_GOES;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+        SetElementToNextPosition(I,ANIM_DOWN,ANIM_CLEAN_UP,ELEMENT_MOLE_DOWN);
+    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_GREEN_CHEESE) {  // Gibt es unten grünen Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt unten und läuft auf der Stelle
+        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_GREEN_CHEESE_GOES;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
-    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_YELLOW_CHEESE) {  // Gibt es unten gelben Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt unten und läuft auf der Stelle
-        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_YELLOW_CHEESE_GOES;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_YELLOW_CHEESE) {  // Gibt es unten gelben Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt unten und läuft auf der Stelle
+        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_YELLOW_CHEESE_GOES;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
-    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_ACIDPOOL) {   // Fällt Mole ins Säurebecken?
+    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_ACIDPOOL) {   // Fällt Mole ins Säurebecken?
         // SDL_Log("Mole falls in pool");
-        Playfield.pLevel[I] = EMERALD_ACIDPOOL_DESTROY;
-        Playfield.pInvalidElement[I] = EMERALD_MOLE_DOWN;
+        Playfield.pLevel[I] = ELEMENT_ACIDPOOL_DESTROY;
+        Playfield.pInvalidElement[I] = ELEMENT_MOLE_DOWN;
         PreparePlaySound(SOUND_POOL_BLUB,I);
         return;
     } else {                        // Unten ist nicht frei
@@ -178,27 +178,27 @@ void ControlMoleDown(uint32_t I) {
             // Ist links und rechts frei ?
             nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
             if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_RIGHT;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_RIGHT;
             } else {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_LEFT;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_LEFT;
             }
         } else if (bLeftFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_RIGHT;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_RIGHT;
         } else if (bRightFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_LEFT;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_LEFT;
         } else {
             // Hier ist weder rechts noch links frei
             // War Mole bereits beim letztem Mal blockiert?
-            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_LEFT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
-            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_RIGHT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_LEFT | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_LEFT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_RIGHT | ANIM_BLOCKED_MOLE_SPIN_LEFT;
             } else {
                 nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
                 if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                   Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_RIGHT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+                   Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_RIGHT | ANIM_BLOCKED_MOLE_SPIN_LEFT;
                 } else {
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_DOWN_TO_LEFT | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_DOWN_TO_LEFT | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
                 }
             }
         }
@@ -222,16 +222,16 @@ void ControlMoleLeft(uint32_t I) {
     bool bRightFree;
 
     if (IS_SPACE(I - 1)) {  // Ist nach links frei?
-        SetElementToNextPosition(I,EMERALD_ANIM_LEFT,EMERALD_ANIM_CLEAN_RIGHT,EMERALD_MOLE_LEFT);
-    } else if (Playfield.pLevel[I - 1] == EMERALD_GREEN_CHEESE) {  // Gibt es links grünen Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt links und läuft auf der Stelle
-        Playfield.pLevel[I - 1] = EMERALD_GREEN_CHEESE_GOES;
-        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_STAND;
+        SetElementToNextPosition(I,ANIM_LEFT,ANIM_CLEAN_RIGHT,ELEMENT_MOLE_LEFT);
+    } else if (Playfield.pLevel[I - 1] == ELEMENT_GREEN_CHEESE) {  // Gibt es links grünen Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt links und läuft auf der Stelle
+        Playfield.pLevel[I - 1] = ELEMENT_GREEN_CHEESE_GOES;
+        Playfield.pStatusAnimation[I - 1] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
-    } else if (Playfield.pLevel[I - 1] == EMERALD_YELLOW_CHEESE) {  // Gibt es links gelben Käse ?
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_MOLE_STAND;   // Mole bleibt links und läuft auf der Stelle
-        Playfield.pLevel[I - 1] = EMERALD_YELLOW_CHEESE_GOES;
-        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_STAND;
+    } else if (Playfield.pLevel[I - 1] == ELEMENT_YELLOW_CHEESE) {  // Gibt es links gelben Käse ?
+        Playfield.pStatusAnimation[I] = ANIM_MOLE_STAND;   // Mole bleibt links und läuft auf der Stelle
+        Playfield.pLevel[I - 1] = ELEMENT_YELLOW_CHEESE_GOES;
+        Playfield.pStatusAnimation[I - 1] = ANIM_STAND;
         PreparePlaySound(SOUND_CHEESE,I);
     } else {                        // Links ist nicht frei
         // Mole bleibt zunächst auf "links" muss sich aber bei Blockade entscheiden nach unten oder oben zu gehen
@@ -241,27 +241,27 @@ void ControlMoleLeft(uint32_t I) {
             // Ist oben und unten frei ?
             nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
             if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_DOWN;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_DOWN;
             } else {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_UP;
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_UP;
             }
         } else if (bRightFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_UP;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_UP;
         } else if (bLeftFree) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_DOWN;
+            Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_DOWN;
         } else {
             // Hier ist weder oben noch unten frei
             // War Mole bereits beim letztem Mal blockiert?
-            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_UP | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
-            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT) {
-                Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_DOWN | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+            if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_RIGHT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_UP | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+            } else if  ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BLOCKED_MOLE_SPIN_LEFT) {
+                Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_DOWN | ANIM_BLOCKED_MOLE_SPIN_LEFT;
             } else {
                 nRandom = randn(0,1);         // Ergibt Zufallszahl 0 oder 1
                 if (nRandom == 1) {           // Mole entscheidet sich bei 1 nach rechts
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_UP | EMERALD_ANIM_BLOCKED_MOLE_SPIN_RIGHT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_UP | ANIM_BLOCKED_MOLE_SPIN_RIGHT;
                 } else {
-                    Playfield.pStatusAnimation[I] = EMERALD_ANIM_SPIN_LEFT_TO_DOWN | EMERALD_ANIM_BLOCKED_MOLE_SPIN_LEFT;
+                    Playfield.pStatusAnimation[I] = ANIM_SPIN_LEFT_TO_DOWN | ANIM_BLOCKED_MOLE_SPIN_LEFT;
                 }
             }
         }

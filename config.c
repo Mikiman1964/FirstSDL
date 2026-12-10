@@ -17,6 +17,7 @@ Parameter
 Rückgabewert:  0 = Alles OK, sonst Fehler
 Seiteneffekte: Config.x
 ------------------------------------------------------------------------------*/
+/*
 void ShowConfigFile(void) {
     char szMd5String[32 + 1];
     char szString[64];
@@ -75,7 +76,7 @@ void ShowConfigFile(void) {
     SDL_Log("Joystick Dynamitebutton:        %c",Config.cJoystickStartDynamiteButton);
     SDL_Log("Joystick Exitbutton:            %c",Config.cJoystickExitButton);
 }
-
+*/
 
 /*----------------------------------------------------------------------------
 Name:           WriteDefaultConfigFile
@@ -94,7 +95,7 @@ int32_t WriteDefaultConfigFile(void) {
     Config.bStartDynamiteWithSpace = true;          // true = Dynamite wird mit Space gezündet
     Config.bFullScreen = false;                     // Spiel läuft als Fullscreen
     Config.bUseVSync = true;                        // V-SYNC verwenden
-    Config.uGameSpeed = EMERALD_DEFAULT_GAMESPEED;  // Spielgeschwindigkeit, wenn V-SYNC deaktiv
+    Config.uGameSpeed = GAMESPEED_DEFAULT;  // Spielgeschwindigkeit, wenn V-SYNC deaktiv
     Config.bEditorZoom = false;                     // Editor läuft mit 16x16 Pixeln
     Config.bGameMusic = true;                       // true = Modfiles in den Gamemenüs abspielen
     Config.bShowHighscores = true;                  // true = Highscores zeigen, wenn genug Punkte
@@ -292,7 +293,7 @@ int32_t WriteConfigFile(void) {
     strcat(szXML,"  </keyboard_settings>\n");
     strcat(szXML,"</input_device>\n");
     strcat(szXML,"</configuration>\n");
-    return WriteFile(EMERALD_CONFIG_FILENAME,(uint8_t *)szXML,(uint32_t)strlen(szXML),false);
+    return WriteFile(CONFIG_FILENAME,(uint8_t *)szXML,(uint32_t)strlen(szXML),false);
 }
 
 
@@ -319,7 +320,7 @@ int32_t ReadConfigFile(void) {
     nErrorCode = -1;
     memset(&Config,0,sizeof(Config));       // löscht auch letzten Spieler
     memset(&Actualplayer,0,sizeof(Actualplayer));
-    pXml = ReadFile(EMERALD_CONFIG_FILENAME,&uXmlLen);     // Levelgruppen-Datei einlesen
+    pXml = ReadFile(CONFIG_FILENAME,&uXmlLen);     // Levelgruppen-Datei einlesen
     // Default für Keyboard, falls Config nicht vollständig gelesen werden kann
     Config.uKeyboardScancodeLeft = SDL_SCANCODE_LEFT;
     Config.uKeyboardScancodeRight = SDL_SCANCODE_RIGHT;
@@ -328,7 +329,7 @@ int32_t ReadConfigFile(void) {
     Config.uKeyboardScancodeFire = SDL_SCANCODE_LCTRL;
     if (pXml != NULL) {
         // Prüfen, ob Schreibrechte bestehen und versuchen gelesene Datei zurück zu schreiben
-        if (WriteFile(EMERALD_CONFIG_FILENAME,pXml,uXmlLen,false) == 0) {
+        if (WriteFile(CONFIG_FILENAME,pXml,uXmlLen,false) == 0) {
             if ((strstr((char*)pXml,"<configuration>") != NULL) && (strstr((char*)pXml,"</configuration>") != NULL)) {  // configuration tags gefunden?
                 xml = ezxml_parse_str((char*)pXml,strlen((char*)pXml));
                 if (xml != NULL) {
@@ -348,10 +349,10 @@ int32_t ReadConfigFile(void) {
                             if (gamespeed != NULL) {
                                 Config.uGameSpeed = strtol(gamespeed->txt,NULL,10);
                                 if ((Config.uGameSpeed > 30) || (Config.uGameSpeed < 4)) {
-                                    Config.uGameSpeed = EMERALD_DEFAULT_GAMESPEED;
+                                    Config.uGameSpeed = GAMESPEED_DEFAULT;
                                 }
                             } else {
-                                Config.uGameSpeed = EMERALD_DEFAULT_GAMESPEED;
+                                Config.uGameSpeed = GAMESPEED_DEFAULT;
                             }
                             resolution = ezxml_child(screen,"resolution");
                             if (resolution != NULL) {
@@ -385,7 +386,7 @@ int32_t ReadConfigFile(void) {
                                                                 GetMd5HashFromString(levelgrouphash->txt,Config.uLevelgroupMd5Hash);
                                                                 playername = levelgrouphash = ezxml_child(xml,"last_player_name");
                                                                 if (playername != NULL) {
-                                                                    if (strlen(playername->txt) <= EMERALD_PLAYERNAME_LEN) {
+                                                                    if (strlen(playername->txt) <= MAX_PLAYERNAME_LEN) {
                                                                         strcpy(Config.szPlayername,playername->txt);
                                                                     }
                                                                     // Auflösung checken

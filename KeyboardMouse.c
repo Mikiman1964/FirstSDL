@@ -715,7 +715,7 @@ Parameter
 Rückgabewert:  int32_t, ScanCodeIndex, -1 = keine Taste gedrückt, sonst Index
 Seiteneffekte: InputStates.x, g_uScanCodes[]
 ------------------------------------------------------------------------------*/
-int32_t GetScancodeIndex() {
+int32_t GetScancodeIndex(void) {
     int32_t nI;
     int32_t nIndex = -1;
 

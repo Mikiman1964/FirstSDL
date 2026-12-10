@@ -44,16 +44,16 @@ typedef struct {
     uint32_t uMaxLevelgroupsInList;                     // Maximale Anzahl der zu sehenden Levelgruppen in der Liste, >= 4
     uint8_t  *pLevelgroupList;                          // Anzahl der Levelelemente ist abhängig von Y-Auflösung, minimal sind  4 Elemente zu sehen
     uint8_t  uNamesList[MAX_NAMES_IN_LIST];             // Es sind maximal 4 Elemente zu sehen
+    uint32_t uMaxVisibleFilesInList;                    // Maximale Anzahl von Files, die sichtbar sind
     uint32_t uMaxLevelTitlesInList;
     uint16_t *puLevelTitleList;
     uint16_t *puLevelTitleListCopy;
-    uint16_t uImportFileList[IMPORT_MAX_FILES_IN_LIST];
     uint8_t  uFlashBrightness[20];
-    char     szTempName[EMERALD_PLAYERNAME_LEN + 1];
+    char     szTempName[MAX_PLAYERNAME_LEN + 1];
     uint32_t uCursorPos;
-    int32_t  nState;            // 0 = Hauptmenü, 1 = Namenseingabe
-    uint32_t uMaxFlashIndex;
-    uint32_t uFlashIndex;
+    uint32_t uMaxFlashIndex;                            // Blinken des
+    uint32_t uFlashIndex;                               // Stein-Cursors
+    int32_t  nState;                                    // 0 = Hauptmenü, 1 = Namenseingabe
     float    fSettingsbuttonAngle;
 } MAINMENU;
 
@@ -61,7 +61,7 @@ void PreInitMainMenu(void);
 int32_t InitMainMenu(bool bCenterDefault);
 int32_t GetMainMenuButton(void);
 int32_t EmeraldMineMainMenu(void);
-int32_t ShowAuthorAndLevelname(uint32_t uLevel);
+int32_t ShowAuthorAndLevelname(uint32_t uLevel, uint32_t uRunMode);
 int32_t DimmMainMenu(bool bDimmUp);
 int32_t ShowHighScores(uint32_t uLevel, int32_t nNewHighScoreIndex);
 int32_t RenderMenuElements(void);

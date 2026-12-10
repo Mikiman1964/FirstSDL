@@ -3,10 +3,10 @@
 
 #include "loadlevel.h"
 
-#define EMERALD_HIGHSCORES_DIRECTORYNAME            "highscores"                        // High-Scores-Directory
-#define EMERALD_HIGHSCORES_FILENAME                 "high_"                             // High-Scores-Filename mit Gruppen-Hash
-#define EMERALD_HIGHSCORES_FILENAME_EXTENSION       ".dat"                              // High-Scores-Extension
-#define EMERALD_HIGHSCORE_LISTLEN                   20                                  // 20 Einträge pro Level
+#define HIGHSCORES_DIRECTORYNAME            "highscores"                        // High-Scores-Directory
+#define HIGHSCORES_FILENAME                 "high_"                             // High-Scores-Filename mit Gruppen-Hash
+#define HIGHSCORES_FILENAME_EXTENSION       ".dat"                              // High-Scores-Extension
+#define HIGHSCORE_LISTLEN                   20                                  // 20 Einträge pro Level
 
 
 /*
@@ -21,14 +21,14 @@ Max. Platzbedarf pro Levelgruppe:
 
 
 typedef struct {
-    char szTopTwenty[EMERALD_HIGHSCORE_LISTLEN][EMERALD_PLAYERNAME_LEN + 1];
-    uint32_t uHighScore[EMERALD_HIGHSCORE_LISTLEN];
+    char szTopTwenty[HIGHSCORE_LISTLEN][MAX_PLAYERNAME_LEN + 1];
+    uint32_t uHighScore[HIGHSCORE_LISTLEN];
 } TOPTWENTY;
 
 
 // Diese Struktur gilt für eine Levelgruppe
 typedef struct {
-    TOPTWENTY TopTwenty[EMERALD_MAX_LEVELCOUNT];
+    TOPTWENTY TopTwenty[MAX_LEVELCOUNT];
 } HIGHSCOREFILE;
 
 

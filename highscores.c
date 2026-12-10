@@ -11,7 +11,7 @@
 
 HIGHSCOREFILE HighscoreFile;
 extern uint32_t g_LevelgroupFilesCount;
-extern LEVELGROUPFILE LevelgroupFiles[EMERALD_MAX_LEVELGROUPFILES];
+extern LEVELGROUPFILE LevelgroupFiles[MAX_LEVELGROUPFILES];
 
 
 /*----------------------------------------------------------------------------
@@ -26,7 +26,7 @@ Rückgabewert:  int32_t, 0 = kein Fehler, sonst Fehler
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
 int32_t CheckHighScoresDir(void) {
-    return CheckAndCreateDir(EMERALD_HIGHSCORES_DIRECTORYNAME);
+    return CheckAndCreateDir(HIGHSCORES_DIRECTORYNAME);
 }
 
 
@@ -51,12 +51,12 @@ int32_t WriteHighScoreFile(uint8_t *puLevelgroupHash) {
 
     nErrorCode = -1;
     if (puLevelgroupHash != NULL) {
-        strcpy(szFilename,EMERALD_HIGHSCORES_DIRECTORYNAME);
-        strcat(szFilename,"/");                                     // Funktioniert auch unter Windows
-        strcat(szFilename,EMERALD_HIGHSCORES_FILENAME);             // "high_"
+        strcpy(szFilename,HIGHSCORES_DIRECTORYNAME);
+        strcat(szFilename,"/");                             // Funktioniert auch unter Windows
+        strcat(szFilename,HIGHSCORES_FILENAME);             // "high_"
         GetMd5String(puLevelgroupHash,szHashString);
         strcat(szFilename,szHashString);
-        strcat(szFilename,EMERALD_HIGHSCORES_FILENAME_EXTENSION);   // ".dat"
+        strcat(szFilename,HIGHSCORES_FILENAME_EXTENSION);   // ".dat"
         uMaxCompressedSize = sizeof(HIGHSCOREFILE);
         pcCompressedScores = malloc(uMaxCompressedSize);
         if (pcCompressedScores != NULL) {
@@ -95,12 +95,12 @@ int32_t ReadHighScoreFile(uint8_t *puLevelgroupHash) {
 
     nErrorCode = -1;
     if (puLevelgroupHash != NULL) {
-        strcpy(szFilename,EMERALD_HIGHSCORES_DIRECTORYNAME);
-        strcat(szFilename,"/");                                     // Funktioniert auch unter Windows
-        strcat(szFilename,EMERALD_HIGHSCORES_FILENAME);             // "high_"
+        strcpy(szFilename,HIGHSCORES_DIRECTORYNAME);
+        strcat(szFilename,"/");                             // Funktioniert auch unter Windows
+        strcat(szFilename,HIGHSCORES_FILENAME);             // "high_"
         GetMd5String(puLevelgroupHash,szHashString);
         strcat(szFilename,szHashString);
-        strcat(szFilename,EMERALD_HIGHSCORES_FILENAME_EXTENSION);   // ".dat"
+        strcat(szFilename,HIGHSCORES_FILENAME_EXTENSION);   // ".dat"
         pcFile = ReadFile(szFilename,&uFileLen);
         if (pcFile != NULL) {
             if (uFileLen == sizeof(HIGHSCOREFILE)) {                // unkomprimierte Highscores?
@@ -145,7 +145,7 @@ Rückgabewert:  int32_t, >= 0 = Alles OK, Neuer Highscore auf Index X
                         -2 = Alles OK, kein neuer Highscore
 Seiteneffekte: HighscoreFile.x
 ------------------------------------------------------------------------------*/
-int32_t InsertScore(char *pszName, uint32_t uLevel, uint32_t uScore,bool bWellDone) {
+int32_t InsertScore(char *pszName, uint32_t uLevel, uint32_t uScore, bool bWellDone) {
     int32_t nErrorCode;
     int32_t nI;
     int32_t nS;     // Index, wo neuer Score eingetragen werden kann
@@ -153,11 +153,11 @@ int32_t InsertScore(char *pszName, uint32_t uLevel, uint32_t uScore,bool bWellDo
 
     nErrorCode = -1;
     nS = 0;
-    if ((pszName != NULL) && (uLevel < EMERALD_MAX_LEVELCOUNT)) {
-        if ((strlen(pszName) > 0) && (strlen(pszName) <= EMERALD_PLAYERNAME_LEN)) {
+    if ((pszName != NULL) && (uLevel < MAX_LEVELCOUNT)) {
+        if ((strlen(pszName) > 0) && (strlen(pszName) <= MAX_PLAYERNAME_LEN)) {
             // Die TopTwenty sind absteigend sortiert -> Prüfen, wo der aktuelle Score eingefügt werden kann
             bIndexFound =  false;
-            for (nI = 0; (nI < EMERALD_HIGHSCORE_LISTLEN) && (!bIndexFound); nI++) {
+            for (nI = 0; (nI < HIGHSCORE_LISTLEN) && (!bIndexFound); nI++) {
                 if (uScore >= (HighscoreFile.TopTwenty[uLevel].uHighScore[nI] & 0x7FFFFFFF)) {
                     nS = nI;
                     bIndexFound =  true;
@@ -166,7 +166,7 @@ int32_t InsertScore(char *pszName, uint32_t uLevel, uint32_t uScore,bool bWellDo
             if (bIndexFound) {
                 nErrorCode = nS;
                 // Verschiebung durchführen
-                for ( (nI = EMERALD_HIGHSCORE_LISTLEN - 1); nI > nS; nI--) {
+                for ( (nI = HIGHSCORE_LISTLEN - 1); nI > nS; nI--) {
                     HighscoreFile.TopTwenty[uLevel].uHighScore[nI] = HighscoreFile.TopTwenty[uLevel].uHighScore[nI - 1];
                     strcpy(HighscoreFile.TopTwenty[uLevel].szTopTwenty[nI],HighscoreFile.TopTwenty[uLevel].szTopTwenty[nI - 1]);
                 }
@@ -211,8 +211,8 @@ int32_t CleanUpHighScoreDir(void) {
     uint32_t I;
 
     nErrorCode = -1;
-    if ((dir = opendir(EMERALD_HIGHSCORES_DIRECTORYNAME)) == NULL) {
-        SDL_Log("%s: can not open directory: %s, error: %s",__FUNCTION__,EMERALD_HIGHSCORES_DIRECTORYNAME,strerror(errno));
+    if ((dir = opendir(HIGHSCORES_DIRECTORYNAME)) == NULL) {
+        SDL_Log("%s: can not open directory: %s, error: %s",__FUNCTION__,HIGHSCORES_DIRECTORYNAME,strerror(errno));
         return nErrorCode;
     }
     nErrorCode = 0;
@@ -220,7 +220,7 @@ int32_t CleanUpHighScoreDir(void) {
         FilenameLen = strlen(entry->d_name);
         if (FilenameLen == 41) {
             // Nur Dateien der folgenden Form prüfen: high_16228DC49F7E51AFA051D6FFCF13AD02.dat  5 + 32 + 4 = 41 Zeichen
-            if ((memcmp(entry->d_name + FilenameLen - 4,EMERALD_HIGHSCORES_FILENAME_EXTENSION,4) == 0)  && (memcmp(entry->d_name,EMERALD_HIGHSCORES_FILENAME,5) == 0)) {
+            if ((memcmp(entry->d_name + FilenameLen - 4,HIGHSCORES_FILENAME_EXTENSION,4) == 0)  && (memcmp(entry->d_name,HIGHSCORES_FILENAME,5) == 0)) {
                 memset(szHiscoreMD5Hash,0,sizeof(szHiscoreMD5Hash));
                 memcpy(szHiscoreMD5Hash,entry->d_name + 5,32);
                 GetMd5HashFromString(szHiscoreMD5Hash,uHiscoreMD5Hash);
@@ -230,7 +230,7 @@ int32_t CleanUpHighScoreDir(void) {
                     bActive = (memcmp(uHiscoreMD5Hash,LevelgroupFiles[I].uMd5Hash,16) == 0);
                 }
                 if (!bActive) {
-                    strcpy(szFilename,EMERALD_HIGHSCORES_DIRECTORYNAME);
+                    strcpy(szFilename,HIGHSCORES_DIRECTORYNAME);
                     strcat(szFilename,"/");                                     // Funktioniert auch unter Windows
                     strcat(szFilename,entry->d_name);
                     // SDL_Log("%s: deleting %s ...",__FUNCTION__,entry->d_name);

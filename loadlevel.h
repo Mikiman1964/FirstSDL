@@ -7,18 +7,15 @@
 #include "ezxml.h"
 #include "mystd.h"
 
-#define EMERALD_LEVELGROUPS_DIRECTORYNAME       "levelgroups"                   // High-Scores-Directory
-#define EMERALD_CONFIG_FILENAME                 "config.xml"                    // Konfigurationsfile
-#define EMERALD_DEFAULT_LEVELGROUP_FILENAME     "Default_levelgroup.xml"        // Diese Levelgruppe ist immer vorhanden
-#define EMERALD_NAMES_FILENAME                  "names.dat"                     // Namen mit Handicaps, Games Played, Games Won und Totalscore für jede Levelgruppe
+#define LEVELGROUPS_DIRECTORYNAME               "levelgroups"                   // High-Scores-Directory
+#define DEFAULT_LEVELGROUP_FILENAME             "Default_levelgroup.xml"        // Diese Levelgruppe ist immer vorhanden
+#define NAMESDAT_FILENAME                       "names.dat"                     // Namen mit Handicaps, Games Played, Games Won und Totalscore für jede Levelgruppe
 
-#define EMERALD_GROUPNAME_LEN                   25                              // Maximale Länge für Gruppennamen
-#define EMERALD_GROUP_PASSWORD_LEN              25                              // Maximale Länge für Passwort einer Levelgruppe
-#define EMERALD_MAX_LEVELGROUPFILES             100                             // Maximale Anzahl von Levelgruppen
-#define EMERALD_MAX_FILENAME_LEN                255                             // Maximale Filenamenlänge ist bei den meisten Dateisystemen 255
-#define EMERALD_PLAYERNAME_LEN                  29                              // Maximale Spielernamenlänge
-#define EMERALD_MAX_LEVELCOUNT                  1000                            // maximale Anzahl Level in einer Levelgruppe
-#define EMERALD_MAX_PLAYERNAMES                 100
+#define MAX_LEVELGROUPNAME_LEN                  25                              // Maximale Länge für Gruppennamen
+#define MAX_LEVELGROUP_PASSWORD_LEN             25                              // Maximale Länge für Passwort einer Levelgruppe
+#define MAX_LEVELGROUPFILES                     100                             // Maximale Anzahl von Levelgruppen
+#define MAX_LEVELCOUNT                          1000                            // maximale Anzahl Level in einer Levelgruppe
+#define MAX_PLAYERNAMES                         100
 
 #define BUTTONLABEL_CREATE_PLAYER               "CREATE_PLAYER"
 #define BUTTONLABEL_DELETE_PLAYER               "DELETE_PLAYER"
@@ -40,21 +37,21 @@ typedef struct {
 
 
 typedef struct {
-    char szName[EMERALD_PLAYERNAME_LEN + 1];
-    GROUPHASH GroupHash[EMERALD_MAX_LEVELGROUPFILES];
+    char szName[MAX_PLAYERNAME_LEN + 1];
+    GROUPHASH GroupHash[MAX_LEVELGROUPFILES];
 } NAME;
 
 
 typedef struct {
     uint32_t uNameCount;
-    NAME Name[EMERALD_MAX_PLAYERNAMES];
+    NAME Name[MAX_PLAYERNAMES];
     uint8_t uSecurityHash[16];
 } NAMES;
 /////////////////////// Für names.dat ////////////////ENDE///////////
 
 typedef struct {
     bool        bValid;                                                         // diese Struktur enthält einen validen Spieler
-    char        szPlayername[EMERALD_PLAYERNAME_LEN + 1];                       // Aktueller Spieler
+    char        szPlayername[MAX_PLAYERNAME_LEN + 1];                           // Aktueller Spieler
     uint8_t     uLevelgroupMd5Hash[16];                                         // aktuell gewählte Levelgruppe als MD5 Hash
     uint32_t    uLevel;                                                         // aktuell gewähltes Level (wird beim Init. auf Handicap gestellt)
     uint32_t    uHandicap;                                                      // aktuelles Handicap in der gewählten Levelgruppe
@@ -66,8 +63,8 @@ typedef struct {
 
 
 typedef struct {
-    char szFilename[EMERALD_MAX_FILENAME_LEN + 1];
-    char szLevelgroupname[EMERALD_GROUPNAME_LEN + 1];
+    char szFilename[MAX_FILENAME_LEN + 1];
+    char szLevelgroupname[MAX_LEVELGROUPNAME_LEN + 1];
     char szPasswordHash[32 + 1];
     char szCreateTimestamp[15 + 1];                                             // 20230331_133530
     uint8_t uMd5Hash[16];
@@ -77,19 +74,19 @@ typedef struct {
 
 typedef struct {
     bool bOK;
-    char szFilename[EMERALD_MAX_FILENAME_LEN + 1];                              // Dateiname der ausgewählten Levelgruppe
-    char szLevelgroupname[EMERALD_GROUPNAME_LEN + 1];                           // Levelgruppenname
+    char szFilename[MAX_FILENAME_LEN + 1];                                      // Dateiname der ausgewählten Levelgruppe
+    char szLevelgroupname[MAX_LEVELGROUPNAME_LEN + 1];                          // Levelgruppenname
     char szPasswordHash[32 + 1];
     uint8_t uMd5Hash[16];
     uint32_t uLevelCount;                                                       // Anzahl Level in der ausgewählten Levelgruppe
-    char szLevelTitle[EMERALD_MAX_LEVELCOUNT][EMERALD_TITLE_LEN + 1];           // Levelname
-    char szLevelAuthor[EMERALD_MAX_LEVELCOUNT][EMERALD_AUTHOR_LEN + 1];         // Levelname
+    char szLevelTitle[MAX_LEVELCOUNT][MAX_LEVEL_TITLE_LEN + 1];                 // Levelname
+    char szLevelAuthor[MAX_LEVELCOUNT][MAX_LEVEL_AUTHOR_LEN + 1];               // Levelautor
 } LEVELGROUP;
 
 
 void PrintPlayfieldValues(void);
-ezxml_t GetLevelTag(ezxml_t xml,uint32_t uLevelNumber);
-int32_t GetLeveldimensionFromXml(ezxml_t xml,uint32_t *puX,uint32_t *puY);
+ezxml_t GetLevelTag(ezxml_t xml, uint32_t uLevelNumber);
+int32_t GetLeveldimensionFromXml(ezxml_t xml, uint32_t *puX, uint32_t *puY);
 int32_t GetTitleAuthorVersionHashFromXml(ezxml_t xml);
 int32_t GetLevelScoresFromXml(ezxml_t xml);
 int32_t GetOtherLevelValuesFromXml(ezxml_t xml);
@@ -119,7 +116,7 @@ void InitLevelgroups(void);
 int32_t WriteDefaultLevelgroup(void); // Funktion befindet sich in default_levelgroup.c
 int32_t GetLevelgroupFiles(void);
 void SortLevelGroupsByGroupName(void);
-int32_t CalculateLevelGroupMd5Hash(uint8_t *puLevelgroupXml,uint8_t *puMd5Hash);
+int32_t CalculateLevelGroupMd5Hash(uint8_t *puLevelgroupXml, uint8_t *puMd5Hash);
 uint32_t GetLevelgroupIndexByHash(uint8_t *puLevelgroupMd5Hash);
 int32_t SelectLevelgroup(uint8_t *puLevelgroupMd5Hash, bool bReadWriteHighscores);
 int32_t SelectAlternativeLevelgroup(uint8_t *puLevelgroupMd5Hash, bool bReadWriteHighscores);

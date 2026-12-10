@@ -1,3 +1,4 @@
+#include <SDL_mutex.h>
 #include "gfx/textures.h"
 #include "buttons_checkboxes.h"
 #include "editor.h"
@@ -16,9 +17,11 @@ extern unsigned char ge_new_levelgroup[];
 extern ED Ed;
 extern INPUTSTATES InputStates;
 extern MAINMENU MainMenu;
-extern LEVELFILESLIST ImportLevelFileList[IMPORT_MAX_FILES_IN_LIST];
+extern FILELIST ImportLevelFileList;
+extern FILELIST TmpImportLevelFileList;
 extern VIDEO Video;
 extern char g_szImportLevelType[][25];
+extern SDL_mutex *g_pCheckLevelImportDirectoryMutex;
 
 
 /*----------------------------------------------------------------------------
@@ -43,7 +46,7 @@ uint8_t *GetLevelFromLevelgroup(uint8_t *pszLevelgroup, uint32_t uLevelNumber) {
     uint8_t *pStart;
     uint8_t *pEnd;
 
-    if ((pszLevelgroup != NULL) && (uLevelNumber < EMERALD_MAX_LEVELCOUNT)) {
+    if ((pszLevelgroup != NULL) && (uLevelNumber < MAX_LEVELCOUNT)) {
         sprintf(szLevelStartTag,"<level%03u>\r\n",uLevelNumber);
         sprintf(szLevelEndTag,"</level%03u>\r\n",uLevelNumber);
         if ((strstr((char*)pszLevelgroup,"<levelgroup>") != NULL) && (strstr((char*)pszLevelgroup,"</levelgroup>") != NULL)) {
@@ -70,7 +73,7 @@ Beschreibung: Holt den level-Titel aus einer Leveldatei.
 Parameter
       Eingang: pszLevel, uint8_t *, XML-Daten eines Levels
       Ausgang: pszLevelTitle, uint8_t *, Zeiger auf Speicher für Leveltitel, mindestens
-               EMERALD_TITLE_LEN + 1 Bytes Speicher
+               MAX_LEVEL_TITLE_LEN + 1 Bytes Speicher
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
@@ -85,9 +88,9 @@ int32_t GetLevelTitleFromLevel(uint8_t *pszLevel, uint8_t *pszLevelTitle) {
         pEnd = (uint8_t*)strstr((char*)pszLevel,"</title>\r\n");
         if ((pStart != NULL) && (pEnd != NULL) && (pEnd > pStart)) {
             pStart = pStart + strlen("<title>");
-            memset(pszLevelTitle,0,EMERALD_TITLE_LEN + 1);
+            memset(pszLevelTitle,0,MAX_LEVEL_TITLE_LEN + 1);
             nSize = pEnd - pStart;
-            if ((nSize > 0) && (nSize <= EMERALD_TITLE_LEN)) {
+            if ((nSize > 0) && (nSize <= MAX_LEVEL_TITLE_LEN)) {
                 memcpy(pszLevelTitle,pStart,nSize);
             }
             nErrorCode = 0;
@@ -98,7 +101,7 @@ int32_t GetLevelTitleFromLevel(uint8_t *pszLevel, uint8_t *pszLevelTitle) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_Edit
+Name:           LevelgroupOperation_Edit
 ------------------------------------------------------------------------------
 Beschreibung: Ersetzt einen Level innerhalb einer Levelgruppe durch neue Leveldaten.
 Parameter
@@ -108,7 +111,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_Edit(uint32_t uLevelNumber, DYNSTRING *NewLevel) {
+int32_t LevelgroupOperation_Edit(uint32_t uLevelNumber, DYNSTRING *NewLevel) {
     int32_t nErrorCode = -1;
     uint32_t uXmlLen;
     uint8_t *pLevelgroupXml = NULL;
@@ -176,7 +179,7 @@ int32_t LevelgroupOperaton_Edit(uint32_t uLevelNumber, DYNSTRING *NewLevel) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_Copy
+Name:           LevelgroupOperation_Copy
 ------------------------------------------------------------------------------
 Beschreibung: Kopiert einen Level innerhalb einer Levelgruppe. Wird zum Beispiel
               Level 2 kopiert, so wird ein neues Level zu 3 und die nachfolgenden
@@ -187,7 +190,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_Copy(uint32_t uLevelNumber) {
+int32_t LevelgroupOperation_Copy(uint32_t uLevelNumber) {
     int32_t nErrorCode = -1;
     int32_t nNewLevelCount = 0;
     uint32_t uXmlLen;
@@ -206,8 +209,8 @@ int32_t LevelgroupOperaton_Copy(uint32_t uLevelNumber) {
     DYNSTRING *S;
     DYNSTRING *S2;
     uint8_t *pszlevel = NULL;
-    char szLevelTitle[EMERALD_TITLE_LEN + 1];
-    char szNewLevelTitle[EMERALD_TITLE_LEN + 10 + 1]; // "COPY OF " + 8
+    char szLevelTitle[MAX_LEVEL_TITLE_LEN + 1];
+    char szNewLevelTitle[MAX_LEVEL_TITLE_LEN + 10 + 1]; // "COPY OF " + 8
     uint8_t uLevelgroupHash[16];
 
     S = DynStringInit();
@@ -233,7 +236,7 @@ int32_t LevelgroupOperaton_Copy(uint32_t uLevelNumber) {
                                     DynStringAdd(S,"  <title>");
                                     strcpy(szNewLevelTitle,"COPY OF "); // Len = 8
                                     strcat(szNewLevelTitle,szLevelTitle);
-                                    szNewLevelTitle[EMERALD_TITLE_LEN] = 0;  // Länge begrenzen
+                                    szNewLevelTitle[MAX_LEVEL_TITLE_LEN] = 0;  // Länge begrenzen
                                     DynStringAdd(S,szNewLevelTitle);
                                     DynStringAdd(S,"</title>\r\n");
                                     puRestPartStart = (uint8_t*)strstr((char*)pszlevel,"<author>");     // Start vom Rest des levels
@@ -293,7 +296,7 @@ int32_t LevelgroupOperaton_Copy(uint32_t uLevelNumber) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_CopyClipboard
+Name:           LevelgroupOperation_CopyClipboard
 ------------------------------------------------------------------------------
 Beschreibung: Kopiert einen Level aus dem Clipboard hinter das ausgewählte Level
               innerhalb einer Levelgruppe.
@@ -303,7 +306,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x, Clipboard.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_CopyClipboard(uint32_t uLevelNumber) {
+int32_t LevelgroupOperation_CopyClipboard(uint32_t uLevelNumber) {
     int32_t nErrorCode = -1;
     int32_t nNewLevelCount = 0;
     uint32_t uXmlLen;
@@ -387,7 +390,7 @@ int32_t LevelgroupOperaton_CopyClipboard(uint32_t uLevelNumber) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_Delete
+Name:           LevelgroupOperation_Delete
 ------------------------------------------------------------------------------
 Beschreibung: Löscht einen Level innerhalb einer Levelgruppe. Wird zum Beispiel
               Level 2 gelöscht, so rücken die nachfolgenden Level ab 3 weiter nach
@@ -398,7 +401,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_Delete(uint32_t uLevelNumber) {
+int32_t LevelgroupOperation_Delete(uint32_t uLevelNumber) {
     int32_t nErrorCode = -1;
     int32_t nNewLevelCount = 0;
     uint32_t uXmlLen;
@@ -485,7 +488,7 @@ int32_t LevelgroupOperaton_Delete(uint32_t uLevelNumber) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_Move
+Name:           LevelgroupOperation_Move
 ------------------------------------------------------------------------------
 Beschreibung: Verschiebt einen Level innerhalb einer Levelgruppe an eine andere
               Stelle.
@@ -496,10 +499,10 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_Move(uint32_t uSrcLevelNumber,uint32_t uDestLevelNumber) {
+int32_t LevelgroupOperation_Move(uint32_t uSrcLevelNumber, uint32_t uDestLevelNumber) {
     uint32_t I;
     bool bOK;
-    int32_t nLevels[EMERALD_MAX_LEVELCOUNT];    // Dieses Array enthält die neue Levelsortierung
+    int32_t nLevels[MAX_LEVELCOUNT];    // Dieses Array enthält die neue Levelsortierung
     int32_t nErrorCode = -1;
     int32_t nNewLevelCount = 0;
     uint32_t uXmlLen;
@@ -589,7 +592,7 @@ int32_t LevelgroupOperaton_Move(uint32_t uSrcLevelNumber,uint32_t uDestLevelNumb
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_NewGroup
+Name:           LevelgroupOperation_NewGroup
 ------------------------------------------------------------------------------
 Beschreibung: Erzeugt eine neue Levelgruppe mit einem Level.
 Parameter
@@ -598,22 +601,22 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x, ge_new_levelgroup[]
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_NewGroup(void) {
+int32_t LevelgroupOperation_NewGroup(void) {
     int32_t nErrorCode = -1;
     uint8_t *pszlevel = NULL;
     uint8_t uLevelgroupHash[16];
     uint8_t *upGroupnameStartTag = NULL;
     uint8_t *upGroupnameEndTag = NULL;
     char szTimestamp[16];    // Format: YYYYMMDD_HHMMSS
-    char szLevelgroupname[EMERALD_GROUPNAME_LEN + 1];
-    char szFilename[EMERALD_MAX_FILENAME_LEN];
+    char szLevelgroupname[MAX_LEVELGROUPNAME_LEN + 1];
+    char szFilename[MAX_FILENAME_LEN];
 
     pszlevel = malloc(strlen((char*)ge_new_levelgroup) + 1);
     if (pszlevel != NULL) {
         strcpy((char*)pszlevel,(char*)ge_new_levelgroup);
         strcpy(szLevelgroupname,"NEW LG "); // <groupname>NEW LG 20230411_222417</groupname>
         GetActualTimestamp(szTimestamp);
-        sprintf(szFilename,"%s/LG_%s.xml",EMERALD_LEVELGROUPS_DIRECTORYNAME,szTimestamp);
+        sprintf(szFilename,"%s/LG_%s.xml",LEVELGROUPS_DIRECTORYNAME,szTimestamp);
         szTimestamp[8] = '-';   // Unterstrich in Bindestrich wandeln
         strcat(szLevelgroupname,szTimestamp);
         upGroupnameStartTag = (uint8_t*)strstr((char*)pszlevel,"<groupname>");
@@ -644,7 +647,7 @@ int32_t LevelgroupOperaton_NewGroup(void) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_RenameGroupname
+Name:           LevelgroupOperation_RenameGroupname
 ------------------------------------------------------------------------------
 Beschreibung: Benennt den Levelgruppennamen um und bietet hierfür eine Eingabe
               an.
@@ -654,7 +657,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x, Inputstates.x, MainMenu.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_RenameGroupname(void) {
+int32_t LevelgroupOperation_RenameGroupname(void) {
     int32_t nErrorCode = 0;
     int32_t nColorDimm;
     uint8_t uMusicVolume;
@@ -665,7 +668,7 @@ int32_t LevelgroupOperaton_RenameGroupname(void) {
     uint32_t uCursorPos;
     uint32_t I;
     uint32_t uXmlLen;
-    char szTempName[EMERALD_GROUPNAME_LEN + 1];
+    char szTempName[MAX_LEVELGROUPNAME_LEN + 1];
     uint8_t *pLevelgroupXml;
     uint8_t *puPart2;
     DYNSTRING *S;
@@ -679,12 +682,12 @@ int32_t LevelgroupOperaton_RenameGroupname(void) {
     SetMenuBorderAndClear();
     SetMenuText(MainMenu.pMenuScreen,"CHANGE LEVELGROUPNAME",10,4,EMERALD_FONT_BLUE);
     // Mauer-Eingabefeld
-    for (I = 0; I < EMERALD_GROUPNAME_LEN + 3; I++) {
-        MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
-        MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
+    for (I = 0; I < MAX_LEVELGROUPNAME_LEN + 3; I++) {
+        MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
+        MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
     }
-    MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = EMERALD_WALL_CORNERED;
-    MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + EMERALD_GROUPNAME_LEN + 2] = EMERALD_WALL_CORNERED;
+    MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = ELEMENT_WALL_CORNERED;
+    MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + MAX_LEVELGROUPNAME_LEN + 2] = ELEMENT_WALL_CORNERED;
     while ((nErrorCode == 0) && (!bExit)) {
         UpdateInputStates();
         // Eingabe eines Zeichens für den Levelgruppennamen
@@ -696,19 +699,19 @@ int32_t LevelgroupOperaton_RenameGroupname(void) {
         SetMenuText(MainMenu.pMenuScreen,"                         ",7,7,EMERALD_FONT_GREEN);
         SetMenuText(MainMenu.pMenuScreen,szTempName,7,7,EMERALD_FONT_GREEN);
         if (!bPrepareExit) {
-            MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_STONE;
+            MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_STONE;
         }
         uKey = FilterBigFontKey(GetKey());
         if (uKey != 0) {
-           if (uCursorPos < EMERALD_GROUPNAME_LEN) {
+           if (uCursorPos < MAX_LEVELGROUPNAME_LEN) {
                 szTempName[uCursorPos] = uKey;
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                 uCursorPos++;
            }
         } else  if (InputStates.pKeyboardArray[SDL_SCANCODE_BACKSPACE]) {
              if (uCursorPos > 0) {
                 szTempName[uCursorPos - 1] = 0;
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                 uCursorPos--;
              }
              do {
@@ -725,14 +728,14 @@ int32_t LevelgroupOperaton_RenameGroupname(void) {
         if (nErrorCode == 0) {
             nErrorCode = RenderMenuElements();
         }
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+        RenderPresentAndClear(GAMESPEED_DEFAULT);
         if ((!bPrepareExit) && (nColorDimm < 100)) {
             nColorDimm = nColorDimm + 4;
             SetAllTextureColors(nColorDimm);
             uMusicVolume = uMusicVolume + 4;
             SetMusicVolume(uMusicVolume);
         } else if (bPrepareExit) {
-            MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+            MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
             if (nColorDimm > 0) {
                 nColorDimm = nColorDimm - 4;
                 SetAllTextureColors(nColorDimm);
@@ -782,7 +785,7 @@ int32_t LevelgroupOperaton_RenameGroupname(void) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_Password
+Name:           LevelgroupOperation_Password
 ------------------------------------------------------------------------------
 Beschreibung: Setzt oder lösct ein Levelgruppenpasswort. Falls ein Passwort
               gesetzt werden muss, wird hierfür eine Eingabe angeboten.
@@ -792,7 +795,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte: SelectedLevelgroup.x, Inputstates.x, MainMenu.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_Password(void) {
+int32_t LevelgroupOperation_Password(void) {
     int32_t nErrorCode = 0;
     int32_t nColorDimm;
     uint32_t I;
@@ -801,7 +804,7 @@ int32_t LevelgroupOperaton_Password(void) {
     uint32_t uKey;
     uint32_t uXmlLen;
     uint32_t uPart1Size;
-    char szPassword[EMERALD_GROUP_PASSWORD_LEN + 1];
+    char szPassword[MAX_LEVELGROUP_PASSWORD_LEN + 1];
     bool bPrepareExit = false;
     bool bExit = false;
     bool bChangeLevelgroupPassword = false;
@@ -823,12 +826,12 @@ int32_t LevelgroupOperaton_Password(void) {
         SetMenuBorderAndClear();
         SetMenuText(MainMenu.pMenuScreen,"SET LEVELGROUP PASSWORD",8,4,EMERALD_FONT_BLUE);
         // Mauer-Eingabefeld
-        for (I = 0; I < EMERALD_GROUP_PASSWORD_LEN + 3; I++) {
-            MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
-            MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
+        for (I = 0; I < MAX_LEVELGROUP_PASSWORD_LEN + 3; I++) {
+            MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
+            MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
         }
-        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = EMERALD_WALL_CORNERED;
-        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + EMERALD_GROUP_PASSWORD_LEN + 2] = EMERALD_WALL_CORNERED;
+        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = ELEMENT_WALL_CORNERED;
+        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + MAX_LEVELGROUP_PASSWORD_LEN + 2] = ELEMENT_WALL_CORNERED;
         while ((nErrorCode == 0) && (!bExit)) {
             UpdateInputStates();
             // Eingabe eines Zeichens für den Levelgruppennamen
@@ -840,19 +843,19 @@ int32_t LevelgroupOperaton_Password(void) {
             SetMenuText(MainMenu.pMenuScreen,"                         ",7,7,EMERALD_FONT_GREEN);
             SetMenuText(MainMenu.pMenuScreen,szPassword,7,7,EMERALD_FONT_GREEN);
             if (!bPrepareExit) {
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_STONE;
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_STONE;
             }
             uKey = FilterBigFontKey(GetKey());
             if (uKey != 0) {
-               if (uCursorPos < EMERALD_GROUP_PASSWORD_LEN) {
+               if (uCursorPos < MAX_LEVELGROUP_PASSWORD_LEN) {
                     szPassword[uCursorPos] = uKey;
-                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                     uCursorPos++;
                }
             } else  if (InputStates.pKeyboardArray[SDL_SCANCODE_BACKSPACE]) {
                  if (uCursorPos > 0) {
                     szPassword[uCursorPos - 1] = 0;
-                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                     uCursorPos--;
                  }
                  do {
@@ -869,14 +872,14 @@ int32_t LevelgroupOperaton_Password(void) {
             if (nErrorCode == 0) {
                 nErrorCode = RenderMenuElements();
             }
-            RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+            RenderPresentAndClear(GAMESPEED_DEFAULT);
             if ((!bPrepareExit) && (nColorDimm < 100)) {
                 nColorDimm = nColorDimm + 4;
                 SetAllTextureColors(nColorDimm);
                 uMusicVolume = uMusicVolume + 4;
                 SetMusicVolume(uMusicVolume);
             } else if (bPrepareExit) {
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                 if (nColorDimm > 0) {
                     nColorDimm = nColorDimm - 4;
                     SetAllTextureColors(nColorDimm);
@@ -947,7 +950,7 @@ int32_t LevelgroupOperaton_Password(void) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_AskPassword
+Name:           LevelgroupOperation_AskPassword
 ------------------------------------------------------------------------------
 Beschreibung: Falls eine Levelgruppe passwortgeschützt ist, kommt die folgende
               Abfrage.
@@ -959,7 +962,7 @@ Rückgabewert:  int32_t, 0 = Alles OK
                        -2 = Kennwort falsch
 Seiteneffekte: SelectedLevelgroup.x, Inputstates.x, MainMenu.x
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_AskPassword(void) {
+int32_t LevelgroupOperation_AskPassword(void) {
     int32_t nErrorCode = 0;
     int32_t nColorDimm;
     uint32_t I;
@@ -969,7 +972,7 @@ int32_t LevelgroupOperaton_AskPassword(void) {
     uint8_t uLevelgroupPasswordHash[16];
     char szLevelgroupPasswordHash[32 + 1];
     MD5Context MD5Password;
-    char szPassword[EMERALD_GROUP_PASSWORD_LEN + 1];
+    char szPassword[MAX_LEVELGROUP_PASSWORD_LEN + 1];
     bool bPrepareExit = false;
     bool bExit = false;
 
@@ -982,12 +985,12 @@ int32_t LevelgroupOperaton_AskPassword(void) {
         SetMenuBorderAndClear();
         SetMenuText(MainMenu.pMenuScreen,"LEVELGROUP IS PASSWORD PROTECTED",4,4,EMERALD_FONT_BLUE);
         // Mauer-Eingabefeld
-        for (I = 0; I < EMERALD_GROUP_PASSWORD_LEN + 3; I++) {
-            MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
-            MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = EMERALD_WALL_CORNERED;
+        for (I = 0; I < MAX_LEVELGROUP_PASSWORD_LEN + 3; I++) {
+            MainMenu.pMenuScreen[6 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
+            MainMenu.pMenuScreen[8 * MainMenu.uXdim + I + 6] = ELEMENT_WALL_CORNERED;
         }
-        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = EMERALD_WALL_CORNERED;
-        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + EMERALD_GROUP_PASSWORD_LEN + 2] = EMERALD_WALL_CORNERED;
+        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6] = ELEMENT_WALL_CORNERED;
+        MainMenu.pMenuScreen[7 * MainMenu.uXdim + 6 + MAX_LEVELGROUP_PASSWORD_LEN + 2] = ELEMENT_WALL_CORNERED;
         while ((nErrorCode == 0) && (!bExit)) {
             UpdateInputStates();
             // Eingabe eines Zeichens für den Levelgruppennamen
@@ -999,19 +1002,19 @@ int32_t LevelgroupOperaton_AskPassword(void) {
             SetMenuText(MainMenu.pMenuScreen,"                         ",7,7,EMERALD_FONT_GREEN);
             SetMenuText(MainMenu.pMenuScreen,szPassword,7,7,EMERALD_FONT_GREEN);
             if (!bPrepareExit) {
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_STONE;
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_STONE;
             }
             uKey = FilterBigFontKey(GetKey());
             if (uKey != 0) {
-               if (uCursorPos < EMERALD_GROUP_PASSWORD_LEN) {
+               if (uCursorPos < MAX_LEVELGROUP_PASSWORD_LEN) {
                     szPassword[uCursorPos] = uKey;
-                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                     uCursorPos++;
                }
             } else  if (InputStates.pKeyboardArray[SDL_SCANCODE_BACKSPACE]) {
                  if (uCursorPos > 0) {
                     szPassword[uCursorPos - 1] = 0;
-                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                    MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                     uCursorPos--;
                  }
                  do {
@@ -1024,14 +1027,14 @@ int32_t LevelgroupOperaton_AskPassword(void) {
             if (nErrorCode == 0) {
                 nErrorCode = RenderMenuElements();
             }
-            RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+            RenderPresentAndClear(GAMESPEED_DEFAULT);
             if ((!bPrepareExit) && (nColorDimm < 100)) {
                 nColorDimm = nColorDimm + 4;
                 SetAllTextureColors(nColorDimm);
                 uMusicVolume = uMusicVolume + 4;
                 SetMusicVolume(uMusicVolume);
             } else if (bPrepareExit) {
-                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = EMERALD_SPACE;  // alten Cursor löschen
+                MainMenu.pMenuScreen[7 * MainMenu.uXdim + uCursorPos + 7] = ELEMENT_SPACE;  // alten Cursor löschen
                 if (nColorDimm > 0) {
                     nColorDimm = nColorDimm - 4;
                     SetAllTextureColors(nColorDimm);
@@ -1069,23 +1072,25 @@ int32_t LevelgroupOperaton_AskPassword(void) {
 
 
 /*----------------------------------------------------------------------------
-Name:           LevelgroupOperaton_LevelImport
+Name:           LevelgroupOperation_LevelImport
 ------------------------------------------------------------------------------
 Beschreibung: Bietet eine Dateiauswahl für den Levelimport an.
 Parameter
       Eingang: -
       Ausgang: -
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
-Seiteneffekte: Inputstates.x, MainMenu.x, ImportLevelFileList[].x, Ed.x, Video.x,
-               g_szImportLevelType[]
+Seiteneffekte: Inputstates.x, MainMenu.x, Ed.x, Video.x,
+               g_szImportLevelType[], g_pCheckLevelImportDirectoryMutex,
+               ImportLevelFileList.x, TmpImportLevelFileList
 ------------------------------------------------------------------------------*/
-int32_t LevelgroupOperaton_LevelImport(void) {
+int32_t LevelgroupOperation_LevelImport(void) {
     int32_t nErrorCode = 0;
     int32_t nColorDimm;
     int32_t nNewLevelCount = 0;
     uint32_t uBeamPosition;
     uint8_t uMusicVolume;
     uint32_t I;
+    uint32_t uRow;
     bool bExit = false;
     bool bPrepareExit = false;
     uint32_t uXmlLen;
@@ -1101,11 +1106,21 @@ int32_t LevelgroupOperaton_LevelImport(void) {
     DYNSTRING *XML = NULL;
     DYNSTRING *S = NULL;
     DYNSTRING *S2 = NULL;
-    char szFullFilename[EMERALD_MAX_FILENAME_LEN * 2];  // Mit Directory
+    char szFullFilename[MAX_FILENAME_LEN * 2];  // Mit Directory
     char szLevelNumberTag[32];      // "level000"
     char szLevelCount[16];
     uint8_t uLevelgroupHash[16];
+    char szFileSize[32];            // Filegröße kann aufgrund des Datentyps st_size nie größer als 9-stellig werden
+    bool bFileScroll;               // Wenn es mehr Dateien gibt, als angezeigt werden können
+    int32_t nLastButton = -1;
+    int32_t nButton = -1;
+    uint32_t uScrollFastCounter;
+    uint32_t uShowFirstFileIndex;   // File, welches als Erstes in der Liste angezeigt wird, default = 0
+    uint32_t uLastFileCount;
 
+    uScrollFastCounter = 0;
+    uLastFileCount = ImportLevelFileList.uFileCount;
+    uShowFirstFileIndex = 0;
     S = DynStringInit();
     S2 = DynStringInit();
     if ((S == NULL) || (S2 == NULL)) {
@@ -1115,33 +1130,79 @@ int32_t LevelgroupOperaton_LevelImport(void) {
     uMusicVolume = 0;
     SetMenuBorderAndClear();
     for (I = 1; I < MainMenu.uYdim - 1; I++) {
-        MainMenu.pMenuScreen[I * MainMenu.uXdim + 25] = EMERALD_STEEL;
-        MainMenu.pMenuScreen[I * MainMenu.uXdim + 30] = EMERALD_STEEL;
+        MainMenu.pMenuScreen[I * MainMenu.uXdim + 25] = ELEMENT_STEEL;
+        MainMenu.pMenuScreen[I * MainMenu.uXdim + 30] = ELEMENT_STEEL;
     }
-    SetMenuText(MainMenu.pMenuScreen,"SELECT A FILE TO IMPORT",1,0,EMERALD_FONT_BLUE_STEEL);
-    SetMenuText(MainMenu.pMenuScreen,"SIZE",26,0,EMERALD_FONT_BLUE_STEEL);
-    SetMenuText(MainMenu.pMenuScreen,"TYPE",33,0,EMERALD_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,"SELECT A FILE TO IMPORT",1,0,ELEMENT_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,"SIZE",26,0,ELEMENT_FONT_BLUE_STEEL);
+    SetMenuText(MainMenu.pMenuScreen,"TYPE",33,0,ELEMENT_FONT_BLUE_STEEL);
     while ((nErrorCode == 0) && (!bExit)) {
         UpdateInputStates();
-
+        if (SDL_TryLockMutex(g_pCheckLevelImportDirectoryMutex) == 0) {
+            if (TmpImportLevelFileList.bNew) {
+                TmpImportLevelFileList.bNew = false;
+                memcpy(&ImportLevelFileList,&TmpImportLevelFileList,sizeof(FILELIST));
+                if (uLastFileCount != ImportLevelFileList.uFileCount) {
+                    uLastFileCount = ImportLevelFileList.uFileCount;
+                    uShowFirstFileIndex = 0;
+                }
+            }
+            SDL_UnlockMutex(g_pCheckLevelImportDirectoryMutex);
+        }
         if (nErrorCode == 0) {
             nErrorCode = RenderMenuElements();
         }
-        // Import-Dateien auflisten
-        for (I = 0; I < IMPORT_MAX_FILES_IN_LIST; I++) {
-            if (MainMenu.uImportFileList[I] != 0xFFFF) {
-                PrintLittleFont(40 + Video.uXoffs,37 + I * 20,0,ImportLevelFileList[MainMenu.uImportFileList[I]].szShowFilename,K_ABSOLUTE,1);
-                PrintLittleFont(1000 + Video.uXoffs,37 + I * 20,0,g_szImportLevelType[ImportLevelFileList[I].uLevelType],K_ABSOLUTE,1);
-                PrintLittleFont(842 + Video.uXoffs,37 + I * 20,0,ImportLevelFileList[MainMenu.uImportFileList[I]].szFileSize,K_ABSOLUTE,1);
+        // Arrow-Buttons nur prüfen/auswerten, wenn es etwas zu scrollen gibt, d.h. mehr Files vorhanden sind, als angezeigt werden können.
+        bFileScroll = (ImportLevelFileList.uFileCount > MainMenu.uMaxVisibleFilesInList);
+        if (bFileScroll) {
+            MainMenu.pMenuScreen[MainMenu.uXdim + 39] = ELEMENT_STEEL_ARROW_UP;
+            MainMenu.pMenuScreen[3 * MainMenu.uXdim + 39] = ELEMENT_STEEL_ARROW_DOWN;
+        } else {
+            MainMenu.pMenuScreen[MainMenu.uXdim + 39] = ELEMENT_STEEL;
+            MainMenu.pMenuScreen[3 * MainMenu.uXdim + 39] = ELEMENT_STEEL;
+        }
+        if (bFileScroll) {
+            nLastButton = nButton;
+            nButton = HandleFilelistButtons();  // 0 = kein Button, 13 = runter, 14 = hoch
+            // Für das schnelle Scrollen der Level-Liste
+            if ( ((nLastButton == 13) && (nButton == 13)) || ((nLastButton == 14) && (nButton == 14)) ) {
+                uScrollFastCounter++;
+            } else {
+                uScrollFastCounter = 0;
+            }
+            if ( ((nLastButton == 0) || (uScrollFastCounter > 10)) && (nButton != 0) ) {
+                switch (nButton) {
+                    case (13):
+                        if ( (uShowFirstFileIndex <= (ImportLevelFileList.uFileCount - uShowFirstFileIndex)) &&
+                             ((ImportLevelFileList.uFileCount - uShowFirstFileIndex) > MainMenu.uMaxVisibleFilesInList) ) {
+                            uShowFirstFileIndex++;
+                        }
+                        break;
+                    case (14):
+                        if (uShowFirstFileIndex > 0) {
+                            uShowFirstFileIndex--;
+                        }
+                        break;
+                }
             }
         }
-        nErrorCode = ImportMenuSelectFile(&uBeamPosition);
-        if ((uBeamPosition != 0xFFFFFFFF) && (!bPrepareExit)) {
+        // Anzeige der Dateinamen
+        uRow = 0;
+        for (I = uShowFirstFileIndex;
+            (I < ImportLevelFileList.uFileCount) && (I < (MainMenu.uMaxVisibleFilesInList + uShowFirstFileIndex)); I++) {
+            PrintLittleFont(40 + Video.uXoffs,37 + uRow * 20,0,ImportLevelFileList.FileInfo[I].szShowFilename,K_ABSOLUTE,1);
+            PrintLittleFont(1000 + Video.uXoffs,37 + uRow * 20,0,g_szImportLevelType[ImportLevelFileList.FileInfo[I].uLevelType],K_ABSOLUTE,1);
+            sprintf(szFileSize,"%u",ImportLevelFileList.FileInfo[I].uFileSize);
+            PrintLittleFont(842 + Video.uXoffs,37 + uRow * 20,0,szFileSize,K_ABSOLUTE,1);
+            uRow++;
+        }
+        nErrorCode = MenuSelectFile(&ImportLevelFileList, uShowFirstFileIndex, &uBeamPosition);
+        if ((uBeamPosition != 0xFFFFFFFF) && (!bPrepareExit) && (nErrorCode == 0)) {
             // Dateiname wurde ausgewählt
             strcpy(szFullFilename,IMPORT_DIRECTORYNAME);
             strcat(szFullFilename,"/");             // Funktioniert auch unter Windows
-            strcat(szFullFilename,ImportLevelFileList[MainMenu.uImportFileList[uBeamPosition]].szFilename);
-            switch (ImportLevelFileList[MainMenu.uImportFileList[uBeamPosition]].uLevelType) {
+            strcat(szFullFilename,ImportLevelFileList.FileInfo[uBeamPosition + uShowFirstFileIndex].szFilename);
+            switch (ImportLevelFileList.FileInfo[uBeamPosition + uShowFirstFileIndex].uLevelType) {
                 case (IMPORT_LEVELTYPE_DC3):
                     nErrorCode = LevelConverterFromBitap(szFullFilename);
                     break;
@@ -1157,11 +1218,11 @@ int32_t LevelgroupOperaton_LevelImport(void) {
             }
             if (nErrorCode == 0) {
                 // Ab hier befindet sich das konvertierte Level in Ed.x
-                if (SetLevelBorder(Ed.pLevel,false,false) == 0) { // 1. false = Level nicht auf EMERALD_SPACE setzen, 2. false = Nur auf EMERALD_STEEL setzen, wenn noch kein kompatibles Stahl-Element
-                    Ed.uReplicatorRedObject = EMERALD_SPACE;
-                    Ed.uReplicatorGreenObject = EMERALD_SPACE;
-                    Ed.uReplicatorBlueObject = EMERALD_SPACE;
-                    Ed.uReplicatorYellowObject = EMERALD_SPACE;
+                if (SetLevelBorder(Ed.pLevel,false,false) == 0) { // 1. false = Level nicht auf ELEMENT_SPACE setzen, 2. false = Nur auf ELEMENT_STEEL setzen, wenn noch kein kompatibles Stahl-Element
+                    Ed.uReplicatorRedObject = ELEMENT_SPACE;
+                    Ed.uReplicatorGreenObject = ELEMENT_SPACE;
+                    Ed.uReplicatorBlueObject = ELEMENT_SPACE;
+                    Ed.uReplicatorYellowObject = ELEMENT_SPACE;
                     XML = GetLevelXmlFromEditor();
                     if (XML != NULL) {
                         if ((pLevelgroupXml = ReadFile(SelectedLevelgroup.szFilename,&uXmlLen)) != NULL) {     // Levelgruppen-Datei einlesen
@@ -1230,7 +1291,7 @@ int32_t LevelgroupOperaton_LevelImport(void) {
         if ( (InputStates.pKeyboardArray[SDL_SCANCODE_ESCAPE]) || (IsButtonPressed(BUTTONLABEL_EXIT_HIGHSCORES)) || (InputStates.bQuit) ) {
             bPrepareExit = true;
         }
-        RenderPresentAndClear(EMERALD_DEFAULT_GAMESPEED);
+        RenderPresentAndClear(GAMESPEED_DEFAULT);
         if ((!bPrepareExit) && (nColorDimm < 100)) {
             nColorDimm = nColorDimm + 4;
             SetAllTextureColors(nColorDimm);

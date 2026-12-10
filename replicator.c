@@ -19,7 +19,7 @@ void ControlRedReplicator(uint32_t I) {
         PreparePlaySound(SOUND_REPLICATOR,I);
         if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {   // Ist der Replikator frei?
             Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = Playfield.uReplicatorRedObject;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_BORN1;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_BORN1;
         }
     }
 }
@@ -40,7 +40,7 @@ void ControlYellowReplicator(uint32_t I) {
         PreparePlaySound(SOUND_REPLICATOR,I);
         if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {   // Ist der Replikator frei?
             Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = Playfield.uReplicatorYellowObject;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_BORN1;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_BORN1;
         }
     }
 }
@@ -61,7 +61,7 @@ void ControlGreenReplicator(uint32_t I) {
         PreparePlaySound(SOUND_REPLICATOR,I);
         if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {   // Ist der Replikator frei?
             Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = Playfield.uReplicatorGreenObject;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_BORN1;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_BORN1;
         }
     }
 }
@@ -82,7 +82,7 @@ void ControlBlueReplicator(uint32_t I) {
         PreparePlaySound(SOUND_REPLICATOR,I);
         if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {   // Ist der Replikator frei?
             Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = Playfield.uReplicatorBlueObject;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_BORN1;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_BORN1;
         }
     }
 }

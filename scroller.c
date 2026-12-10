@@ -71,8 +71,6 @@ int32_t InitScroller(SCROLLER *pScroller, uint32_t uScrollSpeedPixel, uint32_t u
             SAFE_FREE(pScroller->puBuffer);
             SAFE_FREE(pScroller->pfAngles);
         }
-    } else {
-        SDL_Log("%s: check parameters, null pointer or bad positions",__FUNCTION__);
     }
     return nErrorcode;
 }
@@ -147,7 +145,7 @@ int32_t DoScroller(SCROLLER *pScroller) {
             fScaleH = fScaleW;
             fRotation = 0;
         }
-        uTextureIndex = GetTextureIndexByElement(GetFontElementByChar(pScroller->puBuffer[I],EMERALD_FONT_BLUE),0,NULL,false,EMERALD_CONVEYORBELT_OFF);
+        uTextureIndex = GetTextureIndexByElement(GetFontElementByChar(pScroller->puBuffer[I],EMERALD_FONT_BLUE),0,NULL,false,ELEMENT_CONVEYORBELT_OFF);
         nErrorCode = CopyTexture(uTextureIndex,        // TextureIndex
                                  pScroller->uXStart + I * FONT_W - pScroller->uScrolledPixel,        // X-pos
                                  pScroller->nYpos + sin(pScroller->pfAngles[I]) * pScroller->fYamplitude,   // Y-pos

@@ -115,7 +115,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = alles OK, sonst Fehler
 Seiteneffekte: Ed.x
 ------------------------------------------------------------------------------*/
-int32_t FillLevelArea(uint32_t uX,uint32_t uY,uint16_t uFillElement,uint16_t uGroundElement) {
+int32_t FillLevelArea(uint32_t uX, uint32_t uY, uint16_t uFillElement, uint16_t uGroundElement) {
     int32_t nErrorCode;
 
     InitFillStack();

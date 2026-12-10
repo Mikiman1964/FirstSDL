@@ -3,9 +3,9 @@
 
 #include <stdbool.h>
 #include "EmeraldMine.h"
+#include "loadlevel.h"
 #include "mySDL.h"
 #include "mystd.h"
-
 
 #define SHOW_HINT_MS                            1000        // Hint nach x ms auf Element anzeigen
 
@@ -50,8 +50,6 @@
 #define BUTTONLABEL_CALL_QUIT                   "CALL_QUIT"
 
 
-
-
 typedef struct {
     int32_t         nEditMessage;                               // -1 = ungültig, sonst 0 bis EMERALD_MAX_MESSAGES - 1
     uint32_t        uMessageLen;                                // Länge der aktuellen Nachricht
@@ -76,7 +74,7 @@ typedef struct {
 
 typedef struct {
     uint8_t *pLevelXml;
-    char szLevelTitle[EMERALD_TITLE_LEN + 1];
+    char szLevelTitle[MAX_LEVEL_TITLE_LEN + 1];
 } CLIPBOARD;
 
 
@@ -147,12 +145,12 @@ typedef struct {
     uint8_t         uConveyorbeltBlueDirection;
     uint8_t         uConveyorbeltYellowState;
     uint8_t         uConveyorbeltYellowDirection;
-    char            szLevelTitle[EMERALD_TITLE_LEN + 1];        // z.B. "Der Bunker"
-    char            szLevelAuthor[EMERALD_AUTHOR_LEN + 1];      // z.B. "Mikiman"
-    char            szVersion[EMERALD_VERSION_LEN + 1];         // z.B. "01.00"
-    char            *pMessage[EMERALD_MAX_MESSAGES];            // 8 Nachrichtentexte
-    uint16_t        uTreasureChestElement[EMERALD_MAX_TREASURECHESTS];
-    bool            bTreasureChestWarn[EMERALD_MAX_TREASURECHESTS]; // Warnt den Spieler davor, dass in der Truhe etwas Gefährliches sein könnte
+    char            szLevelTitle[MAX_LEVEL_TITLE_LEN + 1];      // z.B. "Der Bunker"
+    char            szLevelAuthor[MAX_LEVEL_AUTHOR_LEN + 1];    // z.B. "Mikiman"
+    char            szVersion[PROGRAM_VERSION_LEN + 1];         // z.B. "01.00"
+    char            *pMessage[MAX_MESSAGES];                    // 8 Nachrichtentexte
+    uint16_t        uTreasureChestElement[MAX_TREASURECHESTS];
+    bool            bTreasureChestWarn[MAX_TREASURECHESTS];     // Warnt den Spieler davor, dass in der Truhe etwas Gefährliches sein könnte
     uint32_t        uScoreEmerald;
     uint32_t        uScoreRuby;
     uint32_t        uScoreSaphir;
@@ -187,15 +185,15 @@ typedef struct {
     uint32_t        uHammerCount;                               // Anzahl Hammer, die der Man hat
     uint32_t        uWhiteKeyCount;                             // Anzahl der weißen Schlüssel, die der Man hat
     uint32_t        uMaxYamExplosionIndex;                      // Max. Yam-Explosions-Index in diesem Level
-    YAMEXPLOSION    YamExplosions[EMERALD_MAX_YAM_EXPLOSIONS];
-    YAM_COORDS      YamCoords[EMERALD_MAX_YAM_EXPLOSIONS];      // Koordinaten für Kästchen des YAM-Editors
+    YAMEXPLOSION    YamExplosions[MAX_YAM_EXPLOSIONS];
+    YAM_COORDS      YamCoords[MAX_YAM_EXPLOSIONS];              // Koordinaten für Kästchen des YAM-Editors
 } ED;
 
-
+int32_t MenuSelectFile(FILELIST *pFilelist, uint32_t uShowFirstFileIndex, uint32_t *puBeamPosition);
+uint32_t GetFilelistBeamPosition(FILELIST *pFilelist, uint32_t uShowFirstFileIndex);
 void InitClipboard(void);
 int32_t PutLevelToClipboard(int32_t nDestLevelNumber);
 void FreeClipboard(void);
-void ShowClipboard(void);
 int32_t UpdateLevelgroupHash(uint8_t *pszInput, uint8_t *puCalculatedHash);
 int32_t UpdateCreateTimestamp(uint8_t *pszInput);
 uint8_t *GetStartOrEndLevelTag(uint8_t *pszInput, uint8_t *pEndpointer, bool bStart);
@@ -212,11 +210,10 @@ void FreeEditorButtons(void);
 int32_t CopyPlayfieldValueToEditor(void);
 int32_t SetLevelBorder(uint16_t *pLevel, bool bClear, bool bAlwaysSteel);
 uint32_t GetLevelnameBeamPosition(void);
-uint32_t GetImportFilesBeamPosition(void);
 int32_t MenuSelectLevelname(uint32_t *puBeamPosition);
-int32_t ImportMenuSelectFile(uint32_t *puBeamPosition);
 void InitLevelTitleList(void);
 int32_t HandlePreEditorButtons(int32_t nSelectedLevel);
+int32_t HandleFilelistButtons(void);
 void PreparePreEditormenu(void);
 int32_t PreEditorMenu(void);
 int32_t DrawEditorPanel(void);
@@ -225,7 +222,7 @@ uint16_t GetElementByMouseposition(int32_t nMouseXpos, int32_t nMouseYpos);
 int32_t RenderEditorLevel(int32_t *pnXpos, int32_t *pnYpos, int32_t nAnimationCount);
 DYNSTRING *GetLevelXmlFromEditor(void);
 int32_t EditorStateLevel(void);
-void SetCompleteReplicator(uint16_t uReplicatorElement,uint32_t uLevelPosX, uint32_t uLevelPosY);
+void SetCompleteReplicator(uint16_t uReplicatorElement, uint32_t uLevelPosX, uint32_t uLevelPosY);
 void SetAcidPool(uint16_t uElement, uint32_t uLevelPosX, uint32_t uLevelPosY);
 int32_t GetCompleteReplicator(uint16_t uReplicatorElement, uint16_t *pCompleteReplicator);
 void SetLastLevelMousePosInvalid(void);
@@ -236,8 +233,8 @@ int32_t EditorStateTimeAndScores(void);
 int32_t EditorStateConfirmNewLevelDimension(void);
 void PreCalcYamCoords(void);
 int32_t GetYamExplosionFromMousepointer(uint8_t *puElementIndex);
-int32_t GetTimeScoresSwitchfieldAndOffset(uint32_t uSwitch,uint32_t *puSwitchOffset);
-void ChangeTimeScoresValue(int32_t nSwitchField,uint32_t uSwitchOffset);
+int32_t GetTimeScoresSwitchfieldAndOffset(uint32_t uSwitch, uint32_t *puSwitchOffset);
+void ChangeTimeScoresValue(int32_t nSwitchField, uint32_t uSwitchOffset);
 uint32_t IncreaseOrDecreaseTimeScoreValue(uint32_t uValue, uint32_t uSwitchOffset);
 int32_t CreateNewLevel(bool bCopyOldLeveldata);
 int32_t SaveNewMessage(void);

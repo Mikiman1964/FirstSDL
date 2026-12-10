@@ -21,7 +21,7 @@ typedef struct {
 void InitFillStack(void);
 int32_t PushFillstack(uint32_t uX, uint32_t uY);
 int32_t PopFillstack(uint32_t *puX, uint32_t *puY);
-int32_t FillLevelArea(uint32_t uX, uint32_t uY,uint16_t uFillElement,uint16_t uGroundElement);
+int32_t FillLevelArea(uint32_t uX, uint32_t uY, uint16_t uFillElement, uint16_t uGroundElement);
 
 
 #endif // FILLLEVELAREA_H_INCLUDED

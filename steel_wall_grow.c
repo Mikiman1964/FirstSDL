@@ -17,7 +17,7 @@ Seiteneffekte: Playfield.x
 void ControlSteelGrowLeft(uint32_t I) {
     if (I > 0) {
         if (IS_SPACE(I - 1)) {
-            Playfield.pLevel[I - 1] = EMERALD_STEEL_GROWING_LEFT;
+            Playfield.pLevel[I - 1] = ELEMENT_STEEL_GROWING_LEFT;
             PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
         }
     }
@@ -35,8 +35,8 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSteelGrowingLeft(uint32_t I) {
-    Playfield.pLevel[I] = EMERALD_STEEL_GROW_LEFT;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_STEEL_GROW_LEFT;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlSteelGrowLeft(I);
 }
 
@@ -54,8 +54,8 @@ Seiteneffekte: Playfield.x
 void ControlSteelGrowRight(uint32_t I) {
     if ((I + 1) < Playfield.uLevel_XY_Dimension) {
         if (IS_SPACE(I + 1)) {
-            Playfield.pLevel[I + 1] = EMERALD_STEEL_GROWING_RIGHT;
-            Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_RIGHT | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I + 1] = ELEMENT_STEEL_GROWING_RIGHT;
+            Playfield.pStatusAnimation[I + 1] = ANIM_RIGHT | ANIM_AVOID_DOUBLE_CONTROL;
             PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
         }
     }
@@ -74,12 +74,12 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSteelGrowingRight(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
-    Playfield.pLevel[I] = EMERALD_STEEL_GROW_RIGHT;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_STEEL_GROW_RIGHT;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlSteelGrowRight(I);
 }
 
@@ -97,8 +97,8 @@ Seiteneffekte: Playfield.x
 void ControlSteelGrowUp(uint32_t I) {
     if (I > Playfield.uLevel_X_Dimension) {
         if (IS_SPACE(I - Playfield.uLevel_X_Dimension)) {
-            Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_STEEL_GROWING_UP;
-            Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_UP;
+            Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_STEEL_GROWING_UP;
+            Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_UP;
             PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
         }
     }
@@ -116,8 +116,8 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSteelGrowingUp(uint32_t I) {
-    Playfield.pLevel[I] = EMERALD_STEEL_GROW_UP;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_STEEL_GROW_UP;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlSteelGrowUp(I);
 }
 
@@ -133,14 +133,14 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSteelGrowDown(uint32_t I) {
-    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN2) ) {
+    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN2) ) {
         // SteelGrowDown kann vom Replikator geboren werden, dann hier nichts machen
         return;
     }
     if ((I + Playfield.uLevel_X_Dimension) < Playfield.uLevel_XY_Dimension) {
         if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {
-            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_STEEL_GROWING_DOWN;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_DOWN | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_STEEL_GROWING_DOWN;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_DOWN | ANIM_AVOID_DOUBLE_CONTROL;
             PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
         }
     }
@@ -159,12 +159,12 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSteelGrowingDown(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
-    Playfield.pLevel[I] = EMERALD_STEEL_GROW_DOWN;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_STEEL_GROW_DOWN;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlSteelGrowDown(I);
 }
 
@@ -234,8 +234,8 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowLeft(uint32_t I) {
     if (IS_SPACE(I - 1)) {
-        Playfield.pLevel[I - 1] = EMERALD_WALL_GROWING_LEFT;
-        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_LEFT;
+        Playfield.pLevel[I - 1] = ELEMENT_WALL_GROWING_LEFT;
+        Playfield.pStatusAnimation[I - 1] = ANIM_LEFT;
         PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
     }
 }
@@ -252,8 +252,8 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowingLeft(uint32_t I) {
-    Playfield.pLevel[I] = EMERALD_WALL_GROW_LEFT;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_WALL_GROW_LEFT;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlWallGrowLeft(I);
 }
 
@@ -270,8 +270,8 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowRight(uint32_t I) {
     if (IS_SPACE(I + 1)) {
-        Playfield.pLevel[I + 1] = EMERALD_WALL_GROWING_RIGHT;
-        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_RIGHT | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+        Playfield.pLevel[I + 1] = ELEMENT_WALL_GROWING_RIGHT;
+        Playfield.pStatusAnimation[I + 1] = ANIM_RIGHT | ANIM_AVOID_DOUBLE_CONTROL;
         PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
     }
 }
@@ -289,12 +289,12 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowingRight(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
-    Playfield.pLevel[I] = EMERALD_WALL_GROW_RIGHT;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_WALL_GROW_RIGHT;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlWallGrowRight(I);
 }
 
@@ -311,8 +311,8 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowUp(uint32_t I) {
     if (IS_SPACE(I - Playfield.uLevel_X_Dimension)) {
-        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_WALL_GROWING_UP;
-        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_UP;
+        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_WALL_GROWING_UP;
+        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_UP;
         PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
     }
 }
@@ -329,8 +329,8 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowingUp(uint32_t I) {
-    Playfield.pLevel[I] = EMERALD_WALL_GROW_UP;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_WALL_GROW_UP;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlWallGrowUp(I);
 }
 
@@ -346,13 +346,13 @@ Rückgabewert:  -
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowDown(uint32_t I) {
-    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN2) ) {
+    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN2) ) {
         // WallGrowDown kann vom Replikator geboren werden, dann hier nichts machen
         return;
     }
     if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {
-        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_WALL_GROWING_DOWN;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_DOWN | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_WALL_GROWING_DOWN;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_DOWN | ANIM_AVOID_DOUBLE_CONTROL;
         PreparePlaySound(SOUND_WALL_STEEL_GROWS,I);
     }
 }
@@ -370,12 +370,12 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlWallGrowingDown(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
-    Playfield.pLevel[I] = EMERALD_WALL_GROW_DOWN;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pLevel[I] = ELEMENT_WALL_GROW_DOWN;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlWallGrowDown(I);
 }
 

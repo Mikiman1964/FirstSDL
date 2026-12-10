@@ -300,13 +300,12 @@ Parameter
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: Video.x
 ------------------------------------------------------------------------------*/
-int32_t WritePanelText(const char *szText, int32_t nXpos, int32_t nYpos, int32_t nFontSize,uint32_t uFont) {
+int32_t WritePanelText(const char *szText, int32_t nXpos, int32_t nYpos, int32_t nFontSize, uint32_t uFont) {
     int32_t nErrorCode;
     int32_t nI;
     SDL_Rect DestR;         // Zum Kopieren in den Renderer
 
     if (szText == NULL) {
-        SDL_Log("%s: bad pointers",__FUNCTION__);
         return -1;
     }
     nI = 0;
@@ -316,7 +315,7 @@ int32_t WritePanelText(const char *szText, int32_t nXpos, int32_t nYpos, int32_t
         DestR.y = nYpos;
         DestR.w = nFontSize;
         DestR.h = nFontSize;
-        nErrorCode = SDL_RenderCopy(Video.pRenderer,GetTextureByIndex(GetTextureIndexByElement(GetFontElementByChar(szText[nI],uFont),0,NULL,false,EMERALD_CONVEYORBELT_OFF)),NULL,&DestR);
+        nErrorCode = SDL_RenderCopy(Video.pRenderer,GetTextureByIndex(GetTextureIndexByElement(GetFontElementByChar(szText[nI],uFont),0,NULL,false,ELEMENT_CONVEYORBELT_OFF)),NULL,&DestR);
         nI++;
         nXpos = nXpos + nFontSize;
     }
@@ -331,23 +330,28 @@ Beschreibung: Erzeugt ein Fenster mit Text und wartet auf "Fire" oder "Space".
               Wurde keine Text hinterlegt, so wird ein Standardtext angezeigt.
 
 Parameter
-      Eingang: -
+      Eingang: uRunMode, uint32_t
+                    RUNMODE_NORMAL      Normaler Spielmodus
+                    RUNMODE_EDITOR      Test-Spiel, gestartet aus Editor
+                    RUNMODE_TAPE        Tape-Spiel / Aufzeichnung abspielen, gestartet aus Editor
       Ausgang: -
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: Video.x
 ------------------------------------------------------------------------------*/
-int32_t ConfirmMessage(void) {
+int32_t ConfirmMessage(uint32_t uRunMode) {
     char szText[128];
     uint32_t uFireState;
     uint32_t uSpaceState;
     char *pszMessage;
     int32_t nErrorCode;
+    uint32_t uWaitCounter;
 
     strcpy(szText,"NO MESSAGE!\n\nPRESS FIRE OR SPACE TO CONFIRM!");
     pszMessage = Playfield.pMessage[Playfield.uShowMessageNo - 1];
     if (pszMessage == NULL) {
         pszMessage = szText;
     }
+    uWaitCounter = 0;
     nErrorCode = -1;
     uFireState = 0;
     uSpaceState = 0;
@@ -370,8 +374,11 @@ int32_t ConfirmMessage(void) {
             } else if ((uSpaceState == 2) && (InputStates.pKeyboardArray[SDL_SCANCODE_SPACE] == 0)) {
                 uSpaceState = 3;
             }
+            if (uRunMode == RUNMODE_TAPE) {
+                uWaitCounter++;
+            }
             SDL_Delay(100);
-        } while ((uFireState != 3) && (uSpaceState != 3));
+        } while ((uFireState != 3) && (uSpaceState != 3) && (uWaitCounter < 30));
     }
     Playfield.uShowMessageNo = 0;
     return nErrorCode;

@@ -1,12 +1,12 @@
 #ifndef TELEPORTER_H_INCLUDED
 #define TELEPORTER_H_INCLUDED
 
-#define EMERALD_INVALID_TELEPORTER_COORDINATE           0xFFFFFFFF
+#define INVALID_TELEPORTER_COORDINATE           0xFFFFFFFF
 
 void PrintTeleporters(void);
 void InitTeleporter(void);
 int32_t  SearchTeleporter(void);
-int32_t  AddTeleporterCoordinate(uint16_t uTeleporterElement,uint32_t uCoordinate);
+int32_t  AddTeleporterCoordinate(uint16_t uTeleporterElement, uint32_t uCoordinate);
 void FreeTeleporterCoordinates(void);
 uint32_t GetDestinationTeleporterCoordinate(uint32_t uSourceCoordinate, uint32_t uAnimation);
 

@@ -22,71 +22,71 @@ void ControlDrop(uint32_t I) {
 
     uDropElement = Playfield.pLevel[I];
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
     uSelfStatus = Playfield.pStatusAnimation[I] & 0xFF000000;
-    if ( (uSelfStatus == EMERALD_ANIM_BORN1) || (uSelfStatus == EMERALD_ANIM_BORN2) ) {
+    if ( (uSelfStatus == ANIM_BORN1) || (uSelfStatus == ANIM_BORN2) ) {
         // Tropfen kann vom Replikator geboren werden, dann hier nichts machen
         return;
-    } else if (uSelfStatus == EMERALD_ANIM_DROP_1) {
+    } else if (uSelfStatus == ANIM_DROP_1) {
         // Tropfen wurde bereits behandelt
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_DROP_2;
+        Playfield.pStatusAnimation[I] = ANIM_DROP_2;
         //Damit ungültiges Feld später auf richtiges Element gesetzt werden kann
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_CLEAN_UP | uDropElement;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_CLEAN_UP | uDropElement;
     } else if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_DROP_1;
+        Playfield.pStatusAnimation[I] = ANIM_DROP_1;
         // neuen Platz mit ungültigem Element besetzen
-        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_INVALID;
+        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_INVALID;
         // Zunächst invalides Element ignorieren, da Tropfen in 2 Phasen nach unten fällt.
         Playfield.pInvalidElement[I + Playfield.uLevel_X_Dimension] = uDropElement;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_CLEAN_NOTHING;
-    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_ACIDPOOL) {   // Fällt Tropfen ins Säurebecken?
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_CLEAN_NOTHING;
+    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_ACIDPOOL) {   // Fällt Tropfen ins Säurebecken?
         /*
-        if (uDropElement == EMERALD_GREEN_DROP) {
+        if (uDropElement == ELEMENT_GREEN_DROP) {
             SDL_Log("Green drop falls in pool");
         } else {
             SDL_Log("Yellow drop falls in pool");
         }
         */
-        Playfield.pLevel[I] = EMERALD_ACIDPOOL_DESTROY;
+        Playfield.pLevel[I] = ELEMENT_ACIDPOOL_DESTROY;
         Playfield.pInvalidElement[I] = uDropElement;
         PreparePlaySound(SOUND_POOL_BLUB,I);
         return;
     } else {
         // Unter Tropfen ist nicht frei
-        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {
-            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_MAN_DIES;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_AVOID_DOUBLE_CONTROL | EMERALD_ANIM_MAN_DIES_P1;
+        if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {
+            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_MAN_DIES;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_AVOID_DOUBLE_CONTROL | ANIM_MAN_DIES_P1;
             PreparePlaySound(SOUND_MAN_CRIES,I);
             Playfield.bManDead = true;
-            if (uDropElement == EMERALD_GREEN_DROP) {
+            if (uDropElement == ELEMENT_GREEN_DROP) {
                 // SDL_Log("Green drop kills man");
-                Playfield.pLevel[I] = EMERALD_GREEN_CHEESE;     // Tropfen, der Man getroffen hat, verwandelt sich in Käse
+                Playfield.pLevel[I] = ELEMENT_GREEN_CHEESE;     // Tropfen, der Man getroffen hat, verwandelt sich in Käse
             } else {
                 // SDL_Log("Yellow drop kills man");
-                Playfield.pLevel[I] = EMERALD_YELLOW_CHEESE;     // Tropfen, der Man getroffen hat, verwandelt sich in Käse
+                Playfield.pLevel[I] = ELEMENT_YELLOW_CHEESE;     // Tropfen, der Man getroffen hat, verwandelt sich in Käse
             }
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+            Playfield.pStatusAnimation[I] = ANIM_STAND;
             PreparePlaySound(SOUND_CHEESE,I);
-        } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MINE_CONTACT) {
+        } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MINE_CONTACT) {
             /*
-            if (uDropElement == EMERALD_GREEN_DROP) {
+            if (uDropElement == ELEMENT_GREEN_DROP) {
                 SDL_Log("Green drop hit contact mine");
             } else {
                 SDL_Log("Yellow drop hit contact mine");
             }
             */
-            ControlCentralExplosion(I + Playfield.uLevel_X_Dimension,EMERALD_SPACE);
+            ControlCentralExplosion(I + Playfield.uLevel_X_Dimension,ELEMENT_SPACE);
             PreparePlaySound(SOUND_EXPLOSION,I);
         } else {
-            if (uDropElement == EMERALD_GREEN_DROP) {
-                Playfield.pLevel[I] = EMERALD_GREEN_CHEESE;
+            if (uDropElement == ELEMENT_GREEN_DROP) {
+                Playfield.pLevel[I] = ELEMENT_GREEN_CHEESE;
             } else {
-                Playfield.pLevel[I] = EMERALD_YELLOW_CHEESE;
+                Playfield.pLevel[I] = ELEMENT_YELLOW_CHEESE;
             }
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+            Playfield.pStatusAnimation[I] = ANIM_STAND;
             PreparePlaySound(SOUND_CHEESE,I);
         }
     }
@@ -113,12 +113,12 @@ void ControlCheese(uint32_t I) {
     uint32_t uCheeseSpreadSpeed;        // grüner und gelber Käse können unterschiedliche Ausbreitungsgeschwindigkeiten haben
 
     uCheeseElement = Playfield.pLevel[I];
-    if (uCheeseElement == EMERALD_GREEN_CHEESE) {
+    if (uCheeseElement == ELEMENT_GREEN_CHEESE) {
         uCheeseSpreadSpeed = Playfield.uGreenCheeseSpreadSpeed;
-        uCheeseComesElement = EMERALD_GREEN_DROP_COMES;
+        uCheeseComesElement = ELEMENT_GREEN_DROP_COMES;
     } else {
         uCheeseSpreadSpeed = Playfield.uYellowCheeseSpreadSpeed;
-        uCheeseComesElement = EMERALD_YELLOW_DROP_COMES;
+        uCheeseComesElement = ELEMENT_YELLOW_DROP_COMES;
     }
     nRandom = randn(1,9990);       // Ergibt Zufallszahl zwischen 1-9990
     if (uCheeseSpreadSpeed >= nRandom) {
@@ -135,25 +135,25 @@ void ControlCheese(uint32_t I) {
                 case (1):           // links prüfen
                     if (IsFieldPosForCheeseFree(I - 1)) {
                         Playfield.pLevel[I - 1] = uCheeseComesElement;
-                        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_STAND;
+                        Playfield.pStatusAnimation[I - 1] = ANIM_STAND;
                     }
                     break;
                 case (2):           // oben prüfen
                     if (IsFieldPosForCheeseFree(I - Playfield.uLevel_X_Dimension)) {
                         Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = uCheeseComesElement;
-                        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+                        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_STAND;
                     }
                     break;
                 case (3):           // rechts prüfen
                     if (IsFieldPosForCheeseFree(I + 1)) {
                         Playfield.pLevel[I + 1] = uCheeseComesElement;
-                        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_STAND | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+                        Playfield.pStatusAnimation[I + 1] = ANIM_STAND | ANIM_AVOID_DOUBLE_CONTROL;
                     }
                     break;
                 case (4):           // unten prüfen
                     if (IsFieldPosForCheeseFree(I + Playfield.uLevel_X_Dimension)) {
                         Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = uCheeseComesElement;
-                        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+                        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_STAND | ANIM_AVOID_DOUBLE_CONTROL;
                     }
                     break;
                 default:            // nichts machen
@@ -168,7 +168,7 @@ void ControlCheese(uint32_t I) {
 /*----------------------------------------------------------------------------
 Name:           ControlSpreadCheese
 ------------------------------------------------------------------------------
-Beschreibung: Ein enstehender Tropfen (EMERALD_GREEN_DROP_COMES oder EMERALD_YELLOW_DROP_COMES)
+Beschreibung: Ein enstehender Tropfen (ELEMENT_GREEN_DROP_COMES oder ELEMENT_YELLOW_DROP_COMES)
               wird gesteuert und somit zum Tropfen.
 Parameter
       Eingang: I, uint32_t, Index im Level
@@ -178,16 +178,16 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlSpreadCheese(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         return;
     }
-    if (Playfield.pLevel[I] == EMERALD_GREEN_DROP_COMES) {
-        Playfield.pLevel[I] = EMERALD_GREEN_DROP;           // Enstehenden Tropfen in Tropfen wandeln.
+    if (Playfield.pLevel[I] == ELEMENT_GREEN_DROP_COMES) {
+        Playfield.pLevel[I] = ELEMENT_GREEN_DROP;           // Enstehenden Tropfen in Tropfen wandeln.
     } else {
-        Playfield.pLevel[I] = EMERALD_YELLOW_DROP;          // Enstehenden Tropfen in Tropfen wandeln.
+        Playfield.pLevel[I] = ELEMENT_YELLOW_DROP;          // Enstehenden Tropfen in Tropfen wandeln.
     }
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
     ControlDrop(I);
 }
 
@@ -203,10 +203,10 @@ Rückgabewert:  bool, true = Käse hat Kontakt mit Position I
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 bool IsCheeseAround(uint32_t I) {
-    return  ((Playfield.pLevel[I - 1] == EMERALD_GREEN_CHEESE) || (Playfield.pLevel[I - 1] == EMERALD_YELLOW_CHEESE) ||   // links
-            (Playfield.pLevel[I + 1] == EMERALD_GREEN_CHEESE) || (Playfield.pLevel[I + 1] == EMERALD_YELLOW_CHEESE) ||   // rechts
-            (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_GREEN_CHEESE) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_YELLOW_CHEESE) || // oben
-            (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_GREEN_CHEESE) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_YELLOW_CHEESE)); // unten
+    return  ((Playfield.pLevel[I - 1] == ELEMENT_GREEN_CHEESE) || (Playfield.pLevel[I - 1] == ELEMENT_YELLOW_CHEESE) ||   // links
+            (Playfield.pLevel[I + 1] == ELEMENT_GREEN_CHEESE) || (Playfield.pLevel[I + 1] == ELEMENT_YELLOW_CHEESE) ||   // rechts
+            (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_GREEN_CHEESE) || (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_YELLOW_CHEESE) || // oben
+            (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_GREEN_CHEESE) || (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_YELLOW_CHEESE)); // unten
 }
 
 
@@ -223,8 +223,8 @@ Seiteneffekte: Playfield.x
 bool IsFieldPosForCheeseFree(uint32_t uPosition) {
 
  return ( (IS_SPACE(uPosition)) ||
-          (Playfield.pLevel[uPosition] == EMERALD_EARTH) ||
-          (Playfield.pLevel[uPosition] == EMERALD_EARTH_INVISIBLE) ||
-          (Playfield.pLevel[uPosition] == EMERALD_QUICKSAND) ||
-          (Playfield.pLevel[uPosition] == EMERALD_QUICKSAND_SLOW) );
+          (Playfield.pLevel[uPosition] == ELEMENT_EARTH) ||
+          (Playfield.pLevel[uPosition] == ELEMENT_EARTH_INVISIBLE) ||
+          (Playfield.pLevel[uPosition] == ELEMENT_QUICKSAND) ||
+          (Playfield.pLevel[uPosition] == ELEMENT_QUICKSAND_SLOW) );
 }

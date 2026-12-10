@@ -59,8 +59,6 @@ int32_t InitVisibibleCopperSegments(void) {
     if (VisibleCopperSegments != NULL) {
         memset(VisibleCopperSegments,0,sizeof(COPPERSEGMENT) * uCopperVisibleSegments); // Alle sichtbaren Segmente auf schwarz setzen
         nErrorCode = 0;
-    } else {
-        SDL_Log("%s: malloc() failed",__FUNCTION__);
     }
     return nErrorCode;
 }
@@ -257,10 +255,7 @@ int32_t DoCopper(bool bScroll) {
         }
     }
     if (nRet == 0) {
-        if (SDL_SetRenderDrawColor(Video.pRenderer,0,0,0, SDL_ALPHA_OPAQUE) != 0) {  // Muss am Ende stehen, damit Hintergrund wieder dunkel wird
-            nRet = -1;
-            SDL_Log("%s: SDL_SetRenderDrawColor() failed: %s",__FUNCTION__,SDL_GetError());
-        }
+        nRet = SDL_SetRenderDrawColor(Video.pRenderer,0,0,0, SDL_ALPHA_OPAQUE); // Muss am Ende stehen, damit Hintergrund wieder dunkel wird
     }
     return nRet;
 }

@@ -27,8 +27,8 @@
 #define BUTTON_H                                (FONT_LITTLE_COURIER_H + 5)
 
 // Für Messageboxen
-#define EMERALD_MAX_LINEFEEDS_IN_MESSAGE        30      // Maximal 30 Zeilenumbrüche in Message
-#define EMERALD_MAX_CHARACTERS_PER_LINE         96      // Maximal 96 Zeichen pro Zeile in Message
+#define MAX_LINEFEEDS_IN_MESSAGE                30      // Maximal 30 Zeilenumbrüche in Message
+#define MAX_CHARACTERS_PER_LINE                 96      // Maximal 96 Zeichen pro Zeile in Message
 
 #define MAX_SHOWABLE_DISPLAYMODES               21      // Maximale Anzahl von auswählbaren Displaymodi
 
@@ -105,8 +105,8 @@ int32_t CopyColorRect(int32_t nRed, int32_t nGreen, int32_t nBlue, int32_t nXpos
 void FreeTextures(void);
 SDL_Texture *GetTextureByIndex(int32_t nIndex);
 int32_t SetAllTextureColors(uint8_t uIntensityProzent);
-int32_t PrintLittleFont(int32_t nXpos, int32_t nYpos, uint32_t uFont, char *pszText,bool bAbsolute,float fSizeFactor);
-void GetMessageWindowSize(uint32_t *puWinW,uint32_t *puWinH, uint32_t *puLines, char *pszText);
+int32_t PrintLittleFont(int32_t nXpos, int32_t nYpos, uint32_t uFont, char *pszText, bool bAbsolute, float fSizeFactor);
+void GetMessageWindowSize(uint32_t *puWinW, uint32_t *puWinH, uint32_t *puLines, char *pszText);
 int32_t CreateMessageWindow(int32_t nXpos, int32_t nYpos, uint32_t uFont, char *pszText, int32_t *pnXpos, int32_t *pnYpos);
 int32_t DrawBeam(uint32_t uXpos, uint32_t uYpos, uint32_t uWidth, uint32_t uHeight, uint8_t uRed, uint32_t uGreen, uint32_t uBlue, uint8_t uTransp, bool bAbsolute);
 int32_t DrawGrid(uint32_t uXpos, uint32_t uYpos, uint32_t uWidth, uint32_t uHeight, uint8_t uRed, uint8_t uGreen, uint8_t uBlue, uint8_t uAlpha, uint32_t uGridSpace);

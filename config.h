@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "loadlevel.h"
 
+#define CONFIG_FILENAME                 "config.xml"                            // Konfigurationsfile
 
 typedef struct {
     bool        bStartDynamiteWithSpace;                                        // true = Dynamite wird mit Space gezündet
@@ -17,7 +18,7 @@ typedef struct {
     uint32_t    uResX;                                                          // Auflösung X bzw. Fensterbreite
     uint32_t    uResY;                                                          // Auflösung Y bzw. Fensterhöhe
     uint8_t     uLevelgroupMd5Hash[16];                                         // zuletzt gewählte Levelgruppe als MD5 Hash
-    char        szPlayername[EMERALD_PLAYERNAME_LEN + 1];                       // letzter Spieler
+    char        szPlayername[MAX_PLAYERNAME_LEN + 1];                           // letzter Spieler
     uint32_t    uInputdevice;                                                   // 0 = kein Input device (Keyboard), 1 = Joystick, 2 = Gamecontroller
     uint32_t    uDeviceIndex;                                                   // Standard ist 0, d.h. das zuerst Gefundene
     uint32_t    uControllerDirections;                                          // 0 = Digital Pad, 1 = Left Axis, 2 = Right Axis

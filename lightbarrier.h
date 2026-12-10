@@ -1,10 +1,10 @@
 #ifndef LIGHTBARRIER_H_INCLUDED
 #define LIGHTBARRIER_H_INCLUDED
 
-#define EMERALD_BARRIER_COLOR_RED           0
-#define EMERALD_BARRIER_COLOR_GREEN         1
-#define EMERALD_BARRIER_COLOR_BLUE          2
-#define EMERALD_BARRIER_COLOR_YELLOW        3
+#define LIGHTBARRIER_COLOR_RED           0
+#define LIGHTBARRIER_COLOR_GREEN         1
+#define LIGHTBARRIER_COLOR_BLUE          2
+#define LIGHTBARRIER_COLOR_YELLOW        3
 
 void CleanLightBarriers(void);
 void ControlLightBarriers(void);

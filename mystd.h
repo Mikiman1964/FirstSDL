@@ -9,6 +9,9 @@
 
 #define SAFE_FREE(x) { if (x != NULL) { free(x); x = NULL; } }
 
+#define MAX_FILENAME_LEN                        255                             // Maximale Filenamenlänge ist bei den meisten Dateisystemen 255
+#define MAX_FILES_IN_FILELIST                   1000                            // Maximale Anzahl, die in eine File-Liste passen
+#define MAX_PLAYERNAME_LEN                      29                              // Maximale Spielernamenlänge
 
 typedef struct {
     uint32_t x;
@@ -25,31 +28,58 @@ typedef struct {
 } DYNSTRING;
 
 
+
+typedef struct {
+    char szFilename[MAX_FILENAME_LEN + 1];          // "Echter" Filename (zum Laden der Datei)
+    char szShowFilename[MAX_FILENAME_LEN + 1];      // Anzeigename, Zeichensatz unterstützt nicht alle Zeichen, d.h. in der Regel kürzer als "echter" Name
+    char szPlayername[MAX_PLAYERNAME_LEN + 1];      // Spieler, der Aufzeichnung gespielt hat
+    char szRecordingDate[11];                       // "2026-11-14"  10 Zeichen + \0
+    uint8_t uLevelType;                             // Leveltyp, z.B. IMPORT_LEVELTYPE_DC3
+    uint32_t uFileSize;                             // Größe in Bytes
+} FILEINFO;
+
+
+
+typedef struct {
+    FILEINFO FileInfo[MAX_FILES_IN_FILELIST];
+    uint32_t uFileCount;                            // Anzahl Dateien in der Liste
+    bool bNew;                                      // Eine Aktualisierung hat stattgefunden
+} FILELIST;
+
+
+
 // Dynamische Strings
 DYNSTRING *DynStringInit(void);
 int32_t DynStringAdd(DYNSTRING *DynString, char *pszString);
 int32_t DynStringFree(DYNSTRING *DynString);
 
+// Funktionen für Zufall
 // https://stackoverflow.com/questions/22115241/how-to-generate-random-numbers-between-1-and-1-in-c
 // von SteveL
-float randf(float low,float high);
+void ShowXorShift(void);
+void InitXorShift(void);
+void LoadXorShift(XORSHIFT *pXorShift);
+void SaveXorShift(XORSHIFT *pXorShift);
+uint32_t xorshift128(void); // https://de.wikipedia.org/wiki/Xorshift
+int32_t randn(int32_t low, int32_t high);
+float randf(float low, float high);
+float myrandom(void);
+//
 void GetMd5String(uint8_t *puMd5Hash, char *pszMd5String);
 char *GetMd5String2(uint8_t *puMd5Hash);
-void GetMd5HashFromString(char *pszMd5String,uint8_t *puMd5Hash);
+void GetMd5HashFromString(char *pszMd5String, uint8_t *puMd5Hash);
 void GetActualTimestamp(char *pszTimestamp);
-int32_t randn(int32_t low,int32_t high);
-void InitXorShift(void);
 uint32_t GetRainbowColors(uint16_t uWert);
-uint32_t xorshift128(void); // https://de.wikipedia.org/wiki/Xorshift
 void DumpMem(uint8_t *pcMem, int32_t nLen);
-uint8_t *ReadFile(const char *pszFilename,uint32_t *puLen);
-int32_t WriteFile(const char *pszFilename,uint8_t *pcData, uint32_t uLen,bool bAppend);
+uint8_t *ReadFile(const char *pszFilename, uint32_t *puLen);
+int32_t WriteFile(const char *pszFilename, uint8_t *pcData, uint32_t uLen, bool bAppend);
 int32_t CheckAndCreateDir(char *pszDirectoryName);
+int32_t GetFileList(char *pszDirectoryName, FILELIST *pFileList);
 uint16_t Get16BitValueBigEndian(uint8_t *pMemory);
 uint8_t *BinToBase64(uint8_t *pcBinary, uint32_t uBinaryLen, uint32_t *puBase64Len, bool bNewLine);
 int32_t GetLineFeedCount(char *pszText);
 int32_t GetLineLen(char *pszText, int32_t nCursorPos);
-float myrandom(void);
+
 char* get_file_extension(char *filename);
 void* memsearch(const void* haystack, size_t haystack_len, const void* needle, size_t needle_len);
 /*

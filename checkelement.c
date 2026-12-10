@@ -17,40 +17,40 @@ bool IsElementAlive(uint16_t uElement) {
     bool bAlive;
 
     switch (uElement) {
-        case (EMERALD_MOLE_UP):
-        case (EMERALD_MOLE_RIGHT):
-        case (EMERALD_MOLE_DOWN):
-        case (EMERALD_MOLE_LEFT):
-        case (EMERALD_MINE_UP):
-        case (EMERALD_MINE_RIGHT):
-        case (EMERALD_MINE_DOWN):
-        case (EMERALD_MINE_LEFT):
-        case (EMERALD_BEETLE_UP):
-        case (EMERALD_BEETLE_RIGHT):
-        case (EMERALD_BEETLE_DOWN):
-        case (EMERALD_BEETLE_LEFT):
-        case (EMERALD_ALIEN):
-        case (EMERALD_YAM):
-        case (EMERALD_GREEN_DROP):
-        case (EMERALD_GREEN_CHEESE):
-        case (EMERALD_YELLOW_DROP):
-        case (EMERALD_YELLOW_CHEESE):
-        case (EMERALD_SLIME):
-        case (EMERALD_GRASS):
-        case (EMERALD_STEEL_GROW_LEFT):
-        case (EMERALD_STEEL_GROW_RIGHT):
-        case (EMERALD_STEEL_GROW_UP):
-        case (EMERALD_STEEL_GROW_DOWN):
-        case (EMERALD_STEEL_GROW_LEFT_RIGHT):
-        case (EMERALD_STEEL_GROW_UP_DOWN):
-        case (EMERALD_STEEL_GROW_ALL):
-        case (EMERALD_WALL_GROW_LEFT):
-        case (EMERALD_WALL_GROW_RIGHT):
-        case (EMERALD_WALL_GROW_UP):
-        case (EMERALD_WALL_GROW_DOWN):
-        case (EMERALD_WALL_GROW_LEFT_RIGHT):
-        case (EMERALD_WALL_GROW_UP_DOWN):
-        case (EMERALD_WALL_GROW_ALL):
+        case (ELEMENT_MOLE_UP):
+        case (ELEMENT_MOLE_RIGHT):
+        case (ELEMENT_MOLE_DOWN):
+        case (ELEMENT_MOLE_LEFT):
+        case (ELEMENT_MINE_UP):
+        case (ELEMENT_MINE_RIGHT):
+        case (ELEMENT_MINE_DOWN):
+        case (ELEMENT_MINE_LEFT):
+        case (ELEMENT_BEETLE_UP):
+        case (ELEMENT_BEETLE_RIGHT):
+        case (ELEMENT_BEETLE_DOWN):
+        case (ELEMENT_BEETLE_LEFT):
+        case (ELEMENT_ALIEN):
+        case (ELEMENT_YAM):
+        case (ELEMENT_GREEN_DROP):
+        case (ELEMENT_GREEN_CHEESE):
+        case (ELEMENT_YELLOW_DROP):
+        case (ELEMENT_YELLOW_CHEESE):
+        case (ELEMENT_SLIME):
+        case (ELEMENT_GRASS):
+        case (ELEMENT_STEEL_GROW_LEFT):
+        case (ELEMENT_STEEL_GROW_RIGHT):
+        case (ELEMENT_STEEL_GROW_UP):
+        case (ELEMENT_STEEL_GROW_DOWN):
+        case (ELEMENT_STEEL_GROW_LEFT_RIGHT):
+        case (ELEMENT_STEEL_GROW_UP_DOWN):
+        case (ELEMENT_STEEL_GROW_ALL):
+        case (ELEMENT_WALL_GROW_LEFT):
+        case (ELEMENT_WALL_GROW_RIGHT):
+        case (ELEMENT_WALL_GROW_UP):
+        case (ELEMENT_WALL_GROW_DOWN):
+        case (ELEMENT_WALL_GROW_LEFT_RIGHT):
+        case (ELEMENT_WALL_GROW_UP_DOWN):
+        case (ELEMENT_WALL_GROW_ALL):
             bAlive = true;
             break;
         default:
@@ -73,141 +73,141 @@ Seiteneffekte: -
 ------------------------------------------------------------------------------*/
 bool IsSteel(uint16_t uElement) {
     switch (uElement) {
-        case (EMERALD_STEEL):
-        case (EMERALD_STEEL_ROUND_PIKE):
-        case (EMERALD_STEEL_ROUND):
-        case (EMERALD_STEEL_WARNING):
-        case (EMERALD_STEEL_BIOHAZARD):
-        case (EMERALD_STEEL_DEADEND):
-        case (EMERALD_STEEL_STOP):
-        case (EMERALD_STEEL_PARKING):
-        case (EMERALD_STEEL_FORBIDDEN):
-        case (EMERALD_STEEL_EXIT):
-        case (EMERALD_STEEL_RADIOACTIVE):
-        case (EMERALD_STEEL_EXPLOSION):
-        case (EMERALD_STEEL_ACID):
-        case (EMERALD_STEEL_NOT_ROUND):
-        case (EMERALD_STEEL_STRIPE_LEFT_TOP):
-        case (EMERALD_STEEL_STRIPE_TOP):
-        case (EMERALD_STEEL_STRIPE_RIGHT_TOP):
-        case (EMERALD_STEEL_STRIPE_LEFT):
-        case (EMERALD_STEEL_STRIPE_RIGHT):
-        case (EMERALD_STEEL_STRIPE_LEFT_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_RIGHT_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_CORNER_LEFT_TOP):
-        case (EMERALD_STEEL_STRIPE_CORNER_RIGHT_TOP):
-        case (EMERALD_STEEL_STRIPE_CORNER_LEFT_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_CORNER_RIGHT_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_TOP_BOTTOM):
-        case (EMERALD_STEEL_STRIPE_LEFT_RIGHT):
-        case (EMERALD_STEEL_HEART):
-        case (EMERALD_STEEL_PLAYERHEAD):
-        case (EMERALD_STEEL_PLAYERHEAD_2):
-        case (EMERALD_STEEL_NO_ENTRY):
-        case (EMERALD_STEEL_GIVE_WAY):
-        case (EMERALD_STEEL_YING):
-        case (EMERALD_STEEL_WHEELCHAIR):
-        case (EMERALD_STEEL_ARROW_DOWN):
-        case (EMERALD_STEEL_ARROW_UP):
-        case (EMERALD_STEEL_ARROW_LEFT):
-        case (EMERALD_STEEL_ARROW_RIGHT):
-        case (EMERALD_STEEL_INVISIBLE):
-        case (EMERALD_DOOR_END_NOT_READY_STEEL):
-        case (EMERALD_DOOR_END_READY_STEEL):
-        case (EMERALD_STEEL_TRASHCAN):
-        case (EMERALD_STEEL_JOYSTICK):
-        case (EMERALD_STEEL_EDIT_LEVEL):
-        case (EMERALD_STEEL_MOVE_LEVEL):
-        case (EMERALD_STEEL_COPY_LEVEL):
-        case (EMERALD_STEEL_CLIPBOARD_LEVEL):
-        case (EMERALD_STEEL_LEVEL_IMPORT):
-        case (EMERALD_STEEL_ADD_LEVELGROUP):
-        case (EMERALD_REPLICATOR_RED_TOP_LEFT):
-        case (EMERALD_REPLICATOR_RED_TOP_MID):
-        case (EMERALD_REPLICATOR_RED_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_RED_SWITCH):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_MID):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_SWITCH):
-        case (EMERALD_MAGIC_WALL_SWITCH):
-        case (EMERALD_MAGIC_WALL_STEEL):
-        case (EMERALD_LIGHT_SWITCH):
-        case (EMERALD_REPLICATOR_GREEN_TOP_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_TOP_MID):
-        case (EMERALD_REPLICATOR_GREEN_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_SWITCH):
-        case (EMERALD_REPLICATOR_BLUE_TOP_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_TOP_MID):
-        case (EMERALD_REPLICATOR_BLUE_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_SWITCH):
-        case (EMERALD_LIGHTBARRIER_RED_UP):
-        case (EMERALD_LIGHTBARRIER_RED_DOWN):
-        case (EMERALD_LIGHTBARRIER_RED_LEFT):
-        case (EMERALD_LIGHTBARRIER_RED_RIGHT):
-        case (EMERALD_LIGHTBARRIER_GREEN_UP):
-        case (EMERALD_LIGHTBARRIER_GREEN_DOWN):
-        case (EMERALD_LIGHTBARRIER_GREEN_LEFT):
-        case (EMERALD_LIGHTBARRIER_GREEN_RIGHT):
-        case (EMERALD_LIGHTBARRIER_BLUE_UP):
-        case (EMERALD_LIGHTBARRIER_BLUE_DOWN):
-        case (EMERALD_LIGHTBARRIER_BLUE_LEFT):
-        case (EMERALD_LIGHTBARRIER_BLUE_RIGHT):
-        case (EMERALD_LIGHTBARRIER_YELLOW_UP):
-        case (EMERALD_LIGHTBARRIER_YELLOW_DOWN):
-        case (EMERALD_LIGHTBARRIER_YELLOW_LEFT):
-        case (EMERALD_LIGHTBARRIER_YELLOW_RIGHT):
-        case (EMERALD_LIGHTBARRIER_RED_SWITCH):
-        case (EMERALD_LIGHTBARRIER_GREEN_SWITCH):
-        case (EMERALD_LIGHTBARRIER_BLUE_SWITCH):
-        case (EMERALD_LIGHTBARRIER_YELLOW_SWITCH):
-        case (EMERALD_ACIDPOOL_TOP_LEFT):
-        case (EMERALD_ACIDPOOL_TOP_RIGHT):
-        case (EMERALD_ACIDPOOL_BOTTOM_LEFT):
-        case (EMERALD_ACIDPOOL_BOTTOM_MID):
-        case (EMERALD_ACIDPOOL_BOTTOM_RIGHT):
-        case (EMERALD_WHEEL_TIMEDOOR):
-        case (EMERALD_SWITCH_SWITCHDOOR):
-        case (EMERALD_CONVEYORBELT_SWITCH_RED):
-        case (EMERALD_CONVEYORBELT_SWITCH_GREEN):
-        case (EMERALD_CONVEYORBELT_SWITCH_BLUE):
-        case (EMERALD_CONVEYORBELT_SWITCH_YELLOW):
-        case (EMERALD_SWITCH_REMOTEBOMB_UP):
-        case (EMERALD_SWITCH_REMOTEBOMB_DOWN):
-        case (EMERALD_SWITCH_REMOTEBOMB_LEFT):
-        case (EMERALD_SWITCH_REMOTEBOMB_RIGHT):
-        case (EMERALD_SWITCH_REMOTEBOMB_IGNITION):
-        case (EMERALD_STEEL_MODERN_LEFT_END):
-        case (EMERALD_STEEL_MODERN_LEFT_RIGHT):
-        case (EMERALD_STEEL_MODERN_RIGHT_END):
-        case (EMERALD_STEEL_MODERN_UP_END):
-        case (EMERALD_STEEL_MODERN_UP_DOWN):
-        case (EMERALD_STEEL_MODERN_DOWN_END):
-        case (EMERALD_STEEL_MODERN_MIDDLE):
-        case (EMERALD_FONT_BLUE_STEEL_DOUBLE_QUOTE):
-        case (EMERALD_FONT_GREEN_STEEL_DOUBLE_QUOTE):
-        case (EMERALD_FONT_BLUE_STEEL_SEMICOLON):
-        case (EMERALD_FONT_GREEN_STEEL_SEMICOLON):
-        case (EMERALD_STEEL_GROW_LEFT):
-        case (EMERALD_STEEL_GROW_RIGHT):
-        case (EMERALD_STEEL_GROW_UP):
-        case (EMERALD_STEEL_GROW_DOWN):
-        case (EMERALD_STEEL_GROW_LEFT_RIGHT):
-        case (EMERALD_STEEL_GROW_UP_DOWN):
-        case (EMERALD_STEEL_GROW_ALL):
+        case (ELEMENT_STEEL):
+        case (ELEMENT_STEEL_ROUND_PIKE):
+        case (ELEMENT_STEEL_ROUND):
+        case (ELEMENT_STEEL_WARNING):
+        case (ELEMENT_STEEL_BIOHAZARD):
+        case (ELEMENT_STEEL_DEADEND):
+        case (ELEMENT_STEEL_STOP):
+        case (ELEMENT_STEEL_PARKING):
+        case (ELEMENT_STEEL_FORBIDDEN):
+        case (ELEMENT_STEEL_EXIT):
+        case (ELEMENT_STEEL_RADIOACTIVE):
+        case (ELEMENT_STEEL_EXPLOSION):
+        case (ELEMENT_STEEL_ACID):
+        case (ELEMENT_STEEL_NOT_ROUND):
+        case (ELEMENT_STEEL_STRIPE_LEFT_TOP):
+        case (ELEMENT_STEEL_STRIPE_TOP):
+        case (ELEMENT_STEEL_STRIPE_RIGHT_TOP):
+        case (ELEMENT_STEEL_STRIPE_LEFT):
+        case (ELEMENT_STEEL_STRIPE_RIGHT):
+        case (ELEMENT_STEEL_STRIPE_LEFT_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_RIGHT_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_CORNER_LEFT_TOP):
+        case (ELEMENT_STEEL_STRIPE_CORNER_RIGHT_TOP):
+        case (ELEMENT_STEEL_STRIPE_CORNER_LEFT_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_CORNER_RIGHT_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_TOP_BOTTOM):
+        case (ELEMENT_STEEL_STRIPE_LEFT_RIGHT):
+        case (ELEMENT_STEEL_HEART):
+        case (ELEMENT_STEEL_PLAYERHEAD):
+        case (ELEMENT_STEEL_PLAYERHEAD_2):
+        case (ELEMENT_STEEL_NO_ENTRY):
+        case (ELEMENT_STEEL_GIVE_WAY):
+        case (ELEMENT_STEEL_YING):
+        case (ELEMENT_STEEL_WHEELCHAIR):
+        case (ELEMENT_STEEL_ARROW_DOWN):
+        case (ELEMENT_STEEL_ARROW_UP):
+        case (ELEMENT_STEEL_ARROW_LEFT):
+        case (ELEMENT_STEEL_ARROW_RIGHT):
+        case (ELEMENT_STEEL_INVISIBLE):
+        case (ELEMENT_DOOR_END_NOT_READY_STEEL):
+        case (ELEMENT_DOOR_END_READY_STEEL):
+        case (ELEMENT_STEEL_TRASHCAN):
+        case (ELEMENT_STEEL_JOYSTICK):
+        case (ELEMENT_STEEL_EDIT_LEVEL):
+        case (ELEMENT_STEEL_MOVE_LEVEL):
+        case (ELEMENT_STEEL_COPY_LEVEL):
+        case (ELEMENT_STEEL_CLIPBOARD_LEVEL):
+        case (ELEMENT_STEEL_LEVEL_IMPORT):
+        case (ELEMENT_STEEL_ADD_LEVELGROUP):
+        case (ELEMENT_REPLICATOR_RED_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_RED_TOP_MID):
+        case (ELEMENT_REPLICATOR_RED_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_SWITCH):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_MID):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_SWITCH):
+        case (ELEMENT_MAGIC_WALL_SWITCH):
+        case (ELEMENT_MAGIC_WALL_STEEL):
+        case (ELEMENT_LIGHT_SWITCH):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_MID):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_SWITCH):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_MID):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_SWITCH):
+        case (ELEMENT_LIGHTBARRIER_RED_UP):
+        case (ELEMENT_LIGHTBARRIER_RED_DOWN):
+        case (ELEMENT_LIGHTBARRIER_RED_LEFT):
+        case (ELEMENT_LIGHTBARRIER_RED_RIGHT):
+        case (ELEMENT_LIGHTBARRIER_GREEN_UP):
+        case (ELEMENT_LIGHTBARRIER_GREEN_DOWN):
+        case (ELEMENT_LIGHTBARRIER_GREEN_LEFT):
+        case (ELEMENT_LIGHTBARRIER_GREEN_RIGHT):
+        case (ELEMENT_LIGHTBARRIER_BLUE_UP):
+        case (ELEMENT_LIGHTBARRIER_BLUE_DOWN):
+        case (ELEMENT_LIGHTBARRIER_BLUE_LEFT):
+        case (ELEMENT_LIGHTBARRIER_BLUE_RIGHT):
+        case (ELEMENT_LIGHTBARRIER_YELLOW_UP):
+        case (ELEMENT_LIGHTBARRIER_YELLOW_DOWN):
+        case (ELEMENT_LIGHTBARRIER_YELLOW_LEFT):
+        case (ELEMENT_LIGHTBARRIER_YELLOW_RIGHT):
+        case (ELEMENT_LIGHTBARRIER_RED_SWITCH):
+        case (ELEMENT_LIGHTBARRIER_GREEN_SWITCH):
+        case (ELEMENT_LIGHTBARRIER_BLUE_SWITCH):
+        case (ELEMENT_LIGHTBARRIER_YELLOW_SWITCH):
+        case (ELEMENT_ACIDPOOL_TOP_LEFT):
+        case (ELEMENT_ACIDPOOL_TOP_RIGHT):
+        case (ELEMENT_ACIDPOOL_BOTTOM_LEFT):
+        case (ELEMENT_ACIDPOOL_BOTTOM_MID):
+        case (ELEMENT_ACIDPOOL_BOTTOM_RIGHT):
+        case (ELEMENT_WHEEL_TIMEDOOR):
+        case (ELEMENT_SWITCH_SWITCHDOOR):
+        case (ELEMENT_CONVEYORBELT_SWITCH_RED):
+        case (ELEMENT_CONVEYORBELT_SWITCH_GREEN):
+        case (ELEMENT_CONVEYORBELT_SWITCH_BLUE):
+        case (ELEMENT_CONVEYORBELT_SWITCH_YELLOW):
+        case (ELEMENT_SWITCH_REMOTEBOMB_UP):
+        case (ELEMENT_SWITCH_REMOTEBOMB_DOWN):
+        case (ELEMENT_SWITCH_REMOTEBOMB_LEFT):
+        case (ELEMENT_SWITCH_REMOTEBOMB_RIGHT):
+        case (ELEMENT_SWITCH_REMOTEBOMB_IGNITION):
+        case (ELEMENT_STEEL_MODERN_LEFT_END):
+        case (ELEMENT_STEEL_MODERN_LEFT_RIGHT):
+        case (ELEMENT_STEEL_MODERN_RIGHT_END):
+        case (ELEMENT_STEEL_MODERN_UP_END):
+        case (ELEMENT_STEEL_MODERN_UP_DOWN):
+        case (ELEMENT_STEEL_MODERN_DOWN_END):
+        case (ELEMENT_STEEL_MODERN_MIDDLE):
+        case (ELEMENT_FONT_BLUE_STEEL_DOUBLE_QUOTE):
+        case (ELEMENT_FONT_GREEN_STEEL_DOUBLE_QUOTE):
+        case (ELEMENT_FONT_BLUE_STEEL_SEMICOLON):
+        case (ELEMENT_FONT_GREEN_STEEL_SEMICOLON):
+        case (ELEMENT_STEEL_GROW_LEFT):
+        case (ELEMENT_STEEL_GROW_RIGHT):
+        case (ELEMENT_STEEL_GROW_UP):
+        case (ELEMENT_STEEL_GROW_DOWN):
+        case (ELEMENT_STEEL_GROW_LEFT_RIGHT):
+        case (ELEMENT_STEEL_GROW_UP_DOWN):
+        case (ELEMENT_STEEL_GROW_ALL):
             return true;
         default:
-            if (((uElement >= EMERALD_FONT_GREEN_STEEL_EXCLAMATION) && (uElement <= EMERALD_FONT_GREEN_STEEL_UE)) ||
-                ((uElement >= EMERALD_FONT_BLUE_STEEL_EXCLAMATION) && (uElement <= EMERALD_FONT_BLUE_STEEL_UE))) {
+            if (((uElement >= ELEMENT_FONT_GREEN_STEEL_EXCLAMATION) && (uElement <= ELEMENT_FONT_GREEN_STEEL_UE)) ||
+                ((uElement >= ELEMENT_FONT_BLUE_STEEL_EXCLAMATION) && (uElement <= ELEMENT_FONT_BLUE_STEEL_UE))) {
                 return true;
             } else {
                 return false;
@@ -230,17 +230,17 @@ bool IsPipeElement(uint16_t uElement) {
     bool bIsPipe;
 
     switch (uElement) {
-        case (EMERALD_PIPE_UP_DOWN):
-        case (EMERALD_PIPE_LEFT_RIGHT):
-        case (EMERALD_PIPE_LEFT_UP):
-        case (EMERALD_PIPE_LEFT_DOWN):
-        case (EMERALD_PIPE_RIGHT_UP):
-        case (EMERALD_PIPE_RIGHT_DOWN):
-        case (EMERALD_PIPE_LEFT_UP_DOWN):
-        case (EMERALD_PIPE_RIGHT_UP_DOWN):
-        case (EMERALD_PIPE_LEFT_RIGHT_UP):
-        case (EMERALD_PIPE_LEFT_RIGHT_DOWN):
-        case (EMERALD_PIPE_LEFT_RIGHT_UP_DOWN):
+        case (ELEMENT_PIPE_UP_DOWN):
+        case (ELEMENT_PIPE_LEFT_RIGHT):
+        case (ELEMENT_PIPE_LEFT_UP):
+        case (ELEMENT_PIPE_LEFT_DOWN):
+        case (ELEMENT_PIPE_RIGHT_UP):
+        case (ELEMENT_PIPE_RIGHT_DOWN):
+        case (ELEMENT_PIPE_LEFT_UP_DOWN):
+        case (ELEMENT_PIPE_RIGHT_UP_DOWN):
+        case (ELEMENT_PIPE_LEFT_RIGHT_UP):
+        case (ELEMENT_PIPE_LEFT_RIGHT_DOWN):
+        case (ELEMENT_PIPE_LEFT_RIGHT_UP_DOWN):
             bIsPipe = true;
             break;
         default:
@@ -286,19 +286,19 @@ bool IsConveyorbeltElement(uint16_t uElement, uint8_t *puColor) {
     uint8_t uColor;
 
     switch (uElement) {
-        case (EMERALD_CONVEYORBELT_RED):
+        case (ELEMENT_CONVEYORBELT_RED):
             bIsConveyorbeltElement = true;
             uColor = COLOR_RED;
             break;
-        case (EMERALD_CONVEYORBELT_YELLOW):
+        case (ELEMENT_CONVEYORBELT_YELLOW):
             bIsConveyorbeltElement = true;
             uColor = COLOR_YELLOW;
             break;
-        case (EMERALD_CONVEYORBELT_GREEN):
+        case (ELEMENT_CONVEYORBELT_GREEN):
             bIsConveyorbeltElement = true;
             uColor = COLOR_GREEN;
             break;
-        case (EMERALD_CONVEYORBELT_BLUE):
+        case (ELEMENT_CONVEYORBELT_BLUE):
             bIsConveyorbeltElement = true;
             uColor = COLOR_BLUE;
             break;
@@ -334,35 +334,35 @@ bool IsReplicatorElement(uint16_t uElement, uint8_t *puColor) {
     uint8_t uColor;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_RED_TOP_LEFT):
-        case (EMERALD_REPLICATOR_RED_TOP_MID):
-        case (EMERALD_REPLICATOR_RED_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_RED_TOP_MID):
+        case (ELEMENT_REPLICATOR_RED_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT):
             bIsReplicatorElement = true;
             uColor = COLOR_RED;
             break;
-        case (EMERALD_REPLICATOR_YELLOW_TOP_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_MID):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_MID):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT):
             bIsReplicatorElement = true;
             uColor = COLOR_YELLOW;
             break;
-        case (EMERALD_REPLICATOR_GREEN_TOP_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_TOP_MID):
-        case (EMERALD_REPLICATOR_GREEN_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_MID):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT):
             bIsReplicatorElement = true;
             uColor = COLOR_GREEN;
             break;
-        case (EMERALD_REPLICATOR_BLUE_TOP_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_TOP_MID):
-        case (EMERALD_REPLICATOR_BLUE_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_MID):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT):
             bIsReplicatorElement = true;
             uColor = COLOR_BLUE;
             break;
@@ -398,34 +398,34 @@ uint32_t GetReplicatorPosition(uint16_t uElement) {
     uint32_t uReplicatorPosition;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_RED_TOP_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_TOP_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_RED_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_LEFT):
             uReplicatorPosition = REPLICATOR_TOP_LEFT;
             break;
-        case (EMERALD_REPLICATOR_RED_TOP_MID):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_MID):
-        case (EMERALD_REPLICATOR_GREEN_TOP_MID):
-        case (EMERALD_REPLICATOR_BLUE_TOP_MID):
+        case (ELEMENT_REPLICATOR_RED_TOP_MID):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_MID):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_MID):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_MID):
             uReplicatorPosition = REPLICATOR_TOP_MID;
             break;
-        case (EMERALD_REPLICATOR_RED_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_RIGHT):
             uReplicatorPosition = REPLICATOR_TOP_RIGHT;
             break;
-        case (EMERALD_REPLICATOR_RED_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT):
             uReplicatorPosition = REPLICATOR_BOTTOM_LEFT;
             break;
-        case (EMERALD_REPLICATOR_RED_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT):
             uReplicatorPosition = REPLICATOR_BOTTOM_RIGHT;
             break;
         default:
@@ -450,11 +450,11 @@ bool IsReplicatorElementRed(uint16_t uElement) {
     bool bIsReplikatorElementRed;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_RED_TOP_LEFT):
-        case (EMERALD_REPLICATOR_RED_TOP_MID):
-        case (EMERALD_REPLICATOR_RED_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_RED_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_RED_TOP_MID):
+        case (ELEMENT_REPLICATOR_RED_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_RED_BOTTOM_RIGHT):
             bIsReplikatorElementRed = true;
             break;
         default:
@@ -479,11 +479,11 @@ bool IsReplicatorElementYellow(uint16_t uElement) {
     bool bIsReplikatorElementYellow;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_YELLOW_TOP_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_MID):
-        case (EMERALD_REPLICATOR_YELLOW_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_YELLOW_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_MID):
+        case (ELEMENT_REPLICATOR_YELLOW_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_YELLOW_BOTTOM_RIGHT):
             bIsReplikatorElementYellow = true;
             break;
         default:
@@ -508,11 +508,11 @@ bool IsReplicatorElementGreen(uint16_t uElement) {
     bool bIsReplikatorElementGreen;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_GREEN_TOP_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_TOP_MID):
-        case (EMERALD_REPLICATOR_GREEN_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_GREEN_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_MID):
+        case (ELEMENT_REPLICATOR_GREEN_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_GREEN_BOTTOM_RIGHT):
             bIsReplikatorElementGreen = true;
             break;
         default:
@@ -537,11 +537,11 @@ bool IsReplicatorElementBlue(uint16_t uElement) {
     bool bIsReplikatorElementBlue;
 
     switch (uElement) {
-        case (EMERALD_REPLICATOR_BLUE_TOP_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_TOP_MID):
-        case (EMERALD_REPLICATOR_BLUE_TOP_RIGHT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_LEFT):
-        case (EMERALD_REPLICATOR_BLUE_BOTTOM_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_MID):
+        case (ELEMENT_REPLICATOR_BLUE_TOP_RIGHT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_LEFT):
+        case (ELEMENT_REPLICATOR_BLUE_BOTTOM_RIGHT):
             bIsReplikatorElementBlue = true;
             break;
         default:
@@ -566,12 +566,12 @@ bool IsAcidPoolElement(uint16_t uElement) {
     bool bIsAcidPoolElement;
 
     switch (uElement) {
-        case (EMERALD_ACIDPOOL_TOP_LEFT):
-        case (EMERALD_ACIDPOOL_TOP_MID):
-        case (EMERALD_ACIDPOOL_TOP_RIGHT):
-        case (EMERALD_ACIDPOOL_BOTTOM_LEFT):
-        case (EMERALD_ACIDPOOL_BOTTOM_MID):
-        case (EMERALD_ACIDPOOL_BOTTOM_RIGHT):
+        case (ELEMENT_ACIDPOOL_TOP_LEFT):
+        case (ELEMENT_ACIDPOOL_TOP_MID):
+        case (ELEMENT_ACIDPOOL_TOP_RIGHT):
+        case (ELEMENT_ACIDPOOL_BOTTOM_LEFT):
+        case (ELEMENT_ACIDPOOL_BOTTOM_MID):
+        case (ELEMENT_ACIDPOOL_BOTTOM_RIGHT):
             bIsAcidPoolElement = true;
             break;
         default:
@@ -593,11 +593,11 @@ Rückgabewert:  -
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
 bool IsContactMineExplode(uint16_t uElement) {
-    return ( (uElement == EMERALD_ALIEN) || (uElement == EMERALD_YAM) ||
-             (uElement == EMERALD_MINE_UP) || (uElement == EMERALD_MINE_RIGHT) || (uElement == EMERALD_MINE_DOWN) || (uElement == EMERALD_MINE_LEFT) ||
-             (uElement == EMERALD_MOLE_UP) || (uElement == EMERALD_MOLE_RIGHT) || (uElement == EMERALD_MOLE_DOWN) || (uElement == EMERALD_MOLE_LEFT) ||
-             (uElement == EMERALD_BEETLE_UP) || (uElement == EMERALD_BEETLE_RIGHT) || (uElement == EMERALD_BEETLE_DOWN) || (uElement == EMERALD_BEETLE_LEFT) ||
-             (uElement == EMERALD_GREEN_CHEESE) ||
-             (uElement == EMERALD_SLIME)
+    return ( (uElement == ELEMENT_ALIEN) || (uElement == ELEMENT_YAM) ||
+             (uElement == ELEMENT_MINE_UP) || (uElement == ELEMENT_MINE_RIGHT) || (uElement == ELEMENT_MINE_DOWN) || (uElement == ELEMENT_MINE_LEFT) ||
+             (uElement == ELEMENT_MOLE_UP) || (uElement == ELEMENT_MOLE_RIGHT) || (uElement == ELEMENT_MOLE_DOWN) || (uElement == ELEMENT_MOLE_LEFT) ||
+             (uElement == ELEMENT_BEETLE_UP) || (uElement == ELEMENT_BEETLE_RIGHT) || (uElement == ELEMENT_BEETLE_DOWN) || (uElement == ELEMENT_BEETLE_LEFT) ||
+             (uElement == ELEMENT_GREEN_CHEESE) ||
+             (uElement == ELEMENT_SLIME)
              );
 }

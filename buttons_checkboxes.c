@@ -355,7 +355,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: Buttons[].x
 ------------------------------------------------------------------------------*/
-int32_t CreateButton(char *pszLabel, char *pszText,uint32_t uXpos, int32_t uYpos, bool bActive, bool bWaitRelease) {
+int32_t CreateButton(char *pszLabel, char *pszText, uint32_t uXpos, int32_t uYpos, bool bActive, bool bWaitRelease) {
     int32_t nErrorCode;
     int32_t nButtonIndex;
 
@@ -384,15 +384,8 @@ int32_t CreateButton(char *pszLabel, char *pszText,uint32_t uXpos, int32_t uYpos
                         SAFE_FREE(Buttons[nButtonIndex].pszLabel);
                         SAFE_FREE(Buttons[nButtonIndex].pszText);
                     }
-                } else {
-                    SDL_Log("%s: no more free buttons available",__FUNCTION__);
                 }
-            } else {
-                SDL_Log("%s: button label %s already exist",__FUNCTION__,pszLabel);
-
             }
-        } else {
-            SDL_Log("%s: button text has invalid len %d, maxlen = %d chars",__FUNCTION__,(int32_t)strlen(pszText),MAX_BUTTONTEXT_LEN);
         }
     } else {
         SDL_Log("%s: bad  pointer",__FUNCTION__);
@@ -429,9 +422,6 @@ int32_t SetButtonActivity(char *pszLabel, bool bActive) {
             I++;
         } while ((I < MAX_BUTTONS) && (nErrorCode == -1));
     }
-    if (nErrorCode != 0) {
-        SDL_Log("%s: button not found",__FUNCTION__);
-    }
     return nErrorCode;
 }
 
@@ -465,9 +455,6 @@ int32_t SetButtonPosition(char *pszLabel, uint32_t uXpos, uint32_t uYpos) {
             }
             I++;
         } while ((I < MAX_BUTTONS) && (nErrorCode == -1));
-    }
-    if (nErrorCode != 0) {
-        SDL_Log("%s: button not found",__FUNCTION__);
     }
     return nErrorCode;
 }
@@ -646,9 +633,6 @@ bool IsButtonPressed(char *pszLabel) {
             }
             I++;
         } while ((I < MAX_BUTTONS) && (nErrorCode == -1));
-    }
-    if (nErrorCode != 0) {
-        SDL_Log("%s: button not found",__FUNCTION__);
     }
     return bPressed;
 }

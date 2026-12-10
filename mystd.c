@@ -1,19 +1,23 @@
 #include <errno.h>
 #include <dirent.h>
+#include <ctype.h>
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#include "levelconverter.h"
 #include "mystd.h"
+#include "replay.h"
 
 XORSHIFT XorShift;
+
 
 /*----------------------------------------------------------------------------
 Name:           InitXorShift
 ------------------------------------------------------------------------------
-Beschreibung: Initialisiert den XORSHIFT-Zufallszahlengenerator.
+Beschreibung: Initialisiert den XORSHIFT-Zufallszahlen-Generator.
               https://de.wikipedia.org/wiki/Xorshift
 Parameter
       Eingang: -
@@ -37,6 +41,126 @@ void InitXorShift(void) {
         xorshift128();
         I--;
     }
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           LoadXorShift
+------------------------------------------------------------------------------
+Beschreibung: Lädt einen vorher gespeicherten Zustand in den Zufallszahlen-Generator.
+              Funktion wird im Zusammenhang mit der Aufzeichnungsfunktion verwendet.
+
+Parameter
+      Eingang: pXorShift, XORSHIFT *, Zeiger auf eine vorher gespeicherte XorShift-Struktur,
+                                      die in den Zufallszahlen-Generator geladen wird.
+      Ausgang: -
+Rückgabewert:  -
+Seiteneffekte: XorShift.x
+------------------------------------------------------------------------------*/
+void LoadXorShift(XORSHIFT *pXorShift) {
+    if (pXorShift != NULL) {
+        XorShift.w = pXorShift->w;
+        XorShift.x = pXorShift->x;
+        XorShift.y = pXorShift->y;
+        XorShift.z = pXorShift->z;
+    }
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           SaveXorShift
+------------------------------------------------------------------------------
+Beschreibung: Speichert den aktuellen Zustand des Zufallszahlen-Generators in die
+              Struktur, auf die der angegebene Pointer zeigt.
+              Funktion wird im Zusammenhang mit der Aufzeichnungsfunktion verwendet.
+Parameter
+      Eingang: -
+      Ausgang: pXorShift, XORSHIFT *, Zeiger auf XorShift-Struktur, in die
+                          der aktuelle Zustand gespeichert wird.
+Rückgabewert:  -
+Seiteneffekte: XorShift.x
+------------------------------------------------------------------------------*/
+void SaveXorShift(XORSHIFT *pXorShift) {
+    if (pXorShift != NULL) {
+        pXorShift->w = XorShift.w;
+        pXorShift->x = XorShift.x;
+        pXorShift->y = XorShift.y;
+        pXorShift->z = XorShift.z;
+    }
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           xorshift128
+------------------------------------------------------------------------------
+Beschreibung: Erzeugt eine Zufallszahl nach dem XORSHIFT-Verfahren.
+              https://de.wikipedia.org/wiki/Xorshift
+Parameter
+      Eingang: -
+      Ausgang: -
+Rückgabewert:  uint32_t, Zufallszahl zwischen 0 und 0xFFFFFFFF
+Seiteneffekte: XorShift.x
+------------------------------------------------------------------------------*/
+uint32_t xorshift128(void) {
+  uint32_t t = XorShift.x ^ (XorShift.x << 11);
+  XorShift.x = XorShift.y;
+  XorShift.y = XorShift.z;
+  XorShift.z = XorShift.w;
+  XorShift.w ^= (XorShift.w >> 19) ^ t ^ (t >> 8);//https://de.wikipedia.org/wiki/Xorshift
+  return XorShift.w;
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           randn
+------------------------------------------------------------------------------
+Beschreibung: Erzeugt Integer-Zufallszahl zwischen low und high.
+              Vorsicht: Der Bereich sollte nicht um den Nullpunkt gelegt werden, da es ansonsten falsche Ergebnisse gibt.
+              Quelle: https://mixable.blog/java-zufallszahlen-in-einem-bestimmten-bereich-erstellen/
+Parameter
+      Eingang: low, int32_t, unterer Bereich für Zufallszahl (einschließlich low)
+      Ausgang: high, int32_t, oberer Bereich für Zufallszahl (einschließlich high)
+Rückgabewert:  int32_t, Zufallswert
+Seiteneffekte: -
+------------------------------------------------------------------------------*/
+int32_t randn(int32_t low, int32_t high) {
+    return (int32_t)((myrandom() * ((high - low) + 1)) + low);
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           randf
+------------------------------------------------------------------------------
+Beschreibung: Erzeugt float-Zufallszahl zwischen low und high.
+              Quelle: https://stackoverflow.com/questions/22115241/how-to-generate-random-numbers-between-1-and-1-in-c
+              von SteveL
+Parameter
+      Eingang: low, float, unterer Bereich für Zufallszahl (nicht einschließlich low)
+      Ausgang: high, float, oberer Bereich für Zufallszahl (nicht einschließlich high)
+Rückgabewert:  float, Zufallswert
+Seiteneffekte: -
+------------------------------------------------------------------------------*/
+float randf(float low, float high) {
+    return  myrandom() * fabs(low - high) + low;
+}
+
+
+/*----------------------------------------------------------------------------
+Name:           myrandom
+------------------------------------------------------------------------------
+Beschreibung: Erzeugt float-Zufallszahl zwischen 0 und < 1
+
+Parameter
+      Eingang: -
+      Ausgang: -
+Rückgabewert:  float, Zufallswert zwischen 0 und < 1
+Seiteneffekte: -
+------------------------------------------------------------------------------*/
+float myrandom(void) {
+    uint32_t uR;
+
+    uR = xorshift128();
+    return (float)uR / (float)0xFFFFFFFF;
 }
 
 
@@ -249,7 +373,7 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: -
 ------------------------------------------------------------------------------*/
-void GetMd5HashFromString(char *pszMd5String,uint8_t *puMd5Hash) {
+void GetMd5HashFromString(char *pszMd5String, uint8_t *puMd5Hash) {
     uint32_t I;
     char szHex[8];
 
@@ -296,83 +420,6 @@ void GetActualTimestamp(char *pszTimestamp) {
                 result->tm_sec
                 );
     }
-}
-
-
-/*----------------------------------------------------------------------------
-Name:           randn
-------------------------------------------------------------------------------
-Beschreibung: Erzeugt Integer-Zufallszahl zwischen low und high.
-              Vorsicht: Der Bereich sollte nicht um den Nullpunkt gelegt werden, da es ansonsten falsche Ergebnisse gibt.
-              Quelle: https://mixable.blog/java-zufallszahlen-in-einem-bestimmten-bereich-erstellen/
-Parameter
-      Eingang: low, int32_t, unterer Bereich für Zufallszahl (einschließlich low)
-      Ausgang: high, int32_t, oberer Bereich für Zufallszahl (einschließlich high)
-Rückgabewert:  int32_t, Zufallswert
-Seiteneffekte: -
-------------------------------------------------------------------------------*/
-int32_t randn(int32_t low, int32_t high) {
-    return (int32_t)((myrandom() * ((high - low) + 1)) + low);
-}
-
-
-/*----------------------------------------------------------------------------
-Name:           randf
-------------------------------------------------------------------------------
-Beschreibung: Erzeugt float-Zufallszahl zwischen low und high.
-              Quelle: https://stackoverflow.com/questions/22115241/how-to-generate-random-numbers-between-1-and-1-in-c
-              von SteveL
-              Ausführlicher Test am 23.6.2023 mit low = -1, high = +1
-              Vorsicht: Falls der Bereich um den Nullpunkt gelegt werden soll, muss dieser symetrisch (z.B. -2,+2) sein.
-
-Parameter
-      Eingang: low, float, unterer Bereich für Zufallszahl (nicht einschließlich low)
-      Ausgang: high, float, oberer Bereich für Zufallszahl (nicht einschließlich high)
-Rückgabewert:  float, Zufallswert
-Seiteneffekte: -
-------------------------------------------------------------------------------*/
-float randf(float low, float high) {
-    return  myrandom() * fabs(low - high) + low;
-}
-
-
-/*----------------------------------------------------------------------------
-Name:           myrandom
-------------------------------------------------------------------------------
-Beschreibung: Erzeugt float-Zufallszahl zwischen 0 und < 1
-
-Parameter
-      Eingang: -
-      Ausgang: -
-Rückgabewert:  float, Zufallswert zwischen 0 und < 1
-Seiteneffekte: -
-------------------------------------------------------------------------------*/
-float myrandom(void) {
-    uint32_t uR;
-
-    uR = xorshift128();
-    return (float)uR / (float)0xFFFFFFFF;
-}
-
-
-/*----------------------------------------------------------------------------
-Name:           xorshift128
-------------------------------------------------------------------------------
-Beschreibung: Erzeugt eine Zufallszahl nach dem XORSHIFT-Verfahren.
-              https://de.wikipedia.org/wiki/Xorshift
-Parameter
-      Eingang: -
-      Ausgang: -
-Rückgabewert:  uint32_t, Zufallszahl zwischen 0 und 0xFFFFFFFF
-Seiteneffekte: XorShift.x
-------------------------------------------------------------------------------*/
-uint32_t xorshift128(void) {
-  uint32_t t = XorShift.x ^ (XorShift.x << 11);
-  XorShift.x = XorShift.y;
-  XorShift.y = XorShift.z;
-  XorShift.z = XorShift.w;
-  XorShift.w ^= (XorShift.w >> 19) ^ t ^ (t >> 8);//https://de.wikipedia.org/wiki/Xorshift
-  return XorShift.w;
 }
 
 
@@ -447,7 +494,7 @@ Parameter
 Rückgabewert:  uint8_t *, NULL = Fehler, sonst Zeiger auf allozierten Speicher mit Daten.
 Seiteneffekte:
 ------------------------------------------------------------------------------*/
-uint8_t *ReadFile(const char *pszFilename,uint32_t *puLen) {
+uint8_t *ReadFile(const char *pszFilename, uint32_t *puLen) {
     uint8_t *pRet = NULL;
     FILE *Readfile = NULL;
     struct stat Fileinfo;
@@ -502,7 +549,7 @@ Parameter
 Rückgabewert:  int32_t, 0 = Alles OK, sonst Fehler
 Seiteneffekte:
 ------------------------------------------------------------------------------*/
-int32_t WriteFile(const char *pszFilename,uint8_t *pcData, uint32_t uLen,bool bAppend) {
+int32_t WriteFile(const char *pszFilename, uint8_t *pcData, uint32_t uLen, bool bAppend) {
     char szMode[8];
     int32_t nErrorCode;
     FILE *Writefile;
@@ -622,9 +669,125 @@ int32_t GetLineLen(char *pszText, int32_t nCursorPos) {
 
 
 /*----------------------------------------------------------------------------
+Name:           GetFileList
+------------------------------------------------------------------------------
+Beschreibung: Ermittelt eine Datei-Liste eines bestimmten Verzeichnisses.
+Parameter
+      Eingang: pszDirectoryName, char *, Zeiger auf Verzeichnisname
+      Ausgang: pLevelFileList, FILELIST *, Zeiger auf zu befüllende Fileliste
+Rückgabewert:  int32_t , 0 = OK, sonst Fehler
+Seiteneffekte: -
+------------------------------------------------------------------------------*/
+int32_t GetFileList(char *pszDirectoryName, FILELIST *pFileList) {
+    DIR *dir;
+    struct dirent *entry;
+    int32_t nErrorCode = -1;
+    uint32_t I;
+    uint32_t U;
+    uint32_t uFilenameLen;
+    char *pszFileExtension;
+    char szFileExtension[64];
+    struct stat Fileinfo;
+    char szFullfilename[MAX_FILENAME_LEN * 2];
+    uint8_t *pFiledata;
+    uint32_t uFileLen;
+
+    if ( (pszDirectoryName == NULL) || (pFileList == NULL) ) {
+        return nErrorCode;
+    }
+    pFileList->uFileCount = 0;
+    if ((dir = opendir(pszDirectoryName)) == NULL) {
+        printf("%s: can not open current directory, error: %s",__FUNCTION__,strerror(errno));
+        return nErrorCode;
+    } else {
+        nErrorCode = 0;
+        I = 0;
+        while (((entry = readdir(dir)) != NULL) && (I < MAX_FILES_IN_FILELIST)) {
+            uFilenameLen = strlen(entry->d_name);
+            // Fullfilename wird für Dateigröße und S_ISREG() benötigt -> stat()
+            strcpy(szFullfilename,pszDirectoryName);
+            strcat(szFullfilename,"/");
+            strcat(szFullfilename,entry->d_name);
+            if (stat(szFullfilename,&Fileinfo) == 0) {
+                if ( (Fileinfo.st_size > 0) && (uFilenameLen <= MAX_FILENAME_LEN) &&
+                     (strcmp(entry->d_name,IMPORT_LEVELAUTHOR_FILENAME) != 0) &&
+                     (S_ISREG(Fileinfo.st_mode)) ) {    // S_ISREG(): reguläre Datei, "." und ".." und Verzeichnisse sind keine regulären Dateien.
+                    memset(szFileExtension,0,sizeof(szFileExtension));
+                    pszFileExtension = get_file_extension(entry->d_name);
+                    if (pszFileExtension != NULL) {
+                        if (strlen(pszFileExtension) < sizeof(szFileExtension)) {
+                            strcpy(szFileExtension,pszFileExtension);
+                            for (U = 0; U < strlen(szFileExtension); U++) {
+                                szFileExtension[U] = toupper(szFileExtension[U]);
+                            }
+                        }
+                    }
+                    pFileList->FileInfo[I].uFileSize = Fileinfo.st_size; // Fileinfo.st_size kann aufgrund des Datentyps nie größer als 9-stellig werden
+                    if (strcasecmp(pszDirectoryName,IMPORT_DIRECTORYNAME) == 0) {
+                        if (strcasecmp(szFileExtension,"BMP")  == 0) {
+                            pFileList->FileInfo[I].uLevelType = IMPORT_LEVELTYPE_DC3;
+                        } else if ((Fileinfo.st_size == IMPORT_EMERALDMINE_KINGSOFT_LEVELSIZE) ||  (Fileinfo.st_size == IMPORT_EMERALDMINE_KINGSOFT2_LEVELSIZE)) {
+                            pFileList->FileInfo[I].uLevelType = IMPORT_LEVELTYPE_EMERALDMINE_KINGSOFT;
+                        } else if ((strcasecmp(szFileExtension,"RND")  == 0) || (strcasecmp(szFileExtension,"level") == 0)) {
+                            pFileList->FileInfo[I].uLevelType = IMPORT_LEVELTYPE_ROCKSNDIAMONDS;
+                        }
+                    } else if (strcasecmp(pszDirectoryName,REPLAY_DIRECTORYNAME) == 0) {
+                        pFiledata = ReadFile(szFullfilename,&uFileLen);
+                        if (pFiledata != NULL) {
+                            if (uFileLen > sizeof(REPLAY)) {
+                                if (memcmp(pFiledata,REPLAY_HEADER,sizeof(REPLAY_HEADER)) == 0) {
+                                    if (strlen((char*)pFiledata + 52) <= MAX_PLAYERNAME_LEN) {
+                                        strcpy(pFileList->FileInfo[I].szPlayername,(char*)pFiledata + 52);
+                                    }
+                                    memcpy(pFileList->FileInfo[I].szRecordingDate,pFiledata + 82,10);
+                                    pFileList->FileInfo[I].szRecordingDate[10] = 0;
+                                }
+                            }
+                            SAFE_FREE(pFiledata);
+                        }
+                    }
+                    // SDL_Log("%s: Filename: %s",__FUNCTION__,entry->d_name);
+                    strcpy(pFileList->FileInfo[I].szFilename,entry->d_name);
+                    strcpy(pFileList->FileInfo[I].szShowFilename,entry->d_name);
+                    // Der folgende Block funktioniert unter Linux nicht korrekt. Für die Umlaute werden dort 2 negative Bytes kodiert.
+                    for (U = 0; U < uFilenameLen; U++) {
+                        pFileList->FileInfo[I].szShowFilename[U] = toupper(entry->d_name[U]);
+                        // ä oder Ä
+                        if ((pFileList->FileInfo[I].szShowFilename[U] == -28) || (pFileList->FileInfo[I].szShowFilename[U] == -60)) {
+                            pFileList->FileInfo[I].szShowFilename[U] = 97;
+                        // ö oder Ö
+                        } else if ((pFileList->FileInfo[I].szShowFilename[U] == -10) || (pFileList->FileInfo[I].szShowFilename[U] == -42)) {
+                            pFileList->FileInfo[I].szShowFilename[U] = 98;
+                        // ü oder Ü
+                        } else if ((pFileList->FileInfo[I].szShowFilename[U] == -4) || (pFileList->FileInfo[I].szShowFilename[U] == -36)) {
+                            pFileList->FileInfo[I].szShowFilename[U] = 99;
+                        // ß
+                        } else if (pFileList->FileInfo[I].szShowFilename[U] == -33) {
+                            pFileList->FileInfo[I].szShowFilename[U] = 'S';
+                        }
+                    }
+                    if (strlen(pFileList->FileInfo[I].szShowFilename) > IMPORT_MAX_SHOWFILENAME_LEN) {
+                        pFileList->FileInfo[I].szShowFilename[IMPORT_MAX_SHOWFILENAME_LEN] = 0; // Anzeige-Filename kürzen
+                        strcat(pFileList->FileInfo[I].szShowFilename,"....");
+                    }
+                    I++;
+                }
+            }
+        }
+        pFileList->bNew = true;
+        // SDL_Log("%s: found %d files in directory %s",__FUNCTION__,I,pszDirectoryName);
+        pFileList->uFileCount = I;   // Zugriff sollte atomar (Thread) sein
+        closedir(dir);
+    }
+    return nErrorCode;
+}
+
+
+/*----------------------------------------------------------------------------
 Name:           CheckAndCreateDir
 ------------------------------------------------------------------------------
 Beschreibung: Prüft ein Directory und legt dieses an, falls es nicht existiert.
+              Zum Teil durch chatgpt erstellt.
 Parameter
       Eingang: pszDirectoryName, char *, Zeiger auf Directory-namen
       Ausgang: -
@@ -634,31 +797,26 @@ Seiteneffekte: -
 ------------------------------------------------------------------------------*/
 int32_t CheckAndCreateDir(char *pszDirectoryName) {
     int32_t nErrorCode;
-    DIR *dir;
-    bool bTryToCreateDir;
+    struct stat st;
 
-    bTryToCreateDir = false;
     nErrorCode = -1;
     if (pszDirectoryName != NULL) {
-        dir = opendir(pszDirectoryName);
-        if (dir != NULL) {
-            nErrorCode = closedir(dir);     // Directory besteht und kann nun wieder geschlossen werden
-        } else {
-            printf("can not open dir, error: %s\n",strerror(errno));
-            if (errno == ENOTDIR) {         // File existiert, ist aber kein Directory
-                bTryToCreateDir = (remove(pszDirectoryName) == 0);  // remove kann beides (Dir/File) löschen
-            } else if (errno == ENOENT) {   // Directory/File gibt es nicht
-                bTryToCreateDir = true;
+        if (stat(pszDirectoryName,&st) == 0) {
+            if (S_ISDIR(st.st_mode)) {
+                nErrorCode = 0;         // Directory besteht
+            } else {
+                // Pfad existiert, ist aber kein Directory
+                remove(pszDirectoryName);  // remove kann beides (Dir/File) löschen
             }
-            if (bTryToCreateDir) {
-                #ifdef _WIN32
-                nErrorCode = mkdir(pszDirectoryName);
-                #else
-                nErrorCode = mkdir(pszDirectoryName, 0777);
-                #endif
-                if (nErrorCode != 0) {
-                    printf("can not create dir, error: %s\n",strerror(errno));
-                }
+        }
+        if (nErrorCode != 0) {
+            #ifdef _WIN32
+            nErrorCode = mkdir(pszDirectoryName);
+            #else
+            nErrorCode = mkdir(pszDirectoryName, 0777);
+            #endif
+            if (nErrorCode != 0) {
+                printf("can not create dir, error: %s\n",strerror(errno));
             }
         }
     }

@@ -19,37 +19,53 @@ void ControlYam(uint32_t I) {
     int32_t nRandom;
     uint32_t uAnimStatus;
 
-    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_BORN2) ) {
+    if ( ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN1) || ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_BORN2) ) {
         // Yam kann vom Replikator geboren werden, dann hier nichts machen
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
         return;
     }
     // Zunächst prüfen, ob es um den YAM einen Saphir gibt, den er fressen kann. Es werden keine "blitzenden" Saphire gefressen.
-    if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_SAPPHIRE) && (Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] == EMERALD_ANIM_STAND)) {
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_SAPPHIRE_SHRINK;
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND | EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_DOWN;
+    if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_SAPPHIRE) && (Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] == ANIM_STAND)) {
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_SAPPHIRE_SHRINK;
+        Playfield.pStatusAnimation[I] = ANIM_STAND | ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_DOWN;
+        // Entschärft Yam eine hinter dem Saphir liegende Kontaktbombe?
+        if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension + Playfield.uLevel_X_Dimension] == ELEMENT_MINE_CONTACT) {
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension + Playfield.uLevel_X_Dimension] = ANIM_EXPLODE_CONTACT_MINE;
+        }
         PreparePlaySound(SOUND_YAM,I);
-    } else if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_SAPPHIRE) && (Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] == EMERALD_ANIM_STAND)) {
-        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_SAPPHIRE_SHRINK;
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND | EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_UP;
+    } else if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_SAPPHIRE) && (Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] == ANIM_STAND)) {
+        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_SAPPHIRE_SHRINK;
+        Playfield.pStatusAnimation[I] = ANIM_STAND | ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_UP;
+        // Entschärft Yam eine hinter dem Saphir liegende Kontaktbombe?
+        if (Playfield.pLevel[I - Playfield.uLevel_X_Dimension - Playfield.uLevel_X_Dimension] == ELEMENT_MINE_CONTACT) {
+            Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension - Playfield.uLevel_X_Dimension] = ANIM_EXPLODE_CONTACT_MINE;
+        }
         PreparePlaySound(SOUND_YAM,I);
-    } else if ((Playfield.pLevel[I + 1] == EMERALD_SAPPHIRE) && (Playfield.pStatusAnimation[I + 1] == EMERALD_ANIM_STAND)) {
-        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_SAPPHIRE_SHRINK;
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND | EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_RIGHT;
+    } else if ((Playfield.pLevel[I + 1] == ELEMENT_SAPPHIRE) && (Playfield.pStatusAnimation[I + 1] == ANIM_STAND)) {
+        Playfield.pStatusAnimation[I + 1] = ANIM_SAPPHIRE_SHRINK;
+        Playfield.pStatusAnimation[I] = ANIM_STAND | ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_RIGHT;
+        // Entschärft Yam eine hinter dem Saphir liegende Kontaktbombe?
+        if (Playfield.pLevel[I + 2] == ELEMENT_MINE_CONTACT) {
+            Playfield.pStatusAnimation[I + 2] = ANIM_EXPLODE_CONTACT_MINE;
+        }
         PreparePlaySound(SOUND_YAM,I);
-    } else if ((Playfield.pLevel[I - 1] == EMERALD_SAPPHIRE) && (Playfield.pStatusAnimation[I - 1] == EMERALD_ANIM_STAND)) {
-        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_SAPPHIRE_SHRINK;
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND | EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_LEFT;
+    } else if ((Playfield.pLevel[I - 1] == ELEMENT_SAPPHIRE) && (Playfield.pStatusAnimation[I - 1] == ANIM_STAND)) {
+        Playfield.pStatusAnimation[I - 1] = ANIM_SAPPHIRE_SHRINK;
+        Playfield.pStatusAnimation[I] = ANIM_STAND | ANIM_YAM_WAS_BLOCKED_EATEN; // YAM ist beim Fressen blockiert.
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_LEFT;
+        // Entschärft Yam eine hinter dem Saphir liegende Kontaktbombe?
+        if (Playfield.pLevel[I - 2] == ELEMENT_MINE_CONTACT) {
+            Playfield.pStatusAnimation[I - 2] = ANIM_EXPLODE_CONTACT_MINE;
+        }
         PreparePlaySound(SOUND_YAM,I);
     } else {
         // YAM frisst nicht
         uAnimStatus = Playfield.pLastYamSlimeDirection[I] << 8;
         switch (uAnimStatus) {
-            case (EMERALD_ANIM_STAND):
+            case (ANIM_STAND):
                 // Falls YAM steht und nichts frist, dann neue zufällige Richtung wählen
                 nRandom = randn(1,4);       // Ergibt Zufallszahl zwischen 1-4  (1 = links, 2 = oben, 3 = rechts, 4 = runter)
                 switch (nRandom) {
@@ -66,25 +82,25 @@ void ControlYam(uint32_t I) {
                         CheckYamGoDown(I);
                         break;
                     default:
-                        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND | EMERALD_ANIM_YAM_WAS_BLOCKED; // YAM macht nichts.
+                        Playfield.pStatusAnimation[I] = ANIM_STAND | ANIM_YAM_WAS_BLOCKED; // YAM macht nichts.
                         PreparePlaySound(SOUND_YAM,I);
                         break;
                 }
                 break;
-            case (EMERALD_ANIM_LEFT):
+            case (ANIM_LEFT):
                 CheckYamGoLeft(I);
                 break;
-            case (EMERALD_ANIM_UP):
+            case (ANIM_UP):
                 CheckYamGoUp(I);
                 break;
-            case (EMERALD_ANIM_RIGHT):
+            case (ANIM_RIGHT):
                 CheckYamGoRight(I);
                 break;
-            case (EMERALD_ANIM_DOWN):
+            case (ANIM_DOWN):
                 CheckYamGoDown(I);
                 break;
             default:
-                // bei EMERALD_ANIM_BORN1 und EMERALD_ANIM_BORN2
+                // bei ANIM_BORN1 und ANIM_BORN2
                 break;
         }
     }
@@ -105,39 +121,39 @@ Seiteneffekte: Playfield.x
 void CheckYamGoLeft(uint32_t I) {
     if (IS_SPACE(I - 1)) {
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
-        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_LEFT;
+        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED_EATEN) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_LEFT;
             PreparePlaySound(SOUND_YAM,I);
         } else {
-            SetElementToNextPosition(I,EMERALD_ANIM_LEFT,EMERALD_ANIM_CLEAN_RIGHT,EMERALD_YAM);
-            Playfield.pLastYamSlimeDirection[I - 1] = EMERALD_LAST_YAM_DIR_LEFT;
+            SetElementToNextPosition(I,ANIM_LEFT,ANIM_CLEAN_RIGHT,ELEMENT_YAM);
+            Playfield.pLastYamSlimeDirection[I - 1] = LAST_YAM_DIR_LEFT;
         }
-    } else if ((Playfield.pLevel[I - 1] == EMERALD_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
+    } else if ((Playfield.pLevel[I - 1] == ELEMENT_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
         } else {
             // SDL_Log("Yam kills man -> left");
-            Playfield.pLevel[I] = EMERALD_YAM_KILLS_MAN;
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_MONSTER_KILLS_LEFT;
-            Playfield.pLevel[I - 1] = EMERALD_MAN_DIES;
-            Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_MAN_DIES_P1;
+            Playfield.pLevel[I] = ELEMENT_YAM_KILLS_MAN;
+            Playfield.pStatusAnimation[I] = ANIM_MONSTER_KILLS_LEFT;
+            Playfield.pLevel[I - 1] = ELEMENT_MAN_DIES;
+            Playfield.pStatusAnimation[I - 1] = ANIM_MAN_DIES_P1;
             Playfield.bManDead = true;
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_LEFT;
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_LEFT;
             PreparePlaySound(SOUND_MAN_CRIES,I);
         }
     } else {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
         if (IsYamCompleteBlocked(I)) {
-            Playfield.pStatusAnimation[I] |= EMERALD_ANIM_YAM_WAS_BLOCKED;
+            Playfield.pStatusAnimation[I] |= ANIM_YAM_WAS_BLOCKED;
         }
         PreparePlaySound(SOUND_YAM,I);
     }
@@ -158,39 +174,39 @@ Seiteneffekte: Playfield.x
 void CheckYamGoRight(uint32_t I) {
     if (IS_SPACE(I + 1)) {
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
-        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_RIGHT;
+        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED_EATEN) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_RIGHT;
             PreparePlaySound(SOUND_YAM,I);
         } else {
-            SetElementToNextPosition(I,EMERALD_ANIM_RIGHT,EMERALD_ANIM_CLEAN_LEFT,EMERALD_YAM);
-            Playfield.pLastYamSlimeDirection[I + 1] = EMERALD_LAST_YAM_DIR_RIGHT;
+            SetElementToNextPosition(I,ANIM_RIGHT,ANIM_CLEAN_LEFT,ELEMENT_YAM);
+            Playfield.pLastYamSlimeDirection[I + 1] = LAST_YAM_DIR_RIGHT;
         }
-    } else if ((Playfield.pLevel[I + 1] == EMERALD_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
+    } else if ((Playfield.pLevel[I + 1] == ELEMENT_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
         } else {
             // SDL_Log("Yam kills man -> right");
-            Playfield.pLevel[I] = EMERALD_YAM_KILLS_MAN;
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_MONSTER_KILLS_RIGHT | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
-            Playfield.pLevel[I + 1] = EMERALD_MAN_DIES;
-            Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_MAN_DIES_P1 | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I] = ELEMENT_YAM_KILLS_MAN;
+            Playfield.pStatusAnimation[I] = ANIM_MONSTER_KILLS_RIGHT | ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I + 1] = ELEMENT_MAN_DIES;
+            Playfield.pStatusAnimation[I + 1] = ANIM_MAN_DIES_P1 | ANIM_AVOID_DOUBLE_CONTROL;
             Playfield.bManDead = true;
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_RIGHT;
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_RIGHT;
             PreparePlaySound(SOUND_MAN_CRIES,I);
         }
     } else {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
         if (IsYamCompleteBlocked(I)) {
-            Playfield.pStatusAnimation[I] |= EMERALD_ANIM_YAM_WAS_BLOCKED;
+            Playfield.pStatusAnimation[I] |= ANIM_YAM_WAS_BLOCKED;
         }
         PreparePlaySound(SOUND_YAM,I);
     }
@@ -211,39 +227,39 @@ Seiteneffekte: Playfield.x
 void CheckYamGoUp(uint32_t I) {
     if (IS_SPACE(I - Playfield.uLevel_X_Dimension)) {
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
-        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_UP;
+        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED_EATEN) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_UP;
             PreparePlaySound(SOUND_YAM,I);
         } else {
-            SetElementToNextPosition(I,EMERALD_ANIM_UP,EMERALD_ANIM_CLEAN_DOWN,EMERALD_YAM);
-            Playfield.pLastYamSlimeDirection[I - Playfield.uLevel_X_Dimension] = EMERALD_LAST_YAM_DIR_UP;
+            SetElementToNextPosition(I,ANIM_UP,ANIM_CLEAN_DOWN,ELEMENT_YAM);
+            Playfield.pLastYamSlimeDirection[I - Playfield.uLevel_X_Dimension] = LAST_YAM_DIR_UP;
         }
-    } else if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == EMERALD_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
+    } else if ((Playfield.pLevel[I - Playfield.uLevel_X_Dimension] == ELEMENT_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
         } else {
             // SDL_Log("Yam kills man -> up");
-            Playfield.pLevel[I] = EMERALD_YAM_KILLS_MAN;
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_MONSTER_KILLS_UP;
-            Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_MAN_DIES;
-            Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_MAN_DIES_P1;
+            Playfield.pLevel[I] = ELEMENT_YAM_KILLS_MAN;
+            Playfield.pStatusAnimation[I] = ANIM_MONSTER_KILLS_UP;
+            Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_MAN_DIES;
+            Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_MAN_DIES_P1;
             Playfield.bManDead = true;
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_UP;
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_UP;
             PreparePlaySound(SOUND_MAN_CRIES,I);
         }
     } else {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
         if (IsYamCompleteBlocked(I)) {
-            Playfield.pStatusAnimation[I] |= EMERALD_ANIM_YAM_WAS_BLOCKED;
+            Playfield.pStatusAnimation[I] |= ANIM_YAM_WAS_BLOCKED;
         }
         PreparePlaySound(SOUND_YAM,I);
     }
@@ -264,45 +280,45 @@ Seiteneffekte: Playfield.x
 void CheckYamGoDown(uint32_t I) {
     if (IS_SPACE(I + Playfield.uLevel_X_Dimension)) {
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
-        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED_EATEN) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_DOWN;
+        } else if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED_EATEN) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_DOWN;
             PreparePlaySound(SOUND_YAM,I);
         } else {
-            SetElementToNextPosition(I,EMERALD_ANIM_DOWN,EMERALD_ANIM_CLEAN_UP,EMERALD_YAM);
-            Playfield.pLastYamSlimeDirection[I + Playfield.uLevel_X_Dimension] = EMERALD_LAST_YAM_DIR_DOWN;
+            SetElementToNextPosition(I,ANIM_DOWN,ANIM_CLEAN_UP,ELEMENT_YAM);
+            Playfield.pLastYamSlimeDirection[I + Playfield.uLevel_X_Dimension] = LAST_YAM_DIR_DOWN;
         }
-    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_ACIDPOOL) {   // Fällt Yam ins Säurebecken?
+    } else if (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_ACIDPOOL) {   // Fällt Yam ins Säurebecken?
         // SDL_Log("Yam falls in pool");
-        Playfield.pLevel[I] = EMERALD_ACIDPOOL_DESTROY;
-        Playfield.pInvalidElement[I] = EMERALD_YAM;
+        Playfield.pLevel[I] = ELEMENT_ACIDPOOL_DESTROY;
+        Playfield.pInvalidElement[I] = ELEMENT_YAM;
         PreparePlaySound(SOUND_POOL_BLUB,I);
         return;
-    } else if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == EMERALD_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
+    } else if ((Playfield.pLevel[I + Playfield.uLevel_X_Dimension] == ELEMENT_MAN) && (!Playfield.bManProtected) && (Playfield.uShieldCoinTimeLeft == 0)) {  // Kann Man erwischt werden?
         // Yam ist jetzt frei: War der Yam letzte Runde blockiert, dann noch mindestens eine Runde warten und Blockadenflag löschen
-        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == EMERALD_ANIM_YAM_WAS_BLOCKED) {
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND; // löscht auch Blockadenflag
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        if ((Playfield.pStatusAnimation[I] & 0xFF000000) == ANIM_YAM_WAS_BLOCKED) {
+            Playfield.pStatusAnimation[I] = ANIM_STAND; // löscht auch Blockadenflag
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
             PreparePlaySound(SOUND_YAM,I);
         } else {
             // SDL_Log("Yam kills man -> down");
-            Playfield.pLevel[I] = EMERALD_YAM_KILLS_MAN;
-            Playfield.pStatusAnimation[I] = EMERALD_ANIM_MONSTER_KILLS_DOWN | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
-            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_MAN_DIES;
-            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_MAN_DIES_P1 | EMERALD_ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I] = ELEMENT_YAM_KILLS_MAN;
+            Playfield.pStatusAnimation[I] = ANIM_MONSTER_KILLS_DOWN | ANIM_AVOID_DOUBLE_CONTROL;
+            Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_MAN_DIES;
+            Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_MAN_DIES_P1 | ANIM_AVOID_DOUBLE_CONTROL;
             Playfield.bManDead = true;
-            Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_DOWN;
+            Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_DOWN;
             PreparePlaySound(SOUND_MAN_CRIES,I);
         }
     } else {
-        Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
-        Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+        Playfield.pStatusAnimation[I] = ANIM_STAND;
+        Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
         if (IsYamCompleteBlocked(I)) {
-            Playfield.pStatusAnimation[I] |= EMERALD_ANIM_YAM_WAS_BLOCKED;
+            Playfield.pStatusAnimation[I] |= ANIM_YAM_WAS_BLOCKED;
         }
         PreparePlaySound(SOUND_YAM,I);
     }
@@ -321,28 +337,28 @@ Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 void ControlYamKillsMan(uint32_t I) {
     // Doppelte Steuerung vermeiden
-    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == EMERALD_ANIM_AVOID_DOUBLE_CONTROL) {
+    if ((Playfield.pStatusAnimation[I] & 0x00FF0000) == ANIM_AVOID_DOUBLE_CONTROL) {
         Playfield.pStatusAnimation[I] = Playfield.pStatusAnimation[I] & 0xFF00FFFF;
         // SDL_Log("%s: ack double control",__FUNCTION__);
         return;
     }
     // Ab hier: Nach Tötung des Mans den Yam auf ursprüngliche Man-Position setzen
-    if (Playfield.pStatusAnimation[I] == EMERALD_ANIM_MONSTER_KILLS_UP) {
-        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = EMERALD_YAM;
-        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
-    } else if (Playfield.pStatusAnimation[I] == EMERALD_ANIM_MONSTER_KILLS_LEFT) {
-        Playfield.pLevel[I - 1] = EMERALD_YAM;
-        Playfield.pStatusAnimation[I - 1] = EMERALD_ANIM_STAND;
-    } else if (Playfield.pStatusAnimation[I] == EMERALD_ANIM_MONSTER_KILLS_RIGHT) {
-        Playfield.pLevel[I + 1] = EMERALD_YAM;
-        Playfield.pStatusAnimation[I + 1] = EMERALD_ANIM_STAND;
-    } else if (Playfield.pStatusAnimation[I] == EMERALD_ANIM_MONSTER_KILLS_DOWN) {
-        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = EMERALD_YAM;
-        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = EMERALD_ANIM_STAND;
+    if (Playfield.pStatusAnimation[I] == ANIM_MONSTER_KILLS_UP) {
+        Playfield.pLevel[I - Playfield.uLevel_X_Dimension] = ELEMENT_YAM;
+        Playfield.pStatusAnimation[I - Playfield.uLevel_X_Dimension] = ANIM_STAND;
+    } else if (Playfield.pStatusAnimation[I] == ANIM_MONSTER_KILLS_LEFT) {
+        Playfield.pLevel[I - 1] = ELEMENT_YAM;
+        Playfield.pStatusAnimation[I - 1] = ANIM_STAND;
+    } else if (Playfield.pStatusAnimation[I] == ANIM_MONSTER_KILLS_RIGHT) {
+        Playfield.pLevel[I + 1] = ELEMENT_YAM;
+        Playfield.pStatusAnimation[I + 1] = ANIM_STAND;
+    } else if (Playfield.pStatusAnimation[I] == ANIM_MONSTER_KILLS_DOWN) {
+        Playfield.pLevel[I + Playfield.uLevel_X_Dimension] = ELEMENT_YAM;
+        Playfield.pStatusAnimation[I + Playfield.uLevel_X_Dimension] = ANIM_STAND;
     }
-    Playfield.pLevel[I] = EMERALD_SPACE;
-    Playfield.pStatusAnimation[I] = EMERALD_ANIM_STAND;
-    Playfield.pLastYamSlimeDirection[I] = EMERALD_LAST_YAM_DIR_BLOCKED;
+    Playfield.pLevel[I] = ELEMENT_SPACE;
+    Playfield.pStatusAnimation[I] = ANIM_STAND;
+    Playfield.pLastYamSlimeDirection[I] = LAST_YAM_DIR_BLOCKED;
 }
 
 
@@ -357,9 +373,9 @@ Rückgabewert:  bool, true = Yam komplett blockiert
 Seiteneffekte: Playfield.x
 ------------------------------------------------------------------------------*/
 bool IsYamCompleteBlocked(uint32_t I) {
-    return ((!IS_SPACE(I - Playfield.uLevel_X_Dimension)) && (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] != EMERALD_MAN) &&
-           (!IS_SPACE(I - 1)) && (Playfield.pLevel[I - 1] != EMERALD_MAN) &&
-           (!IS_SPACE(I + 1)) && (Playfield.pLevel[I + 1] != EMERALD_MAN) &&
-           (!IS_SPACE(I + Playfield.uLevel_X_Dimension)) && (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] != EMERALD_MAN) && (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] != EMERALD_ACIDPOOL_TOP_MID));
+    return ((!IS_SPACE(I - Playfield.uLevel_X_Dimension)) && (Playfield.pLevel[I - Playfield.uLevel_X_Dimension] != ELEMENT_MAN) &&
+           (!IS_SPACE(I - 1)) && (Playfield.pLevel[I - 1] != ELEMENT_MAN) &&
+           (!IS_SPACE(I + 1)) && (Playfield.pLevel[I + 1] != ELEMENT_MAN) &&
+           (!IS_SPACE(I + Playfield.uLevel_X_Dimension)) && (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] != ELEMENT_MAN) && (Playfield.pLevel[I + Playfield.uLevel_X_Dimension] != ELEMENT_ACIDPOOL_TOP_MID));
 }
 
