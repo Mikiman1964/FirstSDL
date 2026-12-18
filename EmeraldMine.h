@@ -19,7 +19,7 @@
 
 #define PANEL_H                                     32            // Spiel-Anzeige (Time, Score usw.)
 
-#define PROGRAM_VERSION                             "01.16"       // Version
+#define PROGRAM_VERSION                             "01.17"       // Version
 #define PROGRAM_VERSION_LEN                         5             // Maximale Versionslänge, z.B "01.00"
 
 #define MAX_LEVEL_TITLE_LEN                         32            // Maximale Titellänge eines Levels

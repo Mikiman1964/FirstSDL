@@ -18,13 +18,15 @@
 #include "teleporter.h"
 
 
-
 extern PLAYFIELD Playfield;
 extern VIDEO Video;
 extern CONFIG Config;
+extern uint16_t g_uLastTouchElement;
+
 
 uint32_t g_LevelgroupFilesCount;
 uint32_t ge_TotalLevelCount;
+
 LEVELGROUPFILE LevelgroupFiles[MAX_LEVELGROUPFILES];
 LEVELGROUP SelectedLevelgroup;
 
@@ -1297,6 +1299,7 @@ Parameter
       Ausgang: -
 Rückgabewert:  int32_t, 0 = OK, sonst Fehler
 Seiteneffekte: Playfield.x, ge_DesktopDisplayMode, SelectedLevelgroup.x, Config.x
+               g_uLastTouchElement
 ------------------------------------------------------------------------------*/
 int32_t InitialisePlayfield(uint32_t uLevelNumber) {
     ezxml_t xml;
@@ -1308,6 +1311,7 @@ int32_t InitialisePlayfield(uint32_t uLevelNumber) {
 
     nErrorCode = -1;
     memset(&Playfield,0,sizeof(Playfield));
+    g_uLastTouchElement = ELEMENT_NONE;
     InitYamExplosions(Playfield.YamExplosions);
     Playfield.uReplicatorRedObject = ELEMENT_SPACE;
     Playfield.uReplicatorGreenObject = ELEMENT_SPACE;

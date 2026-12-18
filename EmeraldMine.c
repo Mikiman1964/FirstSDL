@@ -8,29 +8,10 @@ TODO
 * Leveleditor: Dynamit Phase 2,3 und 4 ergänzen
 * Leveleditor: Fehlende Steel-Stripe-Elemente ergänzen
 
-Für V 1.16
-* Levelnummer kann nun schnell geändert werden, wenn Pfeiltaste gedrückt gehalten wird. Funktion GetMainMenuButton() überarbeitet, die Funktionen
-GetPlayerListButton() und GetLevelgroupListButton() dafür entfernt.
-* Replay (Aufzeichnen und Abspieles des Spielgeschehens)
-* Musicplayer: Lautstärkeänderung funktioniert nun mit allen Formaten. War vorher nun für MOD-Files. PlayMusic() füllt den Ausgabepuffer möglichst voll.
-  Sid-Player überarbeitet: tinysid -> sidplayer, tinysid hat nicht alle sids abgespielt, MP3-Files abspielbar -> minimp3.h
-  Dateien umbenannt: modplay.c/modplay.h in musicplayer.c/musicplayer.h
-* Yam entschärft Kontaktmine, wenn zwischen Yam und Kontaktmine ein Sapphire liegt, der gefressen wird.
-* Panel_832.bmp entfernt
-* Bugfix: Wenn Sapphire durch MagicWall fällt und dann Explosion auslöst, gibt es eine Daueranimation über MW und Sapphire ist noch vorhanden. Fehler in ElementGoesMagicWall()
-* Datentyp "short" gegen "int16_t" ersetzt
-* bin2c erzeugte ein schlechtes Headerfile (z.B. "music_compressed.h"), wenn Zeile ohne Rest gefüllt.
-* RenderMOD() löscht nicht mehr den Puffer vor Befüllung
-* Bugfix in GetFontElementByChar(): case-Zweige falsch
-* Bugfix in CheckReplicators(): if-Abfrage mit I statt nI.
-* Bugfix in randf(): fabs() statt abs().
-* Doppelte Scrollgeschwindigkeit im Hauptmenü.
-* End-Gong funktionierte mit Fast-Game-Speed nicht.
-* Stern im Levelname wird jetzt in GetFontElementByChar() als "Platte" verarbeitet.
-* Defines überarbeitet "EMERALD_"-Prefix entfernt
-* CheckAndCreateDir() überarbeitet, Rechte beim Anlegen des Directorys von 0777 auf 0755 gesetzt.
-* Struktur ManKey.x bereinigt
-* Bugfix: Programmfehler/Absturz während der Anzeige von Importfiles
+Für V 1.17
+    Bugfix Record/Replay: UpdateManKey() darf nicht während des Replays aufgerufen werden.
+    Firebutton bricht Replay ab.
+    LMB startet Replay aus ShowAuthorAndLevelname()
 */
 
 #include "gfx/textures.h"
@@ -273,7 +254,7 @@ Parameter
 
 Rückgabewert:  int32_t, 0 = kein Fehler, sonst Fehler
 Seiteneffekte: Playfield.x, InputStates.x, ManKey.x, GameSound.x,
-               g_uGameSpeed, Video.x, g_bRecordReplayActive
+               g_uGameSpeed, Video.x, g_bRecordReplayActive, Config.x
 ------------------------------------------------------------------------------*/
 int32_t RunGame(uint32_t uLevel, uint32_t uRunMode) {
     bool bLevelRun;
@@ -342,7 +323,13 @@ int32_t RunGame(uint32_t uLevel, uint32_t uRunMode) {
     ClearFkeys();
     Playfield.uFrameCounter = 0;    // Sicherstellen, dass Aufnahme und Wiedergabe immer gleich laufen
     while (bLevelRun) {
-        UpdateManKey();
+        if (uRunMode == RUNMODE_TAPE) {
+            UpdateInputStates();
+            // Firebutton hier als Exit nutzen, um Replay abzubrechen
+            ManKey.bExit = (InputStates.pKeyboardArray[Config.uKeyboardScancodeFire]);
+        } else {
+            UpdateManKey();
+        }
         if ((InputStates.pKeyboardArray[SDL_SCANCODE_ESCAPE]) || (InputStates.bQuit) || (ManKey.bExit)) {
             bPrepareLevelExit = true;
             ManKey.bExit = false; // hier bestätigen
@@ -448,7 +435,7 @@ int32_t RunGame(uint32_t uLevel, uint32_t uRunMode) {
                     ManKey.bFire = pReplayStep->bFire;
                     ManKey.uFireCount = pReplayStep->uFireCount;
                 } else {
-                   uKey = MANKEY_NONE;
+                    uKey = MANKEY_NONE;
                     ManKey.bFire = false;
                     ManKey.uFireCount = 0;
                     ManKey.bExit = true;

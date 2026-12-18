@@ -3482,7 +3482,7 @@ int32_t ShowAuthorAndLevelname(uint32_t uLevel, uint32_t uRunMode) {
             SetAllTextureColors(nColorDimm);
         }
         if (nColorDimm == 100) {
-            if ((ManKey.bFire) || ((uRunMode == RUNMODE_TAPE) && InputStates.pKeyboardArray[SDL_SCANCODE_SPACE])) {
+            if (ManKey.bFire || ((uRunMode == RUNMODE_TAPE) && (InputStates.pKeyboardArray[SDL_SCANCODE_SPACE] || InputStates.bLeftMouseButton))) {
                 bPrepareExit = true;
             } else if ((InputStates.pKeyboardArray[SDL_SCANCODE_ESCAPE]) || InputStates.bQuit || ManKey.bExit) {
                 bPrepareExit = true;

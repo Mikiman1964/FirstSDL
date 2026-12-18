@@ -1313,8 +1313,8 @@ Parameter
 Rückgabewert:  -
 Seiteneffekte: Ed.x
 ------------------------------------------------------------------------------*/
+/*
 void ShowEditorStatus(void) {
-
     printf("\r\n\r\nEDITOR-VALUES\r\n");
     printf("=================================\r\n");
     printf("Half size active:       %d\r\n",Ed.bHalfSize);
@@ -1332,6 +1332,7 @@ void ShowEditorStatus(void) {
     printf("nMinYLevel:             %d\r\n",Ed.nMinYLevel);
     printf("nManYLevel:             %d\r\n",Ed.nMaxYLevel);
 }
+*/
 
 
 /*----------------------------------------------------------------------------

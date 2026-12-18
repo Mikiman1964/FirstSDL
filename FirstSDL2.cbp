@@ -306,6 +306,13 @@
 		<Unit filename="quicksaveloadgame.h">
 			<Option virtualFolder="EmeraldMine/" />
 		</Unit>
+		<Unit filename="replay.c">
+			<Option compilerVar="CC" />
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
+		<Unit filename="replay.h">
+			<Option virtualFolder="EmeraldMine/" />
+		</Unit>
 		<Unit filename="replicator.c">
 			<Option compilerVar="CC" />
 			<Option virtualFolder="EmeraldMine/" />

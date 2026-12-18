@@ -6502,21 +6502,20 @@
 
 1767821782 source:c:\users\mike\documents\projekte\codeblocks_projekte\firstsdl2\icon.rc
 
-1755863724 source:/home/mike/FirstSDL/alien.c
+1795374294 source:/home/mike/FirstSDL/alien.c
 	<stdio.h>
-	<stdlib.h>
 	"EmeraldMine.h"
 	"alien.h"
 	"mystd.h"
 	"sound.h"
 
-1793462546 /home/mike/FirstSDL/EmeraldMine.h
+1795203473 /home/mike/FirstSDL/EmeraldMine.h
 	<SDL2/SDL.h>
 	<stdbool.h>
 
 1737059346 /home/mike/FirstSDL/alien.h
 
-1775152844 /home/mike/FirstSDL/mystd.h
+1796569474 /home/mike/FirstSDL/mystd.h
 	<stdlib.h>
 	<stdbool.h>
 	<stdint.h>
@@ -6524,7 +6523,7 @@
 1755884528 /home/mike/FirstSDL/sound.h
 	<SDL2/SDL.h>
 
-1774032485 source:/home/mike/FirstSDL/asteroids.c
+1796914060 source:/home/mike/FirstSDL/asteroids.c
 	<SDL2/SDL.h>
 	<math.h>
 	"asteroids.h"
@@ -6537,12 +6536,12 @@
 	<SDL2/SDL.h>
 	<stdbool.h>
 
-1790506431 /home/mike/FirstSDL/config.h
+1794679329 /home/mike/FirstSDL/config.h
 	<stdbool.h>
 	<stdint.h>
 	"loadlevel.h"
 
-1768155253 /home/mike/FirstSDL/loadlevel.h
+1796396704 /home/mike/FirstSDL/loadlevel.h
 	<stdbool.h>
 	"EmeraldMine.h"
 	"ezxml.h"
@@ -6555,11 +6554,11 @@
 	<stdarg.h>
 	<fcntl.h>
 
-1790506091 /home/mike/FirstSDL/mySDL.h
+1794681421 /home/mike/FirstSDL/mySDL.h
 	<SDL2/SDL.h>
 	<stdbool.h>
 
-1737059346 source:/home/mike/FirstSDL/beetle.c
+1794768183 source:/home/mike/FirstSDL/beetle.c
 	"EmeraldMine.h"
 	"beetle.h"
 	"drop.h"
@@ -6572,23 +6571,24 @@
 	<stdint.h>
 	<stdbool.h>
 
-1755866703 /home/mike/FirstSDL/explosion.h
+1794680615 /home/mike/FirstSDL/explosion.h
 
-1761850033 source:/home/mike/FirstSDL/bomb.c
+1795374038 source:/home/mike/FirstSDL/bomb.c
 	"EmeraldMine.h"
 	"bomb.h"
 	"explosion.h"
+	"mystd.h"
 	"sound.h"
 
 1737059346 /home/mike/FirstSDL/bomb.h
 
-1790459665 source:/home/mike/FirstSDL/buttons_checkboxes.c
+1796914159 source:/home/mike/FirstSDL/buttons_checkboxes.c
 	"buttons_checkboxes.h"
 	"KeyboardMouse.h"
 	"mySDL.h"
 	"mystd.h"
 
-1774032391 /home/mike/FirstSDL/buttons_checkboxes.h
+1794654946 /home/mike/FirstSDL/buttons_checkboxes.h
 	<stdint.h>
 	<stdbool.h>
 	"mySDL.h"
@@ -6597,12 +6597,12 @@
 	<SDL2/SDL.h>
 	<stdbool.h>
 
-1790506537 source:/home/mike/FirstSDL/config.c
+1796912467 source:/home/mike/FirstSDL/config.c
 	"config.h"
 	"loadlevel.h"
 	"mySDL.h"
 
-1790458901 source:/home/mike/FirstSDL/copper.c
+1796914272 source:/home/mike/FirstSDL/copper.c
 	<SDL2/SDL.h>
 	"config.h"
 	"copper.h"
@@ -6613,40 +6613,42 @@
 1774032376 /home/mike/FirstSDL/copper.h
 	<stdbool.h>
 
-1785353516 source:/home/mike/FirstSDL/crystal.c
+1795374067 source:/home/mike/FirstSDL/crystal.c
 	"EmeraldMine.h"
 	"explosion.h"
 	"crystal.h"
 	"magicwall.h"
 	"man.h"
+	"mystd.h"
 	"sound.h"
 
 1737059346 /home/mike/FirstSDL/crystal.h
 
 1737059346 /home/mike/FirstSDL/magicwall.h
 
-1741373557 /home/mike/FirstSDL/man.h
+1795894983 /home/mike/FirstSDL/man.h
 
-1755864024 source:/home/mike/FirstSDL/default_levelgroup.c
+1794672671 source:/home/mike/FirstSDL/default_levelgroup.c
 	"loadlevel.h"
 	"mystd.h"
 
-1755864058 source:/home/mike/FirstSDL/drop.c
+1794768070 source:/home/mike/FirstSDL/drop.c
 	"drop.h"
 	"EmeraldMine.h"
 	"explosion.h"
 	"mystd.h"
 	"sound.h"
 
-1755864091 source:/home/mike/FirstSDL/earth.c
+1794767964 source:/home/mike/FirstSDL/earth.c
 	"EmeraldMine.h"
 	"earth.h"
 	"mystd.h"
 
 1741373451 /home/mike/FirstSDL/earth.h
 
-1790457857 source:/home/mike/FirstSDL/editor.c
+1796578195 source:/home/mike/FirstSDL/editor.c
 	<SDL2/SDL.h>
+	<SDL_mutex.h>
 	<ctype.h>
 	<stdio.h>
 	"buttons_checkboxes.h"
@@ -6668,40 +6670,41 @@
 	"musicplayer.h"
 	"mystd.h"
 	"mySDL.h"
+	"replay.h"
 	"scroller.h"
 
 1761841611 /home/mike/FirstSDL/checkelement.h
 	<stdbool.h>
 	<stdint.h>
 
-1774033333 /home/mike/FirstSDL/editor.h
+1796569955 /home/mike/FirstSDL/editor.h
 	<stdbool.h>
 	"EmeraldMine.h"
+	"loadlevel.h"
 	"mySDL.h"
 	"mystd.h"
 
-1790460369 /home/mike/FirstSDL/EmeraldMineMainMenu.h
+1796588413 /home/mike/FirstSDL/EmeraldMineMainMenu.h
 	<SDL2/SDL.h>
 	<stdbool.h>
 	"levelconverter.h"
 	"loadlevel.h"
 	"mySDL.h"
 
-1778780733 /home/mike/FirstSDL/levelconverter.h
+1796567326 /home/mike/FirstSDL/levelconverter.h
 	<SDL2/SDL.h>
+	<SDL_mutex.h>
 	<stdio.h>
 	"editor.h"
 	"loadlevel.h"
 
-1790503676 /home/mike/FirstSDL/FillLevelArea.h
+1794656235 /home/mike/FirstSDL/FillLevelArea.h
 
-1761835023 /home/mike/FirstSDL/GetTextureIndexByElement.h
+1794656293 /home/mike/FirstSDL/GetTextureIndexByElement.h
 	<stdint.h>
 	<stdbool.h>
 
-1774033597 /home/mike/FirstSDL/levelgroupoperation.h
-	"mySDL.h"
-	"mystd.h"
+1794769915 /home/mike/FirstSDL/levelgroupoperation.h
 
 1737059346 /home/mike/FirstSDL/md5.h
 	<stdio.h>
@@ -6719,7 +6722,7 @@
 	<string.h>
 	<stdio.h>
 
-1790281169 /home/mike/FirstSDL/musicplayer.h
+1794681345 /home/mike/FirstSDL/musicplayer.h
 	<SDL2/SDL.h>
 	<stdint.h>
 	"xm.h"
@@ -6734,12 +6737,13 @@
 	<stdbool.h>
 	"mySDL.h"
 
-1761850033 source:/home/mike/FirstSDL/emerald.c
+1795374088 source:/home/mike/FirstSDL/emerald.c
 	"EmeraldMine.h"
 	"emerald.h"
 	"explosion.h"
 	"magicwall.h"
 	"man.h"
+	"mystd.h"
 	"sound.h"
 
 1737059346 /home/mike/FirstSDL/emerald.h
@@ -6855,7 +6859,7 @@
 	"teleporter.h"
 	"yam.h"
 
-1793979136 /home/mike/FirstSDL/gfx/textures.h
+1796920217 /home/mike/FirstSDL/gfx/textures.h
 
 1755867013 /home/mike/FirstSDL/highscores.h
 	"loadlevel.h"
@@ -6864,7 +6868,7 @@
 
 1774033683 /home/mike/FirstSDL/panel.h
 
-1761850033 /home/mike/FirstSDL/quicksaveloadgame.h
+1794760817 /home/mike/FirstSDL/quicksaveloadgame.h
 	"EmeraldMine.h"
 	"loadlevel.h"
 
@@ -7663,9 +7667,9 @@
 	"sfx/gamesound.h"
 	"sfx/gamesound_compressed.h"
 
-1793979136 /home/mike/FirstSDL/sfx/gamesound.h
+1796920217 /home/mike/FirstSDL/sfx/gamesound.h
 
-1793979137 /home/mike/FirstSDL/sfx/gamesound_compressed.h
+1796920218 /home/mike/FirstSDL/sfx/gamesound_compressed.h
 
 1737059346 source:/home/mike/FirstSDL/steel_wall_grow.c
 	"EmeraldMine.h"
@@ -7711,7 +7715,7 @@
 	"yam.h"
 	"sound.h"
 
-1769632471 source:/home/mike/FirstSDL/checkelement.c
+1794759487 source:/home/mike/FirstSDL/checkelement.c
 	"checkelement.h"
 	"EmeraldMine.h"
 
@@ -7734,5 +7738,9 @@
 	"config.h"
 	"vectorobj.h"
 	"mySDL.h"
+	"mystd.h"
+
+1796401590 /home/mike/FirstSDL/replay.h
+	"loadlevel.h"
 	"mystd.h"
 
