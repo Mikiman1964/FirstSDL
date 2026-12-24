@@ -4,7 +4,7 @@ Welcome to my FirstSDL2 project
 Compile under linux
 ===================
 -> Install SDL2
--> sudo apt-get install libsdl2-dev
+sudo apt-get install libsdl2-dev
 
 -> Compile FirstSDL2
 1) After decompressing the FirstSDL2-zip file "cd" into directory "FirstSDL2"
